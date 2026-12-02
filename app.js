@@ -168,5 +168,34 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  window.addEventListener("load", async () => {
+    // Check for a newer app shell whenever the PWA is opened.
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloadingForUpdate = false;
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      // Do not reload on first installation; reload once when an existing
+      // installation is taken over by an updated service worker.
+      if (hadController && !reloadingForUpdate) {
+        reloadingForUpdate = true;
+        window.location.reload();
+      }
+    });
+
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js", {
+        updateViaCache: "none"
+      });
+      await registration.update();
+
+      // Also check again when the user returns to the installed PWA.
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          registration.update().catch(() => {});
+        }
+      });
+    } catch {
+      // The app remains usable if service-worker updates are unavailable.
+    }
+  });
 }
