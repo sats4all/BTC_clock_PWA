@@ -36,3 +36,30 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
  .value .flap-char{min-width:.48em}.subvalue{font-size:7px;margin-top:5px;line-height:1.2}
  .bottomline{padding-top:8px}.sats-label{font-size:8px}.sats{margin-top:3px;font-size:20px}.footer-meta{margin-top:7px;padding-top:7px;font-size:7px}.error{display:none}
 }
+
+/* Safari browser landscape: use the dynamic visible viewport.
+   Keep the installed Home Screen app's standalone layout unchanged. */
+@media (display-mode: browser) and (orientation:landscape) and (max-height:600px){
+ body{
+  min-height:100dvh;
+  padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));
+  align-items:stretch;
+ }
+ .clock-shell{
+  width:min(100%,1100px);
+  min-height:calc(100dvh - 16px);
+  padding:27px 28px 22px;
+ }
+ .price-panel{margin:12px 0 14px;padding:10px 10px 9px}
+ .price{font-size:clamp(26px,5.8dvh,38px)}
+ .data-cell,.network-column .data-cell{
+  min-height:clamp(96px,25dvh,132px);
+  padding:12px 8px;
+ }
+ .data-cell .eyebrow{font-size:clamp(7px,1.35vw,10px)}
+ .value,.last-block-value{font-size:clamp(15px,2.5vw,23px)}
+ .subvalue{font-size:7px}
+ .bottomline{padding-top:10px}
+ .sats{font-size:21px}
+ .footer-meta{margin-top:9px;padding-top:8px;font-size:7px}
+}
