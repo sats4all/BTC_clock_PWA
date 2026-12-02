@@ -1,0 +1,172 @@
+const API = "https://mempool.space/api";
+const KRAKEN_WS = "wss://ws.kraken.com";
+const HALVING_INTERVAL = 210000;
+const $ = id => document.getElementById(id);
+
+function fmtInt(n) {
+  return Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
+}
+function fmtPrice(n) {
+  return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtAgeClock(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "--:--:--";
+  const s = Math.floor(seconds), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  return `${String(Math.min(h, 99)).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+async function getJSON(path) {
+  const response = await fetch(`${API}${path}`, { cache: "no-store" });
+  if (!response.ok) throw new Error(`API ${response.status}`);
+  return response.json();
+}
+
+const previousDisplays = new Map();
+function renderFlap(id, value) {
+  const element = $(id);
+  if (!element) return;
+  const next = String(value);
+  if (previousDisplays.get(id) === next) return;
+  const previous = previousDisplays.get(id);
+  const old = previous == null ? [] : [...previous];
+  element.replaceChildren();
+  [...next].forEach((character, index) => {
+    const tile = document.createElement("span");
+    const punctuation = !/[0-9]/.test(character);
+    tile.className = `flap-char${punctuation ? " punct" : ""}`;
+    tile.textContent = character;
+    if (!punctuation && old[index] !== undefined && old[index] !== character) {
+      tile.classList.add("flip");
+      tile.addEventListener("animationend", () => tile.classList.remove("flip"), { once: true });
+    }
+    element.appendChild(tile);
+  });
+  previousDisplays.set(id, next);
+}
+
+let blockTimestamp = null;
+let priceSocket = null;
+let reconnectTimer = null;
+let fallbackTimer = null;
+let lastPrice = null;
+let lastPriceMessageAt = 0;
+let networkBusy = false;
+
+function showPrice(usd, sourceLabel) {
+  if (!Number.isFinite(usd) || usd <= 0) return;
+  const formatted = fmtPrice(usd);
+  renderFlap("price", `$${formatted}`);
+  renderFlap("sats", fmtInt(1e8 / usd));
+  lastPrice = usd;
+  $("price-updated").textContent = `${sourceLabel} · ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+  $("price-panel")?.classList.add("price-live");
+}
+
+function setPriceConnection(connected) {
+  const panel = document.querySelector(".price-panel");
+  panel?.classList.toggle("price-disconnected", !connected);
+  if (!connected && lastPrice === null) $("price-updated").textContent = "CONNECTING TO LIVE TICKER";
+}
+
+function connectKraken() {
+  if (document.visibilityState === "hidden") return;
+  if (priceSocket && (priceSocket.readyState === WebSocket.OPEN || priceSocket.readyState === WebSocket.CONNECTING)) return;
+  clearTimeout(reconnectTimer);
+  try {
+    priceSocket = new WebSocket(KRAKEN_WS);
+    priceSocket.addEventListener("open", () => {
+      setPriceConnection(true);
+      priceSocket.send(JSON.stringify({ event: "subscribe", pair: ["XBT/USD"], subscription: { name: "ticker" } }));
+    });
+    priceSocket.addEventListener("message", event => {
+      let message;
+      try { message = JSON.parse(event.data); } catch { return; }
+      if (!Array.isArray(message) || message[2] !== "ticker" || !message[1]?.c?.[0]) return;
+      const usd = Number(message[1].c[0]);
+      if (!Number.isFinite(usd) || usd <= 0) return;
+      lastPriceMessageAt = Date.now();
+      showPrice(usd, "LIVE TICKER");
+      setPriceConnection(true);
+    });
+    priceSocket.addEventListener("error", () => setPriceConnection(false));
+    priceSocket.addEventListener("close", () => {
+      setPriceConnection(false);
+      priceSocket = null;
+      if (document.visibilityState !== "hidden") reconnectTimer = setTimeout(connectKraken, 5000);
+    });
+  } catch {
+    setPriceConnection(false);
+    reconnectTimer = setTimeout(connectKraken, 5000);
+  }
+}
+
+async function fallbackPrice() {
+  if (lastPriceMessageAt && Date.now() - lastPriceMessageAt < 45000) return;
+  try {
+    const data = await getJSON("/v1/prices");
+    const usd = Number(data.USD);
+    if (!Number.isFinite(usd) || usd <= 0) throw new Error("Price unavailable");
+    showPrice(usd, "MEMPOOL FALLBACK");
+  } catch {
+    if (lastPrice === null) $("price-updated").textContent = "MARKET DATA UNAVAILABLE";
+  }
+}
+
+async function updateNetwork() {
+  if (networkBusy) return;
+  networkBusy = true;
+  try {
+    const [rawHeight, fees, hash, blocks] = await Promise.all([
+      getJSON("/blocks/tip/height"),
+      getJSON("/v1/fees/recommended"),
+      getJSON("/v1/mining/hashrate/3d"),
+      getJSON("/blocks")
+    ]);
+    const height = Number(rawHeight);
+    if (!Number.isFinite(height)) throw new Error("Block height unavailable");
+    renderFlap("block-height", fmtInt(height));
+    const nextHalving = (Math.floor(height / HALVING_INTERVAL) + 1) * HALVING_INTERVAL;
+    renderFlap("halving", fmtInt(nextHalving - height));
+    const hashrate = Number(hash.currentHashrate);
+    renderFlap("hashrate", Number.isFinite(hashrate) && hashrate > 0 ? `${(hashrate / 1e18).toFixed(0)} EH/s` : "N/A");
+    const fee = Number(fees.fastestFee);
+    renderFlap("fee", Number.isFinite(fee) ? `${fmtInt(fee)} sat/vB` : "N/A");
+    const latestBlock = Array.isArray(blocks) && blocks.length ? blocks[0] : null;
+    blockTimestamp = latestBlock && Number(latestBlock.timestamp) ? Number(latestBlock.timestamp) : null;
+    updateBlockAge();
+    $("last-refresh").textContent = `NETWORK · ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
+    markOnline(true);
+  } catch {
+    markOnline(false, "NETWORK DATA TEMPORARILY UNAVAILABLE");
+  } finally {
+    networkBusy = false;
+  }
+}
+
+function updateBlockAge() {
+  renderFlap("block-age", blockTimestamp ? fmtAgeClock(Date.now() / 1000 - blockTimestamp) : "--:--:--");
+}
+function markOnline(online, message = "") {
+  document.querySelector(".live")?.classList.toggle("offline", !online);
+  $("connection").textContent = online ? "LIVE NETWORK" : "DATA DELAYED";
+  if (message) $("error").textContent = message;
+  else if (online) $("error").textContent = "";
+}
+
+connectKraken();
+fallbackPrice();
+updateNetwork();
+setInterval(fallbackPrice, 15000);
+setInterval(updateNetwork, 60000);
+setInterval(updateBlockAge, 1000);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    if (!priceSocket || priceSocket.readyState === WebSocket.CLOSED) connectKraken();
+    updateNetwork();
+    fallbackPrice();
+  } else if (priceSocket && priceSocket.readyState === WebSocket.OPEN) {
+    priceSocket.close();
+  }
+});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}

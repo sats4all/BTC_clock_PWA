@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11100e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BTC Clock">
+<meta name="description" content="A retro split-flap Bitcoin network clock.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<title>Bitcoin Clock</title>
+</head>
+<body>
+<main class="clock-shell">
+  <span class="screw screw-tl" aria-hidden="true"></span><span class="screw screw-tr" aria-hidden="true"></span><span class="screw screw-bl" aria-hidden="true"></span><span class="screw screw-br" aria-hidden="true"></span>
+  <header class="topline">
+    <div class="brand"><span class="bitcoin-mark">₿</span><span>BITCOIN CLOCK</span></div>
+    <div class="live"><span class="live-dot"></span><span id="connection">CONNECTING</span></div>
+  </header>
+  <section class="price-panel recessed" id="price-panel" aria-label="Bitcoin price">
+    <div class="eyebrow">BITCOIN PRICE <span class="unit">USD</span></div>
+    <div class="flap-display price digits" id="price" aria-live="polite">--,---.--</div>
+    <div class="price-foot"><span id="price-updated">WAITING FOR MARKET DATA</span><span class="price-source">KRAKEN SPOT</span></div>
+  </section>
+  <section class="data-grid" aria-label="Bitcoin network data">
+    <div class="data-column block-column" aria-label="Block information">
+      <article class="data-cell recessed"><div class="eyebrow">BLOCK HEIGHT</div><div class="flap-display value digits" id="block-height">---,---</div><div class="subvalue">CURRENT TIP</div></article>
+      <article class="data-cell last-block-cell recessed"><div class="eyebrow">TIME SINCE LAST BLOCK</div><div class="flap-display value digits last-block-value" id="block-age">--:--:--</div><div class="subvalue">HOURS · MINUTES · SECONDS</div></article>
+    </div>
+    <div class="data-column network-column" aria-label="Network metrics">
+      <article class="data-cell recessed"><div class="eyebrow">NEXT HALVING</div><div class="flap-display value digits" id="halving">---,---</div><div class="subvalue">BLOCKS REMAINING</div></article>
+      <article class="data-cell recessed"><div class="eyebrow">NETWORK HASHRATE</div><div class="flap-display value digits" id="hashrate">--- EH/s</div><div class="subvalue">3-DAY NETWORK ESTIMATE</div></article>
+      <article class="data-cell recessed"><div class="eyebrow">MEMPOOL FEE</div><div class="flap-display value digits" id="fee">-- sat/vB</div><div class="subvalue">NEXT BLOCK · FASTEST</div></article>
+    </div>
+  </section>
+  <footer class="bottomline">
+    <div class="sats-label">SATS PER USD</div>
+    <div class="flap-display sats digits" id="sats">---</div>
+    <div class="footer-meta"><span id="last-refresh">NETWORK DATA NOT YET LOADED</span><span class="credit">Developed by sats4all</span></div>
+    <div class="error" id="error" role="status" aria-live="polite"></div>
+  </footer>
+</main>
+<script src="./app.js" defer></script>
+</body>
+</html>
