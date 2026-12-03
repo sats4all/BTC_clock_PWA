@@ -1,4 +1,4 @@
-const CACHE = "btc-clock-pwa-v23-fee-time-label-only-fix";
+const CACHE = "btc-clock-pwa-v25-aligned-fee-time";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
