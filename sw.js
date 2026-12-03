@@ -1,4 +1,4 @@
-const CACHE = "btc-clock-pwa-v15-browser-landscape";
+const CACHE = "btc-clock-pwa-v17-future-digits";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {

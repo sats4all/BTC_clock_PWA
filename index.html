@@ -30,17 +30,23 @@
     <div class="data-column block-column" aria-label="Block information">
       <article class="data-cell recessed"><div class="eyebrow">BLOCK HEIGHT</div><div class="flap-display value digits" id="block-height">---,---</div><div class="subvalue" aria-hidden="true"></div></article>
       <article class="data-cell last-block-cell recessed"><div class="eyebrow">TIME SINCE LAST BLOCK</div><div class="flap-display value digits last-block-value" id="block-age">--:--:--</div><div class="subvalue">HOURS · MINUTES · SECONDS</div></article>
+      <article class="data-cell recessed"><div class="eyebrow">NEXT HALVING</div><div class="flap-display value digits" id="halving">---,---</div><div class="subvalue">BLOCKS REMAINING</div></article>
     </div>
     <div class="data-column network-column" aria-label="Network metrics">
-      <article class="data-cell recessed"><div class="eyebrow">NEXT HALVING</div><div class="flap-display value digits" id="halving">---,---</div><div class="subvalue">BLOCKS REMAINING</div></article>
+      <article class="data-cell mempool-cell recessed">
+        <div class="eyebrow">MEMPOOL FEE</div>
+        <div class="fee-levels" aria-label="Estimated transaction fees">
+          <div class="fee-level"><div class="flap-display fee-value digits" id="fee-low">--</div><div class="fee-label">LOW</div></div>
+          <div class="fee-level"><div class="flap-display fee-value digits" id="fee-medium">--</div><div class="fee-label">MEDIUM</div></div>
+          <div class="fee-level"><div class="flap-display fee-value digits" id="fee-high">--</div><div class="fee-label">HIGH</div></div>
+        </div>
+        <div class="subvalue">sat/vB</div>
+      </article>
       <article class="data-cell recessed"><div class="eyebrow">NETWORK HASHRATE</div><div class="flap-display value digits" id="hashrate">--- EH/s</div><div class="subvalue">3-DAY NETWORK ESTIMATE</div></article>
-      <article class="data-cell recessed"><div class="eyebrow">MEMPOOL FEE</div><div class="flap-display value digits" id="fee">-- sat/vB</div><div class="subvalue">NEXT BLOCK · FASTEST</div></article>
     </div>
   </section>
   <footer class="bottomline">
-    <div class="sats-label">SATS PER USD</div>
-    <div class="flap-display sats digits" id="sats">---</div>
-    <div class="footer-meta"><span id="last-refresh">NETWORK DATA NOT YET LOADED</span><span class="credit">Developed by sats4all</span></div>
+    <div class="footer-meta"><span class="credit">Developed by sats4all</span></div>
     <div class="error" id="error" role="status" aria-live="polite"></div>
   </footer>
 </main>

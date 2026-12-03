@@ -41,6 +41,27 @@ function renderFlap(id, value) {
     element.appendChild(tile);
   });
   previousDisplays.set(id, next);
+  fitFlapDisplay(element);
+}
+
+// Shrink long split-flap values to fit their existing panel without changing
+// the panel dimensions. This protects future prices and network values.
+function fitFlapDisplay(element) {
+  if (!element) return;
+  element.style.fontSize = "";
+  const available = element.clientWidth;
+  if (!available) return;
+  const baseSize = parseFloat(getComputedStyle(element).fontSize);
+  if (!Number.isFinite(baseSize) || baseSize <= 0) return;
+  const contentWidth = element.scrollWidth;
+  if (contentWidth > available) {
+    const scale = Math.max(0.62, (available / contentWidth) * 0.96);
+    element.style.fontSize = `${baseSize * scale}px`;
+  }
+}
+
+function fitAllFlapDisplays() {
+  document.querySelectorAll(".flap-display").forEach(fitFlapDisplay);
 }
 
 let blockTimestamp = null;
@@ -55,7 +76,6 @@ function showPrice(usd, sourceLabel) {
   if (!Number.isFinite(usd) || usd <= 0) return;
   const formatted = fmtPrice(usd);
   renderFlap("price", `$${formatted}`);
-  renderFlap("sats", fmtInt(1e8 / usd));
   lastPrice = usd;
   $("price-updated").textContent = `${sourceLabel} · ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
   $("price-panel")?.classList.add("price-live");
@@ -128,12 +148,15 @@ async function updateNetwork() {
     renderFlap("halving", fmtInt(nextHalving - height));
     const hashrate = Number(hash.currentHashrate);
     renderFlap("hashrate", Number.isFinite(hashrate) && hashrate > 0 ? `${(hashrate / 1e18).toFixed(0)} EH/s` : "N/A");
-    const fee = Number(fees.fastestFee);
-    renderFlap("fee", Number.isFinite(fee) ? `${fmtInt(fee)} sat/vB` : "N/A");
+    const lowFee = Number(fees.economyFee);
+    const mediumFee = Number(fees.halfHourFee);
+    const highFee = Number(fees.fastestFee);
+    renderFlap("fee-low", Number.isFinite(lowFee) ? fmtInt(lowFee) : "N/A");
+    renderFlap("fee-medium", Number.isFinite(mediumFee) ? fmtInt(mediumFee) : "N/A");
+    renderFlap("fee-high", Number.isFinite(highFee) ? fmtInt(highFee) : "N/A");
     const latestBlock = Array.isArray(blocks) && blocks.length ? blocks[0] : null;
     blockTimestamp = latestBlock && Number(latestBlock.timestamp) ? Number(latestBlock.timestamp) : null;
     updateBlockAge();
-    $("last-refresh").textContent = `NETWORK · ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
     markOnline(true);
   } catch {
     markOnline(false, "NETWORK DATA TEMPORARILY UNAVAILABLE");
@@ -158,6 +181,11 @@ updateNetwork();
 setInterval(fallbackPrice, 15000);
 setInterval(updateNetwork, 60000);
 setInterval(updateBlockAge, 1000);
+window.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
+}
+requestAnimationFrame(fitAllFlapDisplays);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
     if (!priceSocket || priceSocket.readyState === WebSocket.CLOSED) connectKraken();
