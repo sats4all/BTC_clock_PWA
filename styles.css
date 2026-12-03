@@ -295,3 +295,39 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 @media (max-height:740px) and (orientation:portrait){
   .data-column .data-cell{min-height:92px}
 }
+
+
+/* Harmonised split-flap sizing: all five metric cards use the
+   Time Since Last Block digit size as the shared reference. */
+@media (orientation:portrait){
+  .data-cell > .value,
+  .data-cell > .fee-values > .fee-value{
+    font-size:clamp(18px,5vw,24px);
+  }
+}
+
+/* Landscape: keep all five metric displays identical, while the
+   Bitcoin price retains the larger portrait-mode size. */
+@media (orientation:landscape) and (max-height:600px){
+  .data-cell > .value,
+  .data-cell > .fee-values > .fee-value{
+    font-size:clamp(14px,2.4vw,21px);
+  }
+  .price-panel{
+    min-height:clamp(100px,25vh,124px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+  }
+  .price{
+    font-size:clamp(31px,9vw,47px);
+  }
+}
+
+/* Match the taller metric cards in Safari's browser landscape viewport. */
+@media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
+  .price-panel{
+    min-height:clamp(108px,26dvh,132px);
+  }
+}

@@ -1,4 +1,4 @@
-const CACHE = "btc-clock-pwa-v26-portrait-card-height";
+const CACHE = "btc-clock-pwa-v27-harmonised-flaps";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
