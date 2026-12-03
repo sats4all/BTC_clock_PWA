@@ -289,44 +289,42 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 }
 
 
-/* Targeted correction: keep fee figures aligned with their LOW/MEDIUM/HIGH labels.
-   Restore the established three-column time-unit alignment. */
+/* Exact shared columns: each fee value sits directly above its own label. */
 .data-cell > .fee-values{
-  display:block !important;
-  position:absolute;
-  top:50%; left:8px; right:8px;
-  width:auto; height:34px;
-  transform:translateY(-50%);
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  left:8px !important; right:8px !important;
+  width:auto !important;
+  gap:0 !important;
 }
 .data-cell > .fee-values > .fee-value{
-  position:absolute;
-  top:50%;
-  width:33.3333%;
-  height:34px;
-  margin:0;
-  transform:translate(-50%,-50%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  width:100% !important; min-width:0 !important;
+  display:flex !important; justify-content:center !important; align-items:center !important;
+  justify-self:stretch !important;
 }
-.data-cell > .fee-values > .fee-value:nth-child(1){left:16.6667%}
-.data-cell > .fee-values > .fee-value:nth-child(2){left:50%}
-.data-cell > .fee-values > .fee-value:nth-child(3){left:83.3333%}
-.data-cell > .last-block-units{
-  left:50%; right:auto;
-  width:min(calc(100% - 14px),230px);
-  max-width:230px;
-  transform:translateX(-50%);
+.data-cell > .fee-labels{
   display:grid !important;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  justify-items:center;
-  align-items:center;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  left:8px !important; right:8px !important; width:auto !important;
+  justify-items:center !important;
 }
-@media (max-height:740px) and (orientation:portrait){
-  .data-cell > .fee-values{height:32px}
-  .data-cell > .fee-values > .fee-value{height:32px}
+.data-cell > .fee-labels span{width:100%;text-align:center}
+
+/* Time display and labels use identical tracks, including colon gutters. */
+.data-cell > #block-age{
+  display:grid !important;
+  grid-template-columns:minmax(0,2fr) minmax(5px,.34fr) minmax(0,2fr) minmax(5px,.34fr) minmax(0,2fr) !important;
+  align-items:center !important; justify-items:center !important;
+  gap:0 !important;
 }
-@media (orientation:landscape) and (max-height:600px){
-  .data-cell > .fee-values{height:32px}
-  .data-cell > .fee-values > .fee-value{height:32px}
+#block-age .time-pair{display:flex;justify-content:center;align-items:center;gap:3px;min-width:0}
+#block-age .time-separator{display:flex;justify-content:center;align-items:center;min-width:0}
+.data-cell > .last-block-units{
+  display:grid !important;
+  grid-template-columns:minmax(0,2fr) minmax(5px,.34fr) minmax(0,2fr) minmax(5px,.34fr) minmax(0,2fr) !important;
+  justify-items:center !important; align-items:center !important;
+  left:8px !important; right:8px !important; width:auto !important;
 }
+.data-cell > .last-block-units span:nth-child(1){grid-column:1}
+.data-cell > .last-block-units span:nth-child(2){grid-column:3}
+.data-cell > .last-block-units span:nth-child(3){grid-column:5}

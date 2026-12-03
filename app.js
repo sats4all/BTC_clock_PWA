@@ -44,6 +44,40 @@ function renderFlap(id, value) {
   fitFlapDisplay(element);
 }
 
+function renderTimeFlap(id, value) {
+  const element = $(id);
+  if (!element) return;
+  const next = String(value);
+  if (previousDisplays.get(id) === next) return;
+  const previous = previousDisplays.get(id);
+  const old = previous == null ? [] : [...previous];
+  element.replaceChildren();
+  const parts = next.split(":");
+  parts.forEach((part, groupIndex) => {
+    if (groupIndex > 0) {
+      const separator = document.createElement("span");
+      separator.className = "time-separator";
+      separator.textContent = ":";
+      element.appendChild(separator);
+    }
+    const group = document.createElement("span");
+    group.className = "time-pair";
+    [...part].forEach((character, digitIndex) => {
+      const tile = document.createElement("span");
+      tile.className = "flap-char";
+      tile.textContent = character;
+      const flatIndex = groupIndex * 3 + digitIndex;
+      if (old[flatIndex] !== undefined && old[flatIndex] !== character) {
+        tile.classList.add("flip");
+        tile.addEventListener("animationend", () => tile.classList.remove("flip"), { once: true });
+      }
+      group.appendChild(tile);
+    });
+    element.appendChild(group);
+  });
+  previousDisplays.set(id, next);
+}
+
 // Shrink long split-flap values to fit their existing panel without changing
 // the panel dimensions. This protects future prices and network values.
 function fitFlapDisplay(element) {
@@ -166,7 +200,7 @@ async function updateNetwork() {
 }
 
 function updateBlockAge() {
-  renderFlap("block-age", blockTimestamp ? fmtAgeClock(Date.now() / 1000 - blockTimestamp) : "--:--:--");
+  renderTimeFlap("block-age", blockTimestamp ? fmtAgeClock(Date.now() / 1000 - blockTimestamp) : "--:--:--");
 }
 function markOnline(online, message = "") {
   document.querySelector(".live")?.classList.toggle("offline", !online);
