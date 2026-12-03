@@ -287,3 +287,46 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 @media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
   .data-cell,.network-column .data-cell{min-height:clamp(108px,26dvh,132px)}
 }
+
+
+/* Targeted correction: keep fee figures aligned with their LOW/MEDIUM/HIGH labels.
+   Restore the established three-column time-unit alignment. */
+.data-cell > .fee-values{
+  display:block !important;
+  position:absolute;
+  top:50%; left:8px; right:8px;
+  width:auto; height:34px;
+  transform:translateY(-50%);
+}
+.data-cell > .fee-values > .fee-value{
+  position:absolute;
+  top:50%;
+  width:33.3333%;
+  height:34px;
+  margin:0;
+  transform:translate(-50%,-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.data-cell > .fee-values > .fee-value:nth-child(1){left:16.6667%}
+.data-cell > .fee-values > .fee-value:nth-child(2){left:50%}
+.data-cell > .fee-values > .fee-value:nth-child(3){left:83.3333%}
+.data-cell > .last-block-units{
+  left:50%; right:auto;
+  width:min(calc(100% - 14px),230px);
+  max-width:230px;
+  transform:translateX(-50%);
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  justify-items:center;
+  align-items:center;
+}
+@media (max-height:740px) and (orientation:portrait){
+  .data-cell > .fee-values{height:32px}
+  .data-cell > .fee-values > .fee-value{height:32px}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .data-cell > .fee-values{height:32px}
+  .data-cell > .fee-values > .fee-value{height:32px}
+}
