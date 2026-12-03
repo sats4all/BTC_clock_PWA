@@ -1,4 +1,4 @@
-const CACHE = "btc-clock-pwa-v18-aligned-metric-rows";
+const CACHE = "btc-clock-pwa-v19-balanced-label-spacing";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
