@@ -281,3 +281,17 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 @media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
   .data-cell,.network-column .data-cell{min-height:clamp(108px,26dvh,132px)}
 }
+
+/* Portrait card sizing: keep both columns on the same card height.
+   Do not let height:100% on the two-card network column stretch each card
+   to the full three-card block column height. Landscape sizing is untouched. */
+@media (orientation:portrait){
+  .data-column .data-cell{
+    height:auto;
+    flex:0 0 auto;
+    min-height:112px;
+  }
+}
+@media (max-height:740px) and (orientation:portrait){
+  .data-column .data-cell{min-height:92px}
+}
