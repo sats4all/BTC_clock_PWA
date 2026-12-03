@@ -203,3 +203,87 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 @media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
   .data-cell,.network-column .data-cell{min-height:clamp(108px,26dvh,132px)}
 }
+
+
+/* Final alignment pass: center every numeric display on the card's true midpoint.
+   Headings and supporting labels occupy independent, consistently positioned zones. */
+.data-cell,
+.network-column .data-cell{
+  position:relative !important;
+  display:block !important;
+  min-height:112px;
+  padding:0 !important;
+  overflow:hidden;
+}
+.data-cell > .eyebrow{
+  position:absolute;
+  top:16px;
+  left:8px; right:8px;
+  width:auto; height:16px; min-height:0;
+  display:flex; align-items:center; justify-content:center;
+  margin:0; padding:0;
+  line-height:1.15; white-space:nowrap;
+}
+.data-cell > .value,
+.data-cell > .fee-values{
+  position:absolute;
+  top:50%; left:8px; right:8px;
+  width:auto; height:34px; min-height:0;
+  margin:0;
+  transform:translateY(-50%);
+  display:flex; align-items:center; justify-content:center;
+}
+.data-cell > .value{max-width:calc(100% - 16px)}
+.data-cell > .fee-values{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:3px;
+}
+.data-cell > .subvalue{
+  position:absolute;
+  top:calc(50% + 23px); left:7px; right:7px;
+  width:auto; height:14px; min-height:0;
+  margin:0; padding:0;
+  display:flex; align-items:center; justify-content:center;
+  line-height:14px; white-space:nowrap;
+}
+.data-cell > .last-block-units,
+.data-cell > .fee-labels{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  justify-items:center; align-items:center;
+  width:calc(100% - 14px);
+  max-width:none;
+  font-size:7px; letter-spacing:.045em;
+}
+.data-cell > .fee-unit{
+  top:calc(50% + 40px);
+  font-size:7px;
+}
+.data-cell > .fee-values .fee-value{
+  width:100%; height:34px; min-width:0; max-width:100%;
+  display:flex; align-items:center; justify-content:center;
+  margin:0; font-size:clamp(14px,3.8vw,20px);
+}
+.data-cell > .fee-values .flap-char{min-width:.48em;padding:0 .015em}
+.data-cell > .fee-labels span{white-space:nowrap}
+.data-cell > .subvalue:empty{display:none}
+
+@media (max-height:740px) and (orientation:portrait){
+  .data-cell,.network-column .data-cell{min-height:92px}
+  .data-cell > .eyebrow{top:12px}
+  .data-cell > .value,.data-cell > .fee-values{height:32px}
+  .data-cell > .subvalue{top:calc(50% + 20px);height:13px;line-height:13px}
+  .data-cell > .fee-unit{top:calc(50% + 35px)}
+  .data-cell > .fee-values .fee-value{height:32px}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .data-cell,.network-column .data-cell{min-height:clamp(100px,25vh,124px)}
+  .data-cell > .eyebrow{top:13px}
+  .data-cell > .value,.data-cell > .fee-values{height:32px}
+  .data-cell > .subvalue{top:calc(50% + 20px);height:13px;line-height:13px}
+  .data-cell > .fee-unit{top:calc(50% + 35px)}
+  .data-cell > .fee-values .fee-value{height:32px;font-size:clamp(13px,1.9vw,18px)}
+}
+@media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
+  .data-cell,.network-column .data-cell{min-height:clamp(108px,26dvh,132px)}
+}

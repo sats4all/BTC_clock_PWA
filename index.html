@@ -35,12 +35,13 @@
     <div class="data-column network-column" aria-label="Network metrics">
       <article class="data-cell mempool-cell recessed">
         <div class="eyebrow">MEMPOOL FEE</div>
-        <div class="fee-levels" aria-label="Estimated transaction fees">
-          <div class="fee-level"><div class="flap-display fee-value digits" id="fee-low">--</div><div class="fee-label">LOW</div></div>
-          <div class="fee-level"><div class="flap-display fee-value digits" id="fee-medium">--</div><div class="fee-label">MEDIUM</div></div>
-          <div class="fee-level"><div class="flap-display fee-value digits" id="fee-high">--</div><div class="fee-label">HIGH</div></div>
+        <div class="fee-levels fee-values" aria-label="Estimated transaction fees">
+          <div class="flap-display fee-value digits" id="fee-low">--</div>
+          <div class="flap-display fee-value digits" id="fee-medium">--</div>
+          <div class="flap-display fee-value digits" id="fee-high">--</div>
         </div>
-        <div class="subvalue">sat/vB</div>
+        <div class="subvalue fee-labels"><span>LOW</span><span>MEDIUM</span><span>HIGH</span></div>
+        <div class="subvalue fee-unit">sat/vB</div>
       </article>
       <article class="data-cell recessed"><div class="eyebrow">NETWORK HASHRATE</div><div class="flap-display value digits" id="hashrate">--- EH/s</div><div class="subvalue">3-DAY NETWORK ESTIMATE</div></article>
     </div>
