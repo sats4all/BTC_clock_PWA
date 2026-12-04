@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#11100e">
+<meta name="theme-color" content="#11100e" id="theme-color">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BTC Clock">
@@ -12,14 +12,17 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
-<title>Bitcoin Clock</title>
+<title>BTC Clock Studio</title>
 </head>
 <body>
 <main class="clock-shell">
   <span class="screw screw-tl" aria-hidden="true"></span><span class="screw screw-tr" aria-hidden="true"></span><span class="screw screw-bl" aria-hidden="true"></span><span class="screw screw-br" aria-hidden="true"></span>
   <header class="topline">
     <div class="brand"><span class="bitcoin-mark">₿</span><span>BITCOIN CLOCK</span></div>
-    <div class="live"><span class="live-dot"></span><span id="connection">CONNECTING</span></div>
+    <div class="header-actions">
+      <label class="skin-control" for="skin-select"><span>SKIN</span><select id="skin-select" aria-label="Choose visual skin"><option value="original">Original</option><option value="nixie">Nixie Tube</option><option value="miami">Miami 80s</option><option value="matrix">Matrix</option></select></label>
+      <div class="live"><span class="live-dot"></span><span id="connection">CONNECTING</span></div>
+    </div>
   </header>
   <section class="price-panel recessed" id="price-panel" aria-label="Bitcoin price">
     <div class="eyebrow">BITCOIN PRICE <span class="unit">USD</span></div>

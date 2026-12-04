@@ -1,4 +1,4 @@
-const CACHE = "btc-clock-pwa-v27-harmonised-flaps";
+const CACHE = "btc-clock-studio-v1-skins";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
@@ -13,7 +13,7 @@ self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter(key => key.startsWith("bitcoin-clock-") || key.startsWith("btc-clock-pwa-"))
+      .filter(key => key.startsWith("bitcoin-clock-") || key.startsWith("btc-clock-pwa-") || key.startsWith("btc-clock-studio-"))
       .filter(key => key !== CACHE)
       .map(key => caches.delete(key)));
     await self.clients.claim();

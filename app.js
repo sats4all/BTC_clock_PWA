@@ -98,6 +98,32 @@ function fitAllFlapDisplays() {
   document.querySelectorAll(".flap-display").forEach(fitFlapDisplay);
 }
 
+// Visual skins only change presentation. The original design remains the default.
+const SKINS = {
+  original: { theme: "#11100e" },
+  nixie: { theme: "#100905" },
+  miami: { theme: "#090914" },
+  matrix: { theme: "#030a06" }
+};
+function applySkin(name, persist = false) {
+  const skin = Object.prototype.hasOwnProperty.call(SKINS, name) ? name : "original";
+  document.body.dataset.skin = skin;
+  const selector = $("skin-select");
+  if (selector && selector.value !== skin) selector.value = skin;
+  const themeColor = $("theme-color");
+  if (themeColor) themeColor.content = SKINS[skin].theme;
+  if (persist) {
+    try { localStorage.setItem("btc-clock-skin", skin); } catch { /* Storage may be unavailable. */ }
+  }
+  requestAnimationFrame(fitAllFlapDisplays);
+}
+function initSkinSelector() {
+  let saved = "original";
+  try { saved = localStorage.getItem("btc-clock-skin") || "original"; } catch { /* Use Original when storage is unavailable. */ }
+  applySkin(saved);
+  $("skin-select")?.addEventListener("change", event => applySkin(event.target.value, true));
+}
+
 let blockTimestamp = null;
 let priceSocket = null;
 let reconnectTimer = null;
@@ -209,6 +235,7 @@ function markOnline(online, message = "") {
   else if (online) $("error").textContent = "";
 }
 
+initSkinSelector();
 connectKraken();
 fallbackPrice();
 updateNetwork();

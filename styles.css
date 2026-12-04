@@ -297,37 +297,50 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 }
 
 
-/* Harmonised split-flap sizing: all five metric cards use the
-   Time Since Last Block digit size as the shared reference. */
-@media (orientation:portrait){
-  .data-cell > .value,
-  .data-cell > .fee-values > .fee-value{
-    font-size:clamp(18px,5vw,24px);
-  }
-}
+/* Skin selector: compact and intentionally subordinate to the dashboard. */
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+.skin-control{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:7px;letter-spacing:.12em;white-space:nowrap}
+.skin-control select{max-width:105px;padding:5px 20px 5px 7px;border:1px solid #66503a;border-radius:5px;background:#11100e;color:#e3c18f;font:600 8px "IBM Plex Mono",monospace;letter-spacing:.02em;outline:none}
+.skin-control select:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:390px){.header-actions{gap:7px}.skin-control{gap:3px}.skin-control select{max-width:91px;padding-left:5px}.live{font-size:7px;letter-spacing:.06em}}
 
-/* Landscape: keep all five metric displays identical, while the
-   Bitcoin price retains the larger portrait-mode size. */
-@media (orientation:landscape) and (max-height:600px){
-  .data-cell > .value,
-  .data-cell > .fee-values > .fee-value{
-    font-size:clamp(14px,2.4vw,21px);
-  }
-  .price-panel{
-    min-height:clamp(100px,25vh,124px);
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-  }
-  .price{
-    font-size:clamp(31px,9vw,47px);
-  }
-}
+/* Nixie Tube: warm glass numerals, not split-flap cards. */
+body[data-skin="nixie"]{--amber:#ff9b35;--amber-soft:#d87522;--muted:#c18a57;--dim:#8d6747;--line:#6e3d20;background:radial-gradient(ellipse at 50% 12%,#6c2b0d55 0,transparent 48%),linear-gradient(145deg,#160d08,#050403 78%)}
+body[data-skin="nixie"] .clock-shell{border-color:#75401f;background:radial-gradient(ellipse at 50% 0%,#a84b1722,transparent 48%),linear-gradient(145deg,#24140d,#100a07 60%,#080605);box-shadow:0 25px 75px #000e,inset 0 1px 0 #ffb56a20,inset 0 0 0 5px #0008,inset 0 0 38px #000b}
+body[data-skin="nixie"] .brand{color:#ffad59}
+body[data-skin="nixie"] .price-panel,body[data-skin="nixie"] .data-cell{border-color:#744326;background:linear-gradient(145deg,#1d1009,#090604);box-shadow:inset 0 0 18px #000e,0 3px 8px #0009}
+body[data-skin="nixie"] .flap-char{height:1.16em;min-width:.57em;padding:0 .06em;border:1px solid #8a4c24;border-radius:48% 48% 42% 42%;background:radial-gradient(ellipse at 50% 38%,#ffb34b30 0,#8c3d1420 42%,#100805 78%);color:#ffad45;text-shadow:0 0 5px #ff8a24,0 0 13px #ff6a14a8,0 0 24px #ff5b0870;box-shadow:inset 0 0 8px #ff8a2428,0 0 8px #ff741b35}
+body[data-skin="nixie"] .flap-char:before{inset:2px 3px auto;height:28%;border-radius:50%;background:linear-gradient(180deg,#fff1ce22,transparent)}
+body[data-skin="nixie"] .flap-char:after{display:none}
+body[data-skin="nixie"] .flap-char.punct{border-color:transparent;background:transparent;box-shadow:none;color:#ffad45}
+body[data-skin="nixie"] .flap-char.flip{animation:nixie-pulse .25s ease-out}
+@keyframes nixie-pulse{50%{filter:brightness(1.35)}}
+body[data-skin="nixie"] .skin-control select{border-color:#75401f;background:#160d08;color:#ffb36b}
 
-/* Match the taller metric cards in Safari's browser landscape viewport. */
-@media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
-  .price-panel{
-    min-height:clamp(108px,26dvh,132px);
-  }
-}
+/* Miami 80s: restrained cyan/magenta neon on a deep midnight surface. */
+body[data-skin="miami"]{--amber:#71e8ef;--amber-soft:#ff75c8;--muted:#9bb9d0;--dim:#8295b0;background:radial-gradient(ellipse at 15% 8%,#273c7650,transparent 42%),radial-gradient(ellipse at 85% 85%,#7d236b25,transparent 40%),#070811}
+body[data-skin="miami"] .clock-shell{border-color:#37566e;background:linear-gradient(145deg,#15172a,#0c1020 55%,#090a13);box-shadow:0 25px 75px #000e,inset 0 1px 0 #b8faff20,inset 0 0 0 5px #0008,inset 0 0 38px #000b}
+body[data-skin="miami"] .brand{color:#ff8bcf}
+body[data-skin="miami"] .price-panel,body[data-skin="miami"] .data-cell{border-color:#315c75;background:linear-gradient(145deg,#11182a,#090d19);box-shadow:inset 0 0 16px #000c,0 3px 8px #0009}
+body[data-skin="miami"] .price-panel{box-shadow:inset 0 0 18px #000d,0 0 0 1px #ff6dc51c,0 3px 8px #0009}
+body[data-skin="miami"] .flap-char{height:auto;min-width:.57em;padding:0 .025em;border:0;border-radius:0;background:transparent;color:#8cf6fa;text-shadow:0 0 5px #38dce9,0 0 13px #21c8e8a8;box-shadow:none}
+body[data-skin="miami"] .flap-char:before,body[data-skin="miami"] .flap-char:after{display:none}
+body[data-skin="miami"] .flap-char.punct{color:#ff83ce;text-shadow:0 0 8px #ff4db4}
+body[data-skin="miami"] .flap-char.flip{animation:miami-glow .24s ease-out}
+@keyframes miami-glow{50%{text-shadow:0 0 8px #fff,0 0 18px #ff64c7}}
+body[data-skin="miami"] .data-cell:nth-child(odd){border-color:#4b426f}
+body[data-skin="miami"] .skin-control select{border-color:#315c75;background:#0b1020;color:#8cf6fa}
+
+/* Matrix: clean phosphor-green typography with no falling-code distraction. */
+body[data-skin="matrix"]{--amber:#83f5a0;--amber-soft:#4bc878;--muted:#83b894;--dim:#628b70;background:radial-gradient(ellipse at 50% 8%,#0d472544,transparent 48%),linear-gradient(145deg,#050e08,#020503 78%)}
+body[data-skin="matrix"] .clock-shell{border-color:#245a35;background:linear-gradient(145deg,#0b1a10,#06100a 55%,#030805);box-shadow:0 25px 75px #000e,inset 0 1px 0 #a6ffba18,inset 0 0 0 5px #0008,inset 0 0 38px #000b}
+body[data-skin="matrix"] .brand{color:#8bf6a6}
+body[data-skin="matrix"] .price-panel,body[data-skin="matrix"] .data-cell{border-color:#245a35;background:linear-gradient(145deg,#08150c,#030805);box-shadow:inset 0 0 16px #000e,0 3px 8px #0009}
+body[data-skin="matrix"] .flap-char{height:auto;min-width:.57em;padding:0 .015em;border:0;border-radius:0;background:transparent;color:#a0ffb3;text-shadow:0 0 5px #39e86b88,0 0 12px #1ac64b55;box-shadow:none}
+body[data-skin="matrix"] .flap-char:before,body[data-skin="matrix"] .flap-char:after{display:none}
+body[data-skin="matrix"] .flap-char.punct{color:#65c982;text-shadow:0 0 6px #26b95455}
+body[data-skin="matrix"] .flap-char.flip{animation:matrix-flicker .2s steps(2,end)}
+@keyframes matrix-flicker{50%{opacity:.72}}
+body[data-skin="matrix"] .skin-control select{border-color:#245a35;background:#06100a;color:#a0ffb3}
+
+@media(prefers-reduced-motion:reduce){body[data-skin] .flap-char.flip{animation:none}}

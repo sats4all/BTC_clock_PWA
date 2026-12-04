@@ -1,7 +1,7 @@
 {
-  "name": "Bitcoin Clock",
+  "name": "BTC Clock Studio",
   "short_name": "BTC Clock",
-  "description": "A retro split-flap Bitcoin network clock.",
+  "description": "A Bitcoin network clock with selectable visual skins.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
