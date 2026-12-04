@@ -1,4 +1,4 @@
-const CACHE = "btc-clock-studio-v8-header-display-refinement";
+const CACHE = "btc-clock-studio-v9-selector-focus-inset";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
