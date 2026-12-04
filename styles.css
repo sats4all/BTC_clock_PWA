@@ -1011,3 +1011,83 @@ body[data-skin="matrix"] .price-live .price-source{
   box-shadow:inset 0 0 0 1px var(--skin-accent,#d28d3d),
              inset 0 0 0 3px color-mix(in srgb,var(--skin-accent,#d28d3d) 38%,transparent);
 }
+
+
+/* Nixie Tube refinement: build a warmer, glass-encased filament impression.
+   The luminous core stays crisp; the halo remains outside the filament. */
+body[data-skin="nixie"] .seven-segment .segment{
+  opacity:.20;
+  background:linear-gradient(180deg,#7f3028 0%,#a94a38 48%,#67251f 100%);
+  box-shadow:0 0 2px #9f3b2b66;
+}
+body[data-skin="nixie"] .seven-segment .segment.is-on{
+  opacity:1;
+  background:linear-gradient(180deg,#a94331 0%,#ff8752 18%,#ffd0a0 47%,#ff8b55 72%,#a63a2b 100%);
+  box-shadow:0 0 1px 1px #ffbd8b88,0 0 3px #ff8a55,0 0 8px #f0643c99,0 0 15px #d94a3270;
+}
+body[data-skin="nixie"] .seven-segment .segment.is-on::after{
+  content:"";position:absolute;inset:1px;
+  background:linear-gradient(90deg,#ffffff22,transparent 28%,#fff0d044 52%,transparent 78%,#ffffff18);
+  clip-path:inherit;pointer-events:none;
+}
+/* Punctuation and EH/s use filament-shaped SVG strokes, not ordinary text. */
+body[data-skin="nixie"] .flap-char.nixie-tube-glyph{
+  position:relative;color:transparent!important;-webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;overflow:visible;
+}
+body[data-skin="nixie"] .flap-char.nixie-tube-glyph:before,
+body[data-skin="nixie"] .flap-char.nixie-tube-glyph:after{display:none!important}
+body[data-skin="nixie"] .flap-char.nixie-tube-glyph:has(.nixie-glyph){min-width:.42em}
+body[data-skin="nixie"] .flap-char.nixie-tube-glyph:has(.nixie-glyph) .nixie-glyph{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  fill:none;stroke:#ff9a68;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 1px #ffd0a0) drop-shadow(0 0 3px #f36b48) drop-shadow(0 0 7px #c84a36aa);
+}
+body[data-skin="nixie"] .flap-char.nixie-tube-glyph:has(.nixie-glyph) .nixie-glyph circle{
+  fill:#ff9a68;stroke:#ffd0a0;stroke-width:1.1;
+}
+body[data-skin="nixie"] .unit{
+  color:#e87855!important;text-shadow:none!important;
+  font-weight:700;letter-spacing:.13em;
+  -webkit-text-stroke:.25px #ffad7d;
+}
+body[data-skin="nixie"] .time-separator{
+  color:#e87855!important;text-shadow:none!important;
+  -webkit-text-stroke:.35px #ffad7d;
+}
+
+body[data-skin="nixie"] .time-separator.nixie-tube-glyph{
+  position:relative;color:transparent!important;font-size:0;
+  width:.34em;min-width:.34em;display:inline-block;
+}
+body[data-skin="nixie"] .time-separator.nixie-tube-glyph .nixie-glyph{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  fill:none;stroke:#ff9a68;stroke-width:3.2;stroke-linecap:round;
+  filter:drop-shadow(0 0 1px #ffd0a0) drop-shadow(0 0 3px #f36b48) drop-shadow(0 0 7px #c84a36aa);
+}
+body[data-skin="nixie"] .time-separator.nixie-tube-glyph .nixie-glyph circle{
+  fill:#ff9a68;stroke:#ffd0a0;stroke-width:1.1;
+}
+
+
+/* Final Nixie balance: keep punctuation and unit glyphs tube-shaped and crisp,
+   but do not add a luminous halo or make them brighter than the display text.
+   The glass/filament glow treatment is reserved for the numeric segments. */
+body[data-skin="nixie"] .flap-char.nixie-tube-glyph .nixie-glyph,
+body[data-skin="nixie"] .time-separator.nixie-tube-glyph .nixie-glyph{
+  filter:none!important;
+  stroke:#d66b50!important;
+  stroke-width:3.2!important;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+body[data-skin="nixie"] .flap-char.nixie-tube-glyph .nixie-glyph circle,
+body[data-skin="nixie"] .time-separator.nixie-tube-glyph .nixie-glyph circle{
+  fill:#d66b50!important;
+  stroke:#9d4638!important;
+  stroke-width:.8!important;
+}
+body[data-skin="nixie"] .unit{
+  text-shadow:none!important;
+  filter:none!important;
+}

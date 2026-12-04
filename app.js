@@ -41,6 +41,30 @@ function addSevenSegmentLayer(tile, character) {
   tile.appendChild(layer);
 }
 
+
+function addNixieGlyphLayer(tile, character) {
+  const glyphs = {
+    "$": '<path d="M23 7 C19 3 8 4 7 12 C6 19 25 18 25 28 C25 37 12 41 6 34 M16 1 V46"/>',
+    ",": '<path d="M18 31 C18 36 14 41 10 45"/>',
+    ".": '<circle cx="16" cy="39" r="3.2"/>',
+    ":": '<circle cx="16" cy="15" r="2.5"/><circle cx="16" cy="35" r="2.5"/>',
+    "/": '<path d="M25 5 L7 43"/>',
+    "E": '<path d="M25 5 H8 V43 H25 M9 24 H22"/>',
+    "H": '<path d="M8 5 V43 M24 5 V43 M8 24 H24"/>',
+    "s": '<path d="M24 10 C18 5 8 8 8 15 C8 22 24 20 24 29 C24 38 14 43 7 36"/>'
+  };
+  const path = glyphs[character];
+  if (!path) return;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 32 48");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("nixie-glyph");
+  svg.innerHTML = path;
+  tile.classList.add("nixie-tube-glyph");
+  tile.appendChild(svg);
+}
+
 function renderFlap(id, value) {
   const element = $(id);
   if (!element) return;
@@ -56,6 +80,7 @@ function renderFlap(id, value) {
     if (!punctuation) tile.dataset.ghost = "8";
     tile.textContent = character;
     if (!punctuation) addSevenSegmentLayer(tile, character);
+    else addNixieGlyphLayer(tile, character);
     if (!punctuation && old[index] !== undefined && old[index] !== character) {
       tile.classList.add("flip");
       tile.addEventListener("animationend", () => tile.classList.remove("flip"), { once: true });
@@ -80,6 +105,7 @@ function renderTimeFlap(id, value) {
       const separator = document.createElement("span");
       separator.className = "time-separator";
       separator.textContent = ":";
+      addNixieGlyphLayer(separator, ":");
       element.appendChild(separator);
     }
     const group = document.createElement("span");

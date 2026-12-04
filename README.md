@@ -28,3 +28,6 @@ Studio refinement: the header now places the skin selector at the upper right an
 
 
 Header refinement: the skin selector keeps its original alignment with the brand, but its focus highlight is now drawn inside the control rather than outside it. This prevents the active-state ring from overlapping the top-right screw or crowding the SKIN label.
+
+
+Final Nixie balance: numeric segments retain the warm red-orange glass/filament core, darker edges, and restrained outer halo. Punctuation ($, comma, decimal point, colon) and the EH/s glyphs retain the same custom tube-like stroke construction but have no added glow/filter and no extra brightness.
