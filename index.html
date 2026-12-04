@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#11100e" id="theme-color">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="BTC Clock">
+<meta name="apple-mobile-web-app-title" content="Bitcoin Clock">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="description" content="A retro split-flap Bitcoin network clock.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
-<title>BTC Clock Studio</title>
+<title>Bitcoin Clock</title>
 </head>
 <body>
 <main class="clock-shell">
@@ -20,18 +20,7 @@
   <header class="topline">
     <div class="brand"><span class="bitcoin-mark">₿</span><span>BITCOIN CLOCK</span></div>
     <div class="header-actions">
-      <div class="skin-control">
-        <span class="skin-label">SKIN</span>
-        <button class="skin-trigger" id="skin-trigger" type="button" aria-label="Choose visual skin" aria-haspopup="listbox" aria-expanded="false" aria-controls="skin-menu">
-          <span id="skin-current">Original</span><span class="skin-chevron" aria-hidden="true"></span>
-        </button>
-        <div class="skin-menu" id="skin-menu" role="listbox" aria-label="Visual skins" hidden>
-          <button class="skin-option" type="button" role="option" aria-selected="true" data-skin-choice="original"><span class="skin-swatch"></span><span>Original</span><span class="skin-check" aria-hidden="true">✓</span></button>
-          <button class="skin-option" type="button" role="option" aria-selected="false" data-skin-choice="nixie"><span class="skin-swatch"></span><span>Nixie Tube</span><span class="skin-check" aria-hidden="true">✓</span></button>
-          <button class="skin-option" type="button" role="option" aria-selected="false" data-skin-choice="miami"><span class="skin-swatch"></span><span>Miami 80s</span><span class="skin-check" aria-hidden="true">✓</span></button>
-          <button class="skin-option" type="button" role="option" aria-selected="false" data-skin-choice="matrix"><span class="skin-swatch"></span><span>Matrix</span><span class="skin-check" aria-hidden="true">✓</span></button>
-        </div>
-      </div>
+      <label class="skin-control" for="skin-select"><span>SKIN</span><select id="skin-select" aria-label="Choose visual skin"><option value="original">Original</option><option value="nixie">Nixie Tube</option><option value="miami">Miami 80s</option><option value="matrix">Matrix</option></select></label>
       <div class="live"><span class="live-dot"></span><span id="connection">CONNECTING</span></div>
     </div>
   </header>

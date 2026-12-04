@@ -23,28 +23,52 @@ async function getJSON(path) {
 const previousDisplays = new Map();
 
 function addSevenSegmentLayer(tile, character) {
-  // Only numeric characters use the segmented display.
-  // Currency, punctuation and units stay in the shared IBM Plex Mono font.
-  if (!/^[0-9]$/.test(character)) return false;
-
   const patterns = {
     "0":"abcdef", "1":"bc", "2":"abdeg", "3":"abcdg",
     "4":"bcfg", "5":"acdfg", "6":"acdefg", "7":"abc",
-    "8":"abcdefg", "9":"abcdfg"
+    "8":"abcdefg", "9":"abcdfg",
+    "E":"adefg", "H":"bcefg", "s":"acdfg"
   };
   const active = patterns[character];
+  const special = {"$":"dollar", ",":"comma", ".":"dot", "/":"slash"}[character];
+  if (!active && !special) return false;
+
   const layer = document.createElement("span");
-  layer.className = "seven-segment";
+  layer.className = `seven-segment${/^[0-9]$/.test(character) ? "" : ` nixie-only glyph-${special || "letter"}`}`;
   layer.setAttribute("aria-hidden", "true");
-
-  for (const name of "abcdefg") {
-    const segment = document.createElement("i");
-    segment.className = `segment segment-${name}${active.includes(name) ? " is-on" : ""}`;
-    layer.appendChild(segment);
+  if (active) {
+    for (const name of "abcdefg") {
+      const segment = document.createElement("i");
+      segment.className = `segment segment-${name}${active.includes(name) ? " is-on" : ""}`;
+      layer.appendChild(segment);
+    }
   }
-
+  if (character === "$") {
+    for (const name of "abcdefg") {
+      const segment = document.createElement("i");
+      segment.className = `segment segment-${name}${"acdfg".includes(name) ? " is-on" : ""}`;
+      layer.appendChild(segment);
+    }
+    const stem = document.createElement("i");
+    stem.className = "segment-currency";
+    layer.appendChild(stem);
+  } else if (character === "." || character === ",") {
+    const dot = document.createElement("i");
+    dot.className = "segment-dot";
+    layer.appendChild(dot);
+    if (character === ",") {
+      const tail = document.createElement("i");
+      tail.className = "segment-tail";
+      layer.appendChild(tail);
+    }
+  } else if (character === "/") {
+    const slash = document.createElement("i");
+    slash.className = "segment-slash";
+    layer.appendChild(slash);
+  }
   tile.appendChild(layer);
-  tile.classList.add("segmented-glyph");
+  if (!/^[0-9]$/.test(character)) tile.classList.add("segmented-glyph");
+  if (special) tile.classList.add(`glyph-${special}`);
   return true;
 }
 function renderFlap(id, value) {
@@ -130,20 +154,16 @@ function fitAllFlapDisplays() {
 
 // Visual skins only change presentation. The original design remains the default.
 const SKINS = {
-  original: { label: "Original", theme: "#11100e" },
-  nixie: { label: "Nixie Tube", theme: "#100905" },
-  miami: { label: "Miami 80s", theme: "#090914" },
-  matrix: { label: "Matrix", theme: "#030a06" }
+  original: { theme: "#11100e" },
+  nixie: { theme: "#100905" },
+  miami: { theme: "#090914" },
+  matrix: { theme: "#030a06" }
 };
 function applySkin(name, persist = false) {
   const skin = Object.prototype.hasOwnProperty.call(SKINS, name) ? name : "original";
   document.body.dataset.skin = skin;
-  const currentLabel = $("skin-current");
-  if (currentLabel) currentLabel.textContent = SKINS[skin].label;
-  document.querySelectorAll("[data-skin-choice]").forEach(option => {
-    const selected = option.dataset.skinChoice === skin;
-    option.setAttribute("aria-selected", String(selected));
-  });
+  const selector = $("skin-select");
+  if (selector && selector.value !== skin) selector.value = skin;
   const themeColor = $("theme-color");
   if (themeColor) themeColor.content = SKINS[skin].theme;
   if (persist) {
@@ -155,65 +175,7 @@ function initSkinSelector() {
   let saved = "original";
   try { saved = localStorage.getItem("btc-clock-skin") || "original"; } catch { /* Use Original when storage is unavailable. */ }
   applySkin(saved);
-
-  const control = document.querySelector(".skin-control");
-  const trigger = $("skin-trigger");
-  const menu = $("skin-menu");
-  if (!control || !trigger || !menu) return;
-
-  const setOpen = open => {
-    menu.hidden = !open;
-    trigger.setAttribute("aria-expanded", String(open));
-  };
-
-  trigger.addEventListener("click", () => {
-    const opening = menu.hidden;
-    setOpen(opening);
-    if (opening) menu.querySelector('[aria-selected="true"]')?.focus();
-  });
-
-  menu.addEventListener("click", event => {
-    const option = event.target.closest("[data-skin-choice]");
-    if (!option) return;
-    applySkin(option.dataset.skinChoice, true);
-    setOpen(false);
-    trigger.focus();
-  });
-
-  menu.addEventListener("keydown", event => {
-    const options = [...menu.querySelectorAll("[data-skin-choice]")];
-    const current = options.indexOf(document.activeElement);
-    if (event.key === "Escape") {
-      event.preventDefault();
-      setOpen(false);
-      trigger.focus();
-    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      const direction = event.key === "ArrowDown" ? 1 : -1;
-      options[(current + direction + options.length) % options.length]?.focus();
-    } else if (event.key === "Home" || event.key === "End") {
-      event.preventDefault();
-      options[event.key === "Home" ? 0 : options.length - 1]?.focus();
-    }
-  });
-
-  trigger.addEventListener("keydown", event => {
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      setOpen(true);
-      menu.querySelector('[aria-selected="true"]')?.focus();
-    }
-  });
-
-  document.addEventListener("pointerdown", event => {
-    if (!control.contains(event.target)) setOpen(false);
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !menu.hidden) {
-      setOpen(false);
-      trigger.focus();
-    }
-  });
+  $("skin-select")?.addEventListener("change", event => applySkin(event.target.value, true));
 }
 
 let blockTimestamp = null;
