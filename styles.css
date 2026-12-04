@@ -751,3 +751,166 @@ body[data-skin="miami"] .skin-control select{color:#ff91d2;border-color:#ff79c9}
 body[data-skin="miami"] .skin-control:after{border-color:#ff91d2}
 body[data-skin="miami"] .footer-meta{border-top-color:#ff79c9}
 body[data-skin="miami"] .credit{color:#ff91d2}
+
+
+/* BTC Clock Studio — crisp display system.
+   Glow is an outer light effect only; numeral edges remain geometrically sharp. */
+.seven-segment{display:none}
+
+body[data-skin="nixie"] .flap-char:not(.punct),
+body[data-skin="matrix"] .flap-char:not(.punct){
+  position:relative;
+  display:inline-block;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;
+  background:none!important;
+  filter:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible;
+}
+body[data-skin="nixie"] .flap-char:before,
+body[data-skin="nixie"] .flap-char:after,
+body[data-skin="matrix"] .flap-char:before,
+body[data-skin="matrix"] .flap-char:after{display:none!important}
+
+body[data-skin="nixie"] .seven-segment,
+body[data-skin="matrix"] .seven-segment{
+  position:absolute;
+  inset:0.08em 0.045em;
+  display:block;
+  pointer-events:none;
+}
+.seven-segment .segment{
+  position:absolute;
+  display:block;
+  background:currentColor;
+  opacity:.075;
+}
+.seven-segment .segment-a,
+.seven-segment .segment-g,
+.seven-segment .segment-d{
+  left:24%;width:52%;height:8%;
+  clip-path:polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%);
+}
+.seven-segment .segment-a{top:2%}
+.seven-segment .segment-g{top:46%}
+.seven-segment .segment-d{bottom:2%}
+.seven-segment .segment-f,
+.seven-segment .segment-b,
+.seven-segment .segment-e,
+.seven-segment .segment-c{
+  width:9%;height:39%;
+  clip-path:polygon(0 7%,50% 0,100% 7%,100% 93%,50% 100%,0 93%);
+}
+.seven-segment .segment-f{left:13%;top:7%}
+.seven-segment .segment-b{right:13%;top:7%}
+.seven-segment .segment-e{left:13%;bottom:7%}
+.seven-segment .segment-c{right:13%;bottom:7%}
+
+body[data-skin="nixie"] .seven-segment{color:#ff9a58}
+body[data-skin="nixie"] .seven-segment .segment{opacity:.12;background:#a94335}
+body[data-skin="nixie"] .seven-segment .segment.is-on{
+  opacity:1;
+  background:#ffad70;
+  box-shadow:0 0 1px #fff0d4,0 0 3px #ff9a58,0 0 7px #f06a36,0 0 13px #d84a2a88;
+}
+body[data-skin="matrix"] .seven-segment{color:#a0ffb3}
+body[data-skin="matrix"] .seven-segment .segment{opacity:.10;background:#34794b}
+body[data-skin="matrix"] .seven-segment .segment.is-on{
+  opacity:1;
+  background:#a0ffb3;
+  box-shadow:0 0 1px #e2ffe8,0 0 3px #61e985,0 0 8px #1ac64b88;
+}
+
+/* Miami: preserve the font's clean contours; add a restrained halo outside. */
+body[data-skin="miami"] .flap-char:not(.punct){
+  color:#8cf6fa!important;
+  -webkit-text-fill-color:#8cf6fa!important;
+  text-shadow:none!important;
+  filter:drop-shadow(0 0 2px #21c8e8a0) drop-shadow(0 0 5px #21c8e855)!important;
+  background:none!important;
+}
+body[data-skin="miami"] .flap-char.punct,
+body[data-skin="miami"] .time-separator,
+body[data-skin="miami"] .unit,
+body[data-skin="miami"] .price-source{
+  text-shadow:none!important;
+}
+
+/* Original: explicit secondary amber on every non-numeric display element.
+   No changes to the original split-flap geometry or flip animation. */
+body[data-skin="original"] .flap-char.punct,
+body[data-skin="original"] .time-separator,
+body[data-skin="original"] .unit,
+body[data-skin="original"] .price-source,
+body[data-skin="original"] .price-live .price-source{
+  color:#e6b36f!important;
+  -webkit-text-fill-color:#e6b36f!important;
+  text-shadow:0 0 3px #d28d3d35!important;
+}
+body[data-skin="original"] .live-dot{background:#d28d3d!important}
+body[data-skin="original"] .skin-control select{color:#e6b36f!important}
+body[data-skin="original"] .skin-control:after{border-color:#e6b36f!important}
+body[data-skin="original"] .credit{color:#e6b36f!important}
+
+/* Matrix signature: italicized, clipped LED segments inspired by the supplied
+   green seven-segment reference. Geometry is intentionally distinct from Nixie. */
+body[data-skin="matrix"]{
+  --skin-accent:#65dc89;
+  --skin-secondary:#a8ffba;
+}
+body[data-skin="matrix"] .seven-segment{
+  inset:0.055em 0.035em;
+  color:#a8ffba;
+}
+body[data-skin="matrix"] .seven-segment .segment{
+  border-radius:0;
+  opacity:.13;
+  background:#286b3b;
+}
+/* Horizontal bars: long, narrow parallelograms with crisp clipped ends. */
+body[data-skin="matrix"] .seven-segment .segment-a,
+body[data-skin="matrix"] .seven-segment .segment-g,
+body[data-skin="matrix"] .seven-segment .segment-d{
+  left:20%;
+  width:60%;
+  height:8%;
+  clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);
+}
+body[data-skin="matrix"] .seven-segment .segment-a{top:2%}
+body[data-skin="matrix"] .seven-segment .segment-g{top:46%}
+body[data-skin="matrix"] .seven-segment .segment-d{bottom:2%}
+/* Uprights lean forward, giving Matrix its own italic digital character. */
+body[data-skin="matrix"] .seven-segment .segment-f,
+body[data-skin="matrix"] .seven-segment .segment-b,
+body[data-skin="matrix"] .seven-segment .segment-e,
+body[data-skin="matrix"] .seven-segment .segment-c{
+  width:12%;
+  height:39%;
+  clip-path:polygon(34% 0,100% 0,66% 100%,0 100%);
+}
+body[data-skin="matrix"] .seven-segment .segment-f{left:10%;top:7%}
+body[data-skin="matrix"] .seven-segment .segment-b{right:10%;top:7%}
+body[data-skin="matrix"] .seven-segment .segment-e{left:10%;bottom:7%}
+body[data-skin="matrix"] .seven-segment .segment-c{right:10%;bottom:7%}
+body[data-skin="matrix"] .seven-segment .segment.is-on{
+  opacity:1;
+  background:linear-gradient(180deg,#caff79 0%,#a8f52c 45%,#79c900 100%);
+  box-shadow:0 0 1px #efffd0,0 0 3px #a8f52c,0 0 7px #65dc8980;
+}
+/* Matrix secondary elements use a lighter phosphor tone than the digits. */
+body[data-skin="matrix"] .flap-char.punct,
+body[data-skin="matrix"] .time-separator,
+body[data-skin="matrix"] .unit,
+body[data-skin="matrix"] .price-source,
+body[data-skin="matrix"] .price-live .price-source,
+body[data-skin="matrix"] .credit,
+body[data-skin="matrix"] .skin-control select{
+  color:#a8ffba!important;
+  -webkit-text-fill-color:#a8ffba!important;
+}
+body[data-skin="matrix"] .live-dot{background:#65dc89!important}
+body[data-skin="matrix"] .skin-control:after{border-color:#a8ffba!important}

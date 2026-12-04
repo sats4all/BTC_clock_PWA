@@ -19,3 +19,6 @@ GitHub Pages: https://sats4all.github.io/BTC_clock_PWA/
 
 ## Verification status
 The package is checked for archive integrity, expected files, JavaScript syntax, manifest JSON, and preservation of existing application element IDs. It has not been published or tested on the user's iPhone. Verify the four skins in portrait and landscape after deployment.
+
+
+Matrix skin update: slanted, clipped seven-segment LED geometry based on the supplied green display reference. Active segments remain sharp; glow stays outside the segment edges. Matrix punctuation and metadata use a lighter phosphor-green secondary accent.

@@ -21,6 +21,26 @@ async function getJSON(path) {
 }
 
 const previousDisplays = new Map();
+
+function addSevenSegmentLayer(tile, character) {
+  const patterns = {
+    "0":"abcdef", "1":"bc", "2":"abdeg", "3":"abcdg",
+    "4":"bcfg", "5":"acdfg", "6":"acdefg", "7":"abc",
+    "8":"abcdefg", "9":"abcdfg"
+  };
+  const active = patterns[character];
+  if (!active) return;
+  const layer = document.createElement("span");
+  layer.className = "seven-segment";
+  layer.setAttribute("aria-hidden", "true");
+  for (const name of "abcdefg") {
+    const segment = document.createElement("i");
+    segment.className = `segment segment-${name}${active.includes(name) ? " is-on" : ""}`;
+    layer.appendChild(segment);
+  }
+  tile.appendChild(layer);
+}
+
 function renderFlap(id, value) {
   const element = $(id);
   if (!element) return;
@@ -35,6 +55,7 @@ function renderFlap(id, value) {
     tile.className = `flap-char${punctuation ? " punct" : ""}`;
     if (!punctuation) tile.dataset.ghost = "8";
     tile.textContent = character;
+    if (!punctuation) addSevenSegmentLayer(tile, character);
     if (!punctuation && old[index] !== undefined && old[index] !== character) {
       tile.classList.add("flip");
       tile.addEventListener("animationend", () => tile.classList.remove("flip"), { once: true });
@@ -68,6 +89,7 @@ function renderTimeFlap(id, value) {
       tile.className = "flap-char";
       tile.dataset.ghost = "8";
       tile.textContent = character;
+      addSevenSegmentLayer(tile, character);
       const flatIndex = groupIndex * 3 + digitIndex;
       if (old[flatIndex] !== undefined && old[flatIndex] !== character) {
         tile.classList.add("flip");
