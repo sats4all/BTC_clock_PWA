@@ -33,6 +33,7 @@ function renderFlap(id, value) {
     const tile = document.createElement("span");
     const punctuation = !/[0-9]/.test(character);
     tile.className = `flap-char${punctuation ? " punct" : ""}`;
+    if (!punctuation) tile.dataset.ghost = "8";
     tile.textContent = character;
     if (!punctuation && old[index] !== undefined && old[index] !== character) {
       tile.classList.add("flip");
@@ -65,6 +66,7 @@ function renderTimeFlap(id, value) {
     [...part].forEach((character, digitIndex) => {
       const tile = document.createElement("span");
       tile.className = "flap-char";
+      tile.dataset.ghost = "8";
       tile.textContent = character;
       const flatIndex = groupIndex * 3 + digitIndex;
       if (old[flatIndex] !== undefined && old[flatIndex] !== character) {
