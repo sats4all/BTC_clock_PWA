@@ -606,3 +606,148 @@ body[data-skin="matrix"] .skin-control select{color:#83f5a0;border-color:#367a4b
 body[data-skin="matrix"] .skin-control:after{border-color:#83f5a0}
 body[data-skin="matrix"] .footer-meta{border-top-color:#367a4b}
 body[data-skin="matrix"] .credit{color:#65dc89}
+
+
+/* Studio visual direction update:
+   Original remains the approved split-flap design; only its secondary accent
+   is made explicit and consistently applied to non-numeric characters and
+   metadata. The mechanical digit animation and geometry are untouched. */
+body[data-skin="original"]{
+  --skin-accent:#d28d3d;
+  --skin-secondary:#e6b36f;
+}
+body[data-skin="original"] .flap-char.punct,
+body[data-skin="original"] .time-separator,
+body[data-skin="original"] .unit,
+body[data-skin="original"] .price-source,
+body[data-skin="original"] .price-live .price-source{
+  color:#e6b36f;
+  text-shadow:0 0 5px #d28d3d45;
+}
+body[data-skin="original"] .live-dot{background:#d28d3d}
+body[data-skin="original"] .skin-control select{color:#e6b36f;border-color:#8c6742}
+body[data-skin="original"] .skin-control:after{border-color:#e6b36f}
+body[data-skin="original"] .footer-meta{border-top-color:#8c6742}
+body[data-skin="original"] .credit{color:#e6b36f}
+
+/* Nixie / Numitron-inspired glass display:
+   Square-cornered seven-segment geometry, warm active filaments, and a
+   subdued ghost image of the inactive segments. No rounded capsule housing. */
+body[data-skin="nixie"]{
+  --skin-accent:#ed7950;
+  --skin-secondary:#d66b50;
+}
+body[data-skin="nixie"] .flap-char{
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  min-width:.57em;
+  height:1.16em;
+  padding:0 .025em;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:transparent;
+  text-shadow:none;
+  box-shadow:none;
+  font-size:1em;
+}
+body[data-skin="nixie"] .flap-char:before{
+  content:"8";
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  height:auto;
+  border:0;
+  border-radius:0;
+  background:none;
+  color:#b84d38;
+  opacity:.25;
+  font:inherit;
+  text-shadow:0 0 3px #a83e30,0 0 7px #8e3028;
+  z-index:-1;
+  pointer-events:none;
+}
+/* Draw the active digit as a seven-segment mask. A fixed-width monospace
+   digit remains centered in its existing display cell. */
+body[data-skin="nixie"] .flap-char:not(.punct){
+  color:#ffad70;
+  -webkit-text-fill-color:transparent;
+  background:linear-gradient(#ffbd83,#ff8954);
+  -webkit-background-clip:text;
+  background-clip:text;
+  text-shadow:0 0 4px #ff9a58,0 0 10px #f06a36a8,0 0 19px #e6532c55;
+  font-family:"IBM Plex Mono",monospace;
+  font-weight:600;
+  filter:drop-shadow(0 0 2px #f06a36) drop-shadow(0 0 5px #c8472c66);
+  border-radius:0;
+}
+body[data-skin="nixie"] .flap-char.punct{
+  color:#d66b50;
+  -webkit-text-fill-color:#d66b50;
+  background:none;
+  text-shadow:0 0 4px #d66b50,0 0 9px #a84436a0;
+  border:0;
+  box-shadow:none;
+}
+body[data-skin="nixie"] .unit,
+body[data-skin="nixie"] .time-separator,
+body[data-skin="nixie"] .price-source,
+body[data-skin="nixie"] .price-live .price-source{
+  color:#d66b50;
+}
+body[data-skin="nixie"] .live-dot{background:#ed7950}
+body[data-skin="nixie"] .skin-control select{color:#ed7950;border-color:#91452f}
+body[data-skin="nixie"] .skin-control:after{border-color:#ed7950}
+body[data-skin="nixie"] .footer-meta{border-top-color:#a84b35}
+body[data-skin="nixie"] .credit{color:#ed7950}
+
+/* Matrix: classic angular segmented numerals, phosphor-green on black.
+   Keep the same secondary-accent rule as Nixie, but within green hues. */
+body[data-skin="matrix"]{
+  --skin-accent:#65dc89;
+  --skin-secondary:#65dc89;
+}
+body[data-skin="matrix"] .flap-char.punct,
+body[data-skin="matrix"] .time-separator,
+body[data-skin="matrix"] .unit,
+body[data-skin="matrix"] .price-source,
+body[data-skin="matrix"] .price-live .price-source{
+  color:#65dc89;
+  text-shadow:0 0 5px #26b95470,0 0 9px #26b95435;
+}
+
+/* Miami: bent neon-tube character treatment, cyan active numerals and pink
+   punctuation / separators. Maintain restraint and preserve the layout. */
+body[data-skin="miami"]{
+  --skin-accent:#ff79c9;
+  --skin-secondary:#ff79c9;
+}
+body[data-skin="miami"] .flap-char:not(.punct){
+  color:#8cf6fa;
+  text-shadow:0 0 5px #38dce9,0 0 13px #21c8e8a8,0 0 20px #21c8e855;
+  filter:drop-shadow(0 0 2px #21c8e8);
+  font-weight:600;
+}
+body[data-skin="miami"] .flap-char.punct,
+body[data-skin="miami"] .time-separator,
+body[data-skin="miami"] .unit,
+body[data-skin="miami"] .price-source,
+body[data-skin="miami"] .price-live .price-source{
+  color:#ff79c9;
+  -webkit-text-fill-color:#ff79c9;
+  text-shadow:0 0 5px #ff4db4a0,0 0 10px #ff4db455;
+}
+
+/* Keep punctuation/accent treatment consistent in all secondary labels. */
+body[data-skin="matrix"] .live-dot{background:#65dc89}
+body[data-skin="matrix"] .skin-control select{color:#83f5a0;border-color:#367a4b}
+body[data-skin="matrix"] .skin-control:after{border-color:#83f5a0}
+body[data-skin="matrix"] .footer-meta{border-top-color:#367a4b}
+body[data-skin="matrix"] .credit{color:#65dc89}
+body[data-skin="miami"] .live-dot{background:#ff79c9}
+body[data-skin="miami"] .skin-control select{color:#ff91d2;border-color:#ff79c9}
+body[data-skin="miami"] .skin-control:after{border-color:#ff91d2}
+body[data-skin="miami"] .footer-meta{border-top-color:#ff79c9}
+body[data-skin="miami"] .credit{color:#ff91d2}
