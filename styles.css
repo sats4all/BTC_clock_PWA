@@ -443,3 +443,64 @@ body[data-skin="matrix"] .skin-control:after{border-color:#83f5a0}
 
 /* Original retains its approved amber hardware palette. */
 body[data-skin="original"]{--skin-accent:#d28d3d}
+
+
+/* Nixie tube detail refinement:
+   Keep the active numerals warm amber-orange. The glass envelope and its
+   inactive/ghost appearance get a dim red-orange tint, rather than shifting
+   the whole skin toward red. */
+body[data-skin="nixie"] .flap-char{
+  color:#ff9a58;
+  text-shadow:
+    0 0 4px #ff9a58,
+    0 0 10px #f06a36a8,
+    0 0 19px #e6532c55;
+  background:
+    radial-gradient(ellipse at 50% 42%,#e65a3820 0,#8d2f2015 46%,#100605 82%),
+    linear-gradient(90deg,#4a17102a,#10060522 48%,#4a17102a);
+  border-color:#87412f;
+  box-shadow:
+    inset 0 0 8px #d94d3024,
+    0 0 6px #b9422b35,
+    0 0 13px #a9342020;
+}
+body[data-skin="nixie"] .flap-char:before{
+  background:linear-gradient(180deg,#ffe4cf20,transparent);
+}
+/* Punctuation and non-numeric display characters (currency, decimal marks,
+   and EH/s) are generated as .punct tiles; explicitly match their tube glow. */
+body[data-skin="nixie"] .flap-char.punct{
+  color:#ff9a58;
+  text-shadow:0 0 4px #ff8b50,0 0 10px #e6532c88;
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+
+/* Subtle reflected accent in the screw heads and their retaining rings.
+   Preserve the original metal texture and slot geometry. */
+body[data-skin="nixie"]{
+  --screw-reflect:#a84b35;
+  --screw-highlight:#d58b68;
+}
+body[data-skin="miami"]{
+  --screw-reflect:#4b6f9c;
+  --screw-highlight:#9c8ac8;
+}
+body[data-skin="matrix"]{
+  --screw-reflect:#39794b;
+  --screw-highlight:#8bc49a;
+}
+body[data-skin="original"]{
+  --screw-reflect:#8c5a35;
+  --screw-highlight:#d0b18a;
+}
+body[data-skin] .screw{
+  background:radial-gradient(circle at 30% 25%,
+    var(--screw-highlight,#d0b18a) 0 8%,
+    #8a765c 18%,#51483d 43%,#211d19 76%);
+  box-shadow:
+    0 1px 4px #000,
+    0 0 0 1px color-mix(in srgb,var(--screw-reflect,#8c5a35) 72%,transparent),
+    inset 0 0 2px color-mix(in srgb,var(--screw-highlight,#d0b18a) 42%,transparent);
+}
