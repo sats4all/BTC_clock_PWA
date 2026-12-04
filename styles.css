@@ -344,3 +344,102 @@ body[data-skin="matrix"] .flap-char.flip{animation:matrix-flicker .2s steps(2,en
 body[data-skin="matrix"] .skin-control select{border-color:#245a35;background:#06100a;color:#a0ffb3}
 
 @media(prefers-reduced-motion:reduce){body[data-skin] .flap-char.flip{animation:none}}
+
+
+/* Studio skin polish: carry each skin's accent consistently through the
+   selector, live indicator, source label and footer. Keep the hardware screws
+   and the approved dashboard geometry unchanged. */
+.skin-control{position:relative}
+.skin-control select{
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:23px;
+  border-color:var(--skin-accent,#66503a);
+  color:var(--skin-accent,#e3c18f);
+}
+.skin-control:after{
+  content:"";
+  position:absolute;
+  right:8px;
+  top:50%;
+  width:5px;
+  height:5px;
+  border-right:1.5px solid var(--skin-accent,#e3c18f);
+  border-bottom:1.5px solid var(--skin-accent,#e3c18f);
+  transform:translateY(-70%) rotate(45deg);
+  pointer-events:none;
+}
+.live-dot{background:var(--skin-accent,#d28d3d);box-shadow:0 0 6px color-mix(in srgb,var(--skin-accent,#d28d3d) 55%,transparent)}
+@keyframes beacon{
+  0%,100%{opacity:.68;box-shadow:0 0 3px color-mix(in srgb,var(--skin-accent,#d28d3d) 35%,transparent)}
+  50%{opacity:1;box-shadow:0 0 10px color-mix(in srgb,var(--skin-accent,#d28d3d) 85%,transparent),0 0 16px color-mix(in srgb,var(--skin-accent,#d28d3d) 30%,transparent)}
+}
+.price-source,.price-live .price-source{color:var(--skin-accent,#98724a)}
+.footer-meta{border-top-color:var(--skin-accent,#5b4935)}
+.credit{color:var(--skin-accent,#9c876b)}
+
+/* Nixie: move from bright yellow-orange toward the deeper red-amber glow
+   of vintage gas-discharge tubes. Digits remain clear, individually housed
+   in subtle glass envelopes rather than split-flap cards. */
+body[data-skin="nixie"]{
+  --amber:#ff713d;
+  --amber-soft:#e65a32;
+  --muted:#c77a60;
+  --dim:#98614f;
+  --line:#713322;
+  --skin-accent:#e96b45;
+}
+body[data-skin="nixie"] .brand{color:#f18a65}
+body[data-skin="nixie"] .flap-char{
+  min-width:.57em;
+  height:1.2em;
+  padding:0 .055em;
+  border:1px solid #91452f;
+  border-radius:48% 48% 43% 43%;
+  background:
+    radial-gradient(ellipse at 50% 34%,#ffb08b25 0,#e45b3220 38%,#170806 80%),
+    linear-gradient(90deg,#2b100b55,#08040333 48%,#2b100b55);
+  color:#ff8956;
+  text-shadow:0 0 4px #ff7849,0 0 11px #ed4e26b0,0 0 21px #d83a1b70;
+  box-shadow:inset 0 0 8px #f46a3a30,0 0 7px #e84c2b35,0 0 15px #b9361c20;
+}
+body[data-skin="nixie"] .flap-char:before{
+  inset:2px 3px auto;
+  height:25%;
+  border-radius:50%;
+  background:linear-gradient(180deg,#fff0df20,transparent);
+}
+body[data-skin="nixie"] .skin-control select{
+  border-color:#91452f;
+  background:#160907;
+  color:#f18a65;
+}
+body[data-skin="nixie"] .skin-control:after{border-color:#f18a65}
+body[data-skin="nixie"] .price-source,
+body[data-skin="nixie"] .price-live .price-source{color:#e96b45}
+body[data-skin="nixie"] .footer-meta{border-top-color:#91452f}
+body[data-skin="nixie"] .credit{color:#e96b45}
+
+/* Miami and Matrix intentionally use clean luminous typography, not the
+   mechanical split-flap treatment. Their distinct glow/flicker transitions
+   remain subtle and readable. */
+body[data-skin="miami"]{--skin-accent:#ff79c9}
+body[data-skin="miami"] .live-dot{background:#ff79c9}
+body[data-skin="miami"] .price-source,
+body[data-skin="miami"] .price-live .price-source{color:#ff79c9}
+body[data-skin="miami"] .footer-meta{border-top-color:#ff79c9}
+body[data-skin="miami"] .credit{color:#ff91d2}
+body[data-skin="miami"] .skin-control select{border-color:#ff79c9;color:#ff91d2}
+body[data-skin="miami"] .skin-control:after{border-color:#ff91d2}
+
+body[data-skin="matrix"]{--skin-accent:#65dc89}
+body[data-skin="matrix"] .live-dot{background:#65dc89}
+body[data-skin="matrix"] .price-source,
+body[data-skin="matrix"] .price-live .price-source{color:#65dc89}
+body[data-skin="matrix"] .footer-meta{border-top-color:#367a4b}
+body[data-skin="matrix"] .credit{color:#65dc89}
+body[data-skin="matrix"] .skin-control select{border-color:#367a4b;color:#83f5a0}
+body[data-skin="matrix"] .skin-control:after{border-color:#83f5a0}
+
+/* Original retains its approved amber hardware palette. */
+body[data-skin="original"]{--skin-accent:#d28d3d}
