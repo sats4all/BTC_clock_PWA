@@ -338,7 +338,24 @@ body[data-skin="matrix"] .flap-char.flip{animation:matrix-flicker .2s steps(2,en
 @keyframes matrix-flicker{50%{opacity:.72}}
 body[data-skin="matrix"] .skin-control select{border-color:#245a35;background:#06100a;color:#a0ffb3}
 
-@media(prefers-reduced-motion:reduce){body[data-skin] .flap-char.flip{animation:none}}
+@media(prefers-reduced-motion:reduce){
+  body[data-skin="miami"] .flap-char.flip,
+  body[data-skin="matrix"] .flap-char.flip{animation:none}
+}
+
+/* Desktop browser only: keep the two-card network column at the same
+   natural card height as the other metrics. Do not affect installed PWAs
+   or narrow/mobile browser viewports. */
+@media (display-mode: browser) and (min-width: 900px){
+  .data-grid{align-items:start}
+  .data-column{align-self:start}
+  .data-column .data-cell{
+    height:auto;
+    flex:0 0 auto;
+    min-height:112px;
+  }
+}
+
 
 
 /* Studio skin polish: carry each skin's accent consistently through the
