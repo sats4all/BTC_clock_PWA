@@ -23,8 +23,8 @@ async function getJSON(path) {
 const previousDisplays = new Map();
 
 function addSevenSegmentLayer(tile, character) {
-  // Nixie segment geometry is reserved exclusively for numeric digits.
-  // Currency symbols, punctuation, separators and units remain ordinary text.
+  // Nixie segment geometry is reserved exclusively for digits 0–9.
+  // Symbols, punctuation and units remain ordinary IBM Plex Mono text.
   if (!/^[0-9]$/.test(character)) return false;
 
   const patterns = {
@@ -59,10 +59,12 @@ function renderFlap(id, value) {
     const tile = document.createElement("span");
     const punctuation = !/[0-9]/.test(character);
     tile.className = `flap-char${punctuation ? " punct" : ""}`;
+    const textGlyphClass = {"$":"glyph-dollar", ",":"glyph-comma", ".":"glyph-dot", "/":"glyph-slash"}[character];
+    if (textGlyphClass) tile.classList.add(textGlyphClass);
     if (!punctuation) tile.dataset.ghost = "8";
     tile.textContent = character;
     addSevenSegmentLayer(tile, character);
-    if (!punctuation && old[index] !== undefined && old[index] !== character) {
+    if (document.body.dataset.skin !== "nixie" && !punctuation && old[index] !== undefined && old[index] !== character) {
       tile.classList.add("flip");
       tile.addEventListener("animationend", () => tile.classList.remove("flip"), { once: true });
     }
@@ -97,7 +99,7 @@ function renderTimeFlap(id, value) {
       tile.textContent = character;
       addSevenSegmentLayer(tile, character);
       const flatIndex = groupIndex * 3 + digitIndex;
-      if (old[flatIndex] !== undefined && old[flatIndex] !== character) {
+      if (document.body.dataset.skin !== "nixie" && old[flatIndex] !== undefined && old[flatIndex] !== character) {
         tile.classList.add("flip");
         tile.addEventListener("animationend", () => tile.classList.remove("flip"), { once: true });
       }

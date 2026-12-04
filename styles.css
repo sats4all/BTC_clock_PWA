@@ -301,7 +301,6 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 .skin-control select:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(max-width:390px){.header-actions{gap:7px}.skin-control{gap:3px}.skin-control select{max-width:91px;padding-left:5px}.live{font-size:7px;letter-spacing:.06em}}
 
-/* Nixie Tube: warm glass numerals, not split-flap cards. */
 
 
 
@@ -311,7 +310,6 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 
 
 
-@keyframes nixie-pulse{50%{filter:brightness(1.35)}}
 
 
 /* Miami 80s: restrained cyan/magenta neon on a deep midnight surface. */
@@ -780,9 +778,9 @@ body[data-skin="miami"] .flap-char.punct, body[data-skin="miami"] .time-separato
              inset 0 0 0 3px color-mix(in srgb,var(--skin-accent,#d28d3d) 38%,transparent);
 }
 
-/* NIXIE — one authoritative style section.
-   Only digits use the Nixie segment overlay. Currency, punctuation, separators
-   and unit text retain the shared IBM Plex Mono typography and USD accent. */
+/* NIXIE — single authoritative skin section.
+   Digits 0–9 use tube segments. Every other glyph remains IBM Plex Mono text.
+   No split-flap animation is used in Nixie. */
 body[data-skin="nixie"]{
   --amber:#ff9b35;
   --amber-soft:#d87522;
@@ -808,14 +806,15 @@ body[data-skin="nixie"] .data-cell{
   box-shadow:inset 0 0 18px #000e,0 3px 8px #0009;
 }
 
-/* Non-numeric glyphs: ordinary IBM Plex Mono, coloured like the USD label. */
+/* Plain text glyphs: same IBM Plex Mono font, same accent as the USD label. */
 body[data-skin="nixie"] .flap-char{
   position:relative;
   isolation:isolate;
   overflow:visible;
-  color:var(--skin-secondary);
-  -webkit-text-fill-color:var(--skin-secondary);
-  text-shadow:none;
+  font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace!important;
+  color:var(--skin-secondary)!important;
+  -webkit-text-fill-color:var(--skin-secondary)!important;
+  text-shadow:none!important;
   box-shadow:none;
 }
 body[data-skin="nixie"] .flap-char:before,
@@ -827,28 +826,31 @@ body[data-skin="nixie"] .flap-char.segmented-glyph{
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
 }
-body[data-skin="nixie"] .flap-char.punct{
-  color:var(--skin-secondary)!important;
-  -webkit-text-fill-color:var(--skin-secondary)!important;
-}
+body[data-skin="nixie"] .flap-char.punct{min-width:.57em}
+body[data-skin="nixie"] .flap-char.glyph-comma,
+body[data-skin="nixie"] .flap-char.glyph-dot{min-width:.30em}
+body[data-skin="nixie"] .flap-char.glyph-slash{min-width:.42em}
 body[data-skin="nixie"] .time-separator{
+  position:relative;
+  width:auto;
+  min-width:.57em;
+  height:1.16em;
+  font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace!important;
   color:var(--skin-secondary)!important;
   -webkit-text-fill-color:var(--skin-secondary)!important;
-  font-family:inherit;
   text-shadow:none!important;
 }
 body[data-skin="nixie"] .time-separator:before,
-body[data-skin="nixie"] .time-separator:after{
-  display:none!important;
-  content:none!important;
-}
+body[data-skin="nixie"] .time-separator:after{display:none!important;content:none!important}
 body[data-skin="nixie"] .unit,
 body[data-skin="nixie"] .price-source,
 body[data-skin="nixie"] .price-live .price-source{
-  color:var(--skin-secondary);
+  font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace!important;
+  color:var(--skin-secondary)!important;
+  -webkit-text-fill-color:var(--skin-secondary)!important;
 }
 
-/* Numeric Nixie tubes: preserve the approved segment geometry and glow. */
+/* Only numeric digits receive the Nixie tube overlay. */
 body[data-skin="nixie"] .seven-segment{
   position:absolute;
   inset:.08em .045em;
@@ -891,16 +893,9 @@ body[data-skin="nixie"] .seven-segment .segment.is-on{
   background:linear-gradient(180deg,#a94331 0%,#ff8752 18%,#ffd0a0 47%,#ff8b55 72%,#a63a2b 100%);
   box-shadow:0 0 1px #ffbd8b88,0 0 2px #ff8a55,0 0 5px #f0643c70;
 }
-
-body[data-skin="nixie"] .live-dot{
-  background:#ed7950;
-  box-shadow:0 0 5px #ed795055;
-}
-body[data-skin="nixie"] .skin-control select{
-  border-color:#75401f;
-  background:#160d08;
-  color:#ffb36b;
-}
+body[data-skin="nixie"] .flap-char.flip{animation:none!important}
+body[data-skin="nixie"] .live-dot{background:#ed7950;box-shadow:0 0 5px #ed795055}
+body[data-skin="nixie"] .skin-control select{border-color:#75401f;background:#160d08;color:#ffb36b}
 body[data-skin="nixie"] .skin-control:after{border-color:#ed7950}
 body[data-skin="nixie"] .footer-meta{border-top-color:#a84b35}
 body[data-skin="nixie"] .credit{color:#ed7950}
