@@ -5,7 +5,7 @@ This is the skin-enabled continuation of BTC Clock PWA. The previously approved 
 ## What changed
 - Added a compact in-app skin selector in the header.
 - Original remains the default; the selected skin is saved locally on the device.
-- Nixie uses warm glass-tube-inspired numerals; Miami uses restrained cyan/magenta neon; Matrix uses phosphor-green typography.
+- Nixie uses warm red-orange filament segments for digits, currency/punctuation and EH/s unit glyphs; Miami uses restrained cyan/magenta neon; Matrix uses phosphor-green segmented numerals.
 - The existing data layout, calculations, Kraken Spot WebSocket, mempool.space data, portrait/landscape structure, and PWA assets are retained.
 
 ## Data sources
@@ -30,4 +30,15 @@ Studio refinement: the header now places the skin selector at the upper right an
 Header refinement: the skin selector keeps its original alignment with the brand, but its focus highlight is now drawn inside the control rather than outside it. This prevents the active-state ring from overlapping the top-right screw or crowding the SKIN label.
 
 
-Final Nixie balance: numeric segments retain the warm red-orange glass/filament core, darker edges, and restrained outer halo. Punctuation ($, comma, decimal point, colon) and the EH/s glyphs retain the same custom tube-like stroke construction but have no added glow/filter and no extra brightness.
+## Typography correction (2026-12-04)
+- Restored the shared, original text typography for punctuation, currency symbols, time separators, and units across all skins.
+- Removed custom SVG replacements for $, comma, decimal point, colon, and EH/s.
+- Kept the Nixie glass/filament treatment exclusively on numeric seven-segment digits.
+- Kept Original, Miami, and Matrix typography unchanged from the approved pre-SVG baseline.
+
+
+## Nixie typography correction (2026-12-04)
+- Consolidated Nixie-specific CSS into one authoritative section; removed earlier competing Nixie selector rules.
+- Added segmented Nixie glyphs for `$`, comma, decimal point, slash, and `E`, `H`, `s`; the time colon is rendered as two matching filament dots.
+- Active filaments are crisp red-orange with restrained edge glow; inactive neighbouring segments remain faint. No separate text glow is applied to punctuation or unit glyphs.
+- Original split-flap behavior and the Miami/Matrix skin rules are preserved.

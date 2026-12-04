@@ -1,4 +1,4 @@
-const CACHE = "btc-clock-studio-v11-nixie-final-balance";
+const CACHE = "btc-clock-studio-v12-typography-restored-nixie-glass";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {

@@ -21,56 +21,60 @@ async function getJSON(path) {
 }
 
 const previousDisplays = new Map();
-const displayRecords = new Map();
 
 function addSevenSegmentLayer(tile, character) {
   const patterns = {
     "0":"abcdef", "1":"bc", "2":"abdeg", "3":"abcdg",
     "4":"bcfg", "5":"acdfg", "6":"acdefg", "7":"abc",
-    "8":"abcdefg", "9":"abcdfg"
+    "8":"abcdefg", "9":"abcdfg",
+    "E":"adefg", "H":"bcefg", "s":"acdfg"
   };
   const active = patterns[character];
-  if (!active) return;
+  const special = {"$":"dollar", ",":"comma", ".":"dot", "/":"slash"}[character];
+  if (!active && !special) return false;
+
   const layer = document.createElement("span");
-  layer.className = "seven-segment";
+  layer.className = `seven-segment${/^[0-9]$/.test(character) ? "" : ` nixie-only glyph-${special || "letter"}`}`;
   layer.setAttribute("aria-hidden", "true");
-  for (const name of "abcdefg") {
-    const segment = document.createElement("i");
-    segment.className = `segment segment-${name}${active.includes(name) ? " is-on" : ""}`;
-    layer.appendChild(segment);
+  if (active) {
+    for (const name of "abcdefg") {
+      const segment = document.createElement("i");
+      segment.className = `segment segment-${name}${active.includes(name) ? " is-on" : ""}`;
+      layer.appendChild(segment);
+    }
+  }
+  if (character === "$") {
+    for (const name of "abcdefg") {
+      const segment = document.createElement("i");
+      segment.className = `segment segment-${name}${"acdfg".includes(name) ? " is-on" : ""}`;
+      layer.appendChild(segment);
+    }
+    const stem = document.createElement("i");
+    stem.className = "segment-currency";
+    layer.appendChild(stem);
+  } else if (character === "." || character === ",") {
+    const dot = document.createElement("i");
+    dot.className = "segment-dot";
+    layer.appendChild(dot);
+    if (character === ",") {
+      const tail = document.createElement("i");
+      tail.className = "segment-tail";
+      layer.appendChild(tail);
+    }
+  } else if (character === "/") {
+    const slash = document.createElement("i");
+    slash.className = "segment-slash";
+    layer.appendChild(slash);
   }
   tile.appendChild(layer);
+  if (!/^[0-9]$/.test(character)) tile.classList.add("segmented-glyph");
+  if (special) tile.classList.add(`glyph-${special}`);
+  return true;
 }
-
-
-function addNixieGlyphLayer(tile, character) {
-  const glyphs = {
-    "$": '<path d="M23 7 C19 3 8 4 7 12 C6 19 25 18 25 28 C25 37 12 41 6 34 M16 1 V46"/>',
-    ",": '<path d="M18 31 C18 36 14 41 10 45"/>',
-    ".": '<circle cx="16" cy="39" r="3.2"/>',
-    ":": '<circle cx="16" cy="15" r="2.5"/><circle cx="16" cy="35" r="2.5"/>',
-    "/": '<path d="M25 5 L7 43"/>',
-    "E": '<path d="M25 5 H8 V43 H25 M9 24 H22"/>',
-    "H": '<path d="M8 5 V43 M24 5 V43 M8 24 H24"/>',
-    "s": '<path d="M24 10 C18 5 8 8 8 15 C8 22 24 20 24 29 C24 38 14 43 7 36"/>'
-  };
-  const path = glyphs[character];
-  if (!path) return;
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 32 48");
-  svg.setAttribute("preserveAspectRatio", "none");
-  svg.setAttribute("aria-hidden", "true");
-  svg.classList.add("nixie-glyph");
-  svg.innerHTML = path;
-  tile.classList.add("nixie-tube-glyph");
-  tile.appendChild(svg);
-}
-
 function renderFlap(id, value) {
   const element = $(id);
   if (!element) return;
   const next = String(value);
-  displayRecords.set(id, { type: "flap", value: next });
   if (previousDisplays.get(id) === next) return;
   const previous = previousDisplays.get(id);
   const old = previous == null ? [] : [...previous];
@@ -81,8 +85,7 @@ function renderFlap(id, value) {
     tile.className = `flap-char${punctuation ? " punct" : ""}`;
     if (!punctuation) tile.dataset.ghost = "8";
     tile.textContent = character;
-    if (!punctuation) addSevenSegmentLayer(tile, character);
-    else if (document.body.dataset.skin === "nixie") addNixieGlyphLayer(tile, character);
+    addSevenSegmentLayer(tile, character);
     if (!punctuation && old[index] !== undefined && old[index] !== character) {
       tile.classList.add("flip");
       tile.addEventListener("animationend", () => tile.classList.remove("flip"), { once: true });
@@ -97,7 +100,6 @@ function renderTimeFlap(id, value) {
   const element = $(id);
   if (!element) return;
   const next = String(value);
-  displayRecords.set(id, { type: "time", value: next });
   if (previousDisplays.get(id) === next) return;
   const previous = previousDisplays.get(id);
   const old = previous == null ? [] : [...previous];
@@ -108,7 +110,6 @@ function renderTimeFlap(id, value) {
       const separator = document.createElement("span");
       separator.className = "time-separator";
       separator.textContent = ":";
-      if (document.body.dataset.skin === "nixie") addNixieGlyphLayer(separator, ":");
       element.appendChild(separator);
     }
     const group = document.createElement("span");
@@ -161,13 +162,6 @@ const SKINS = {
 function applySkin(name, persist = false) {
   const skin = Object.prototype.hasOwnProperty.call(SKINS, name) ? name : "original";
   document.body.dataset.skin = skin;
-  // Rebuild existing display nodes so skin-specific glyphs are added only
-  // for Nixie and removed again when switching to the other skins.
-  previousDisplays.clear();
-  for (const [id, record] of displayRecords) {
-    if (record.type === "time") renderTimeFlap(id, record.value);
-    else renderFlap(id, record.value);
-  }
   const selector = $("skin-select");
   if (selector && selector.value !== skin) selector.value = skin;
   const themeColor = $("theme-color");
