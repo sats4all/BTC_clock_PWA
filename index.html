@@ -20,7 +20,18 @@
   <header class="topline">
     <div class="brand"><span class="bitcoin-mark">₿</span><span>BITCOIN CLOCK</span></div>
     <div class="header-actions">
-      <label class="skin-control" for="skin-select"><span>SKIN</span><select id="skin-select" aria-label="Choose visual skin"><option value="original">Original</option><option value="nixie">Nixie Tube</option><option value="miami">Miami 80s</option><option value="matrix">Matrix</option></select></label>
+      <div class="skin-control">
+        <span class="skin-label">SKIN</span>
+        <button class="skin-trigger" id="skin-trigger" type="button" aria-label="Choose visual skin" aria-haspopup="listbox" aria-expanded="false" aria-controls="skin-menu">
+          <span id="skin-current">Original</span><span class="skin-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="skin-menu" id="skin-menu" role="listbox" aria-label="Visual skins" hidden>
+          <button class="skin-option" type="button" role="option" aria-selected="true" data-skin-choice="original"><span class="skin-swatch"></span><span>Original</span><span class="skin-check" aria-hidden="true">✓</span></button>
+          <button class="skin-option" type="button" role="option" aria-selected="false" data-skin-choice="nixie"><span class="skin-swatch"></span><span>Nixie Tube</span><span class="skin-check" aria-hidden="true">✓</span></button>
+          <button class="skin-option" type="button" role="option" aria-selected="false" data-skin-choice="miami"><span class="skin-swatch"></span><span>Miami 80s</span><span class="skin-check" aria-hidden="true">✓</span></button>
+          <button class="skin-option" type="button" role="option" aria-selected="false" data-skin-choice="matrix"><span class="skin-swatch"></span><span>Matrix</span><span class="skin-check" aria-hidden="true">✓</span></button>
+        </div>
+      </div>
       <div class="live"><span class="live-dot"></span><span id="connection">CONNECTING</span></div>
     </div>
   </header>

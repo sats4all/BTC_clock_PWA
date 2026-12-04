@@ -1,4 +1,4 @@
-const CACHE = "btc-clock-studio-v12-typography-restored-nixie-glass";
+const CACHE = "btc-clock-pwa-v13-custom-skin-picker";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {

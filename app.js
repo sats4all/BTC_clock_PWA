@@ -130,16 +130,20 @@ function fitAllFlapDisplays() {
 
 // Visual skins only change presentation. The original design remains the default.
 const SKINS = {
-  original: { theme: "#11100e" },
-  nixie: { theme: "#100905" },
-  miami: { theme: "#090914" },
-  matrix: { theme: "#030a06" }
+  original: { label: "Original", theme: "#11100e" },
+  nixie: { label: "Nixie Tube", theme: "#100905" },
+  miami: { label: "Miami 80s", theme: "#090914" },
+  matrix: { label: "Matrix", theme: "#030a06" }
 };
 function applySkin(name, persist = false) {
   const skin = Object.prototype.hasOwnProperty.call(SKINS, name) ? name : "original";
   document.body.dataset.skin = skin;
-  const selector = $("skin-select");
-  if (selector && selector.value !== skin) selector.value = skin;
+  const currentLabel = $("skin-current");
+  if (currentLabel) currentLabel.textContent = SKINS[skin].label;
+  document.querySelectorAll("[data-skin-choice]").forEach(option => {
+    const selected = option.dataset.skinChoice === skin;
+    option.setAttribute("aria-selected", String(selected));
+  });
   const themeColor = $("theme-color");
   if (themeColor) themeColor.content = SKINS[skin].theme;
   if (persist) {
@@ -151,7 +155,65 @@ function initSkinSelector() {
   let saved = "original";
   try { saved = localStorage.getItem("btc-clock-skin") || "original"; } catch { /* Use Original when storage is unavailable. */ }
   applySkin(saved);
-  $("skin-select")?.addEventListener("change", event => applySkin(event.target.value, true));
+
+  const control = document.querySelector(".skin-control");
+  const trigger = $("skin-trigger");
+  const menu = $("skin-menu");
+  if (!control || !trigger || !menu) return;
+
+  const setOpen = open => {
+    menu.hidden = !open;
+    trigger.setAttribute("aria-expanded", String(open));
+  };
+
+  trigger.addEventListener("click", () => {
+    const opening = menu.hidden;
+    setOpen(opening);
+    if (opening) menu.querySelector('[aria-selected="true"]')?.focus();
+  });
+
+  menu.addEventListener("click", event => {
+    const option = event.target.closest("[data-skin-choice]");
+    if (!option) return;
+    applySkin(option.dataset.skinChoice, true);
+    setOpen(false);
+    trigger.focus();
+  });
+
+  menu.addEventListener("keydown", event => {
+    const options = [...menu.querySelectorAll("[data-skin-choice]")];
+    const current = options.indexOf(document.activeElement);
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false);
+      trigger.focus();
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const direction = event.key === "ArrowDown" ? 1 : -1;
+      options[(current + direction + options.length) % options.length]?.focus();
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      options[event.key === "Home" ? 0 : options.length - 1]?.focus();
+    }
+  });
+
+  trigger.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      setOpen(true);
+      menu.querySelector('[aria-selected="true"]')?.focus();
+    }
+  });
+
+  document.addEventListener("pointerdown", event => {
+    if (!control.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !menu.hidden) {
+      setOpen(false);
+      trigger.focus();
+    }
+  });
 }
 
 let blockTimestamp = null;
