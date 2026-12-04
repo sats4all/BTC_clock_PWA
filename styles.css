@@ -780,17 +780,19 @@ body[data-skin="miami"] .flap-char.punct, body[data-skin="miami"] .time-separato
              inset 0 0 0 3px color-mix(in srgb,var(--skin-accent,#d28d3d) 38%,transparent);
 }
 
-/* Nixie Tube refinement: build a warmer, glass-encased filament impression.
-   The luminous core stays crisp; the halo remains outside the filament. */
-
-
-/* NIXIE — consolidated single-source rules.
-   All illuminated glyphs use crisp segment geometry. Glow is restrained and
-   belongs to the filament itself; punctuation and units do not get a separate halo. */
+/* NIXIE — one authoritative style section.
+   Only digits use the Nixie segment overlay. Currency, punctuation, separators
+   and unit text retain the shared IBM Plex Mono typography and USD accent. */
 body[data-skin="nixie"]{
-  --amber:#ff9b35;--amber-soft:#d87522;--muted:#c18a57;--dim:#8d6747;--line:#6e3d20;
-  --skin-accent:#ed7950;--skin-secondary:#d66b50;
-  --screw-reflect:#a84b35;--screw-highlight:#d58b68;
+  --amber:#ff9b35;
+  --amber-soft:#d87522;
+  --muted:#c18a57;
+  --dim:#8d6747;
+  --line:#6e3d20;
+  --skin-accent:#ed7950;
+  --skin-secondary:#d66b50;
+  --screw-reflect:#a84b35;
+  --screw-highlight:#d58b68;
   background:radial-gradient(ellipse at 50% 12%,#6c2b0d55 0,transparent 48%),linear-gradient(145deg,#160d08,#050403 78%);
 }
 body[data-skin="nixie"] .clock-shell{
@@ -801,36 +803,72 @@ body[data-skin="nixie"] .clock-shell{
 body[data-skin="nixie"] .brand{color:#ffad59}
 body[data-skin="nixie"] .price-panel,
 body[data-skin="nixie"] .data-cell{
-  border-color:#744326;background:linear-gradient(145deg,#1d1009,#090604);
+  border-color:#744326;
+  background:linear-gradient(145deg,#1d1009,#090604);
   box-shadow:inset 0 0 18px #000e,0 3px 8px #0009;
 }
+
+/* Non-numeric glyphs: ordinary IBM Plex Mono, coloured like the USD label. */
 body[data-skin="nixie"] .flap-char{
-  position:relative;isolation:isolate;overflow:visible;
-  min-width:.57em;height:1.16em;padding:0 .025em;
-  border:0;border-radius:0;background:transparent;
-  color:transparent;-webkit-text-fill-color:transparent;
-  text-shadow:none;box-shadow:none;font-size:1em;
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  color:var(--skin-secondary);
+  -webkit-text-fill-color:var(--skin-secondary);
+  text-shadow:none;
+  box-shadow:none;
 }
 body[data-skin="nixie"] .flap-char:before,
-body[data-skin="nixie"] .flap-char:after{display:none!important;content:none!important}
-body[data-skin="nixie"] .flap-char.segmented-glyph{color:transparent!important;-webkit-text-fill-color:transparent!important}
-body[data-skin="nixie"] .flap-char.punct.segmented-glyph{min-width:.57em}
-body[data-skin="nixie"] .flap-char.punct.segmented-glyph.glyph-dot,
-body[data-skin="nixie"] .flap-char.punct.segmented-glyph.glyph-comma{min-width:.34em}
-body[data-skin="nixie"] .flap-char.punct.segmented-glyph.glyph-slash{min-width:.42em}
+body[data-skin="nixie"] .flap-char:after{
+  display:none!important;
+  content:none!important;
+}
+body[data-skin="nixie"] .flap-char.segmented-glyph{
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+}
+body[data-skin="nixie"] .flap-char.punct{
+  color:var(--skin-secondary)!important;
+  -webkit-text-fill-color:var(--skin-secondary)!important;
+}
+body[data-skin="nixie"] .time-separator{
+  color:var(--skin-secondary)!important;
+  -webkit-text-fill-color:var(--skin-secondary)!important;
+  font-family:inherit;
+  text-shadow:none!important;
+}
+body[data-skin="nixie"] .time-separator:before,
+body[data-skin="nixie"] .time-separator:after{
+  display:none!important;
+  content:none!important;
+}
+body[data-skin="nixie"] .unit,
+body[data-skin="nixie"] .price-source,
+body[data-skin="nixie"] .price-live .price-source{
+  color:var(--skin-secondary);
+}
+
+/* Numeric Nixie tubes: preserve the approved segment geometry and glow. */
 body[data-skin="nixie"] .seven-segment{
-  position:absolute;inset:.08em .045em;display:block;pointer-events:none;
+  position:absolute;
+  inset:.08em .045em;
+  display:block;
+  pointer-events:none;
   color:#ff9a58;
 }
 body[data-skin="nixie"] .seven-segment .segment{
-  position:absolute;display:block;opacity:.19;
+  position:absolute;
+  display:block;
+  opacity:.19;
   background:linear-gradient(180deg,#7f3028 0%,#a94a38 48%,#67251f 100%);
   box-shadow:0 0 1px #9f3b2b55;
 }
 body[data-skin="nixie"] .seven-segment .segment-a,
 body[data-skin="nixie"] .seven-segment .segment-g,
 body[data-skin="nixie"] .seven-segment .segment-d{
-  left:24%;width:52%;height:10%;
+  left:24%;
+  width:52%;
+  height:10%;
   clip-path:polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%);
 }
 body[data-skin="nixie"] .seven-segment .segment-a{top:2%}
@@ -840,7 +878,8 @@ body[data-skin="nixie"] .seven-segment .segment-f,
 body[data-skin="nixie"] .seven-segment .segment-b,
 body[data-skin="nixie"] .seven-segment .segment-e,
 body[data-skin="nixie"] .seven-segment .segment-c{
-  width:11%;height:39%;
+  width:11%;
+  height:39%;
   clip-path:polygon(0 7%,50% 0,100% 7%,100% 93%,50% 100%,0 93%);
 }
 body[data-skin="nixie"] .seven-segment .segment-f{left:12%;top:7%}
@@ -852,51 +891,16 @@ body[data-skin="nixie"] .seven-segment .segment.is-on{
   background:linear-gradient(180deg,#a94331 0%,#ff8752 18%,#ffd0a0 47%,#ff8b55 72%,#a63a2b 100%);
   box-shadow:0 0 1px #ffbd8b88,0 0 2px #ff8a55,0 0 5px #f0643c70;
 }
-/* Currency sign: an S-shaped segmented tube crossed by a narrow stem. */
-body[data-skin="nixie"] .seven-segment.glyph-dollar .segment-currency{
-  position:absolute;left:47%;top:5%;width:6%;height:90%;display:block;
-  background:#ff9a58;opacity:1;border-radius:2px;
-  box-shadow:0 0 2px #ff8a55,0 0 4px #f0643c70;
+
+body[data-skin="nixie"] .live-dot{
+  background:#ed7950;
+  box-shadow:0 0 5px #ed795055;
 }
-/* Decimal and thousands marks use the same small filament, not text glyphs. */
-body[data-skin="nixie"] .seven-segment .segment-dot{
-  position:absolute;left:40%;bottom:7%;width:20%;height:10%;display:block;
-  border-radius:50%;background:#ffad70;opacity:1;
-  box-shadow:0 0 2px #ff8a55,0 0 4px #f0643c70;
+body[data-skin="nixie"] .skin-control select{
+  border-color:#75401f;
+  background:#160d08;
+  color:#ffb36b;
 }
-body[data-skin="nixie"] .seven-segment .segment-tail{
-  position:absolute;left:53%;bottom:0;width:8%;height:17%;display:block;
-  transform:rotate(28deg);transform-origin:top center;
-  background:#ff9a58;opacity:1;border-radius:2px;
-  box-shadow:0 0 2px #ff8a55;
-}
-body[data-skin="nixie"] .seven-segment .segment-slash{
-  position:absolute;left:45%;top:7%;width:10%;height:86%;display:block;
-  transform:skewX(-22deg);background:#ffad70;opacity:1;border-radius:2px;
-  box-shadow:0 0 2px #ff8a55,0 0 4px #f0643c70;
-}
-/* The time colon is two matching filament dots, vertically centred. */
-body[data-skin="nixie"] .time-separator{
-  position:relative;width:100%;min-width:0;height:1.16em;
-  color:transparent!important;font-size:1em;
-}
-body[data-skin="nixie"] .time-separator::before,
-body[data-skin="nixie"] .time-separator::after{
-  content:"";position:absolute;left:50%;width:.12em;height:.12em;
-  transform:translateX(-50%);border-radius:50%;
-  background:#ffad70;box-shadow:0 0 2px #ff8a55,0 0 4px #f0643c70;
-}
-body[data-skin="nixie"] .time-separator::before{top:25%}
-body[data-skin="nixie"] .time-separator::after{bottom:25%}
-body[data-skin="nixie"] .unit{color:#d66b50}
-body[data-skin="nixie"] .price-source,
-body[data-skin="nixie"] .price-live .price-source{color:#d66b50}
-body[data-skin="nixie"] .live-dot{background:#ed7950;box-shadow:0 0 5px #ed795055}
-body[data-skin="nixie"] .skin-control select{border-color:#75401f;background:#160d08;color:#ffb36b}
 body[data-skin="nixie"] .skin-control:after{border-color:#ed7950}
 body[data-skin="nixie"] .footer-meta{border-top-color:#a84b35}
 body[data-skin="nixie"] .credit{color:#ed7950}
-/* Nixie-only letter and punctuation overlays must not alter Matrix or other skins. */
-.seven-segment.nixie-only{display:none}
-body[data-skin="nixie"] .seven-segment.nixie-only{display:block}
-body[data-skin="matrix"] .seven-segment.nixie-only{display:none}

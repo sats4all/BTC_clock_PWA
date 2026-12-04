@@ -23,52 +23,28 @@ async function getJSON(path) {
 const previousDisplays = new Map();
 
 function addSevenSegmentLayer(tile, character) {
+  // Nixie segment geometry is reserved exclusively for numeric digits.
+  // Currency symbols, punctuation, separators and units remain ordinary text.
+  if (!/^[0-9]$/.test(character)) return false;
+
   const patterns = {
     "0":"abcdef", "1":"bc", "2":"abdeg", "3":"abcdg",
     "4":"bcfg", "5":"acdfg", "6":"acdefg", "7":"abc",
-    "8":"abcdefg", "9":"abcdfg",
-    "E":"adefg", "H":"bcefg", "s":"acdfg"
+    "8":"abcdefg", "9":"abcdfg"
   };
   const active = patterns[character];
-  const special = {"$":"dollar", ",":"comma", ".":"dot", "/":"slash"}[character];
-  if (!active && !special) return false;
-
   const layer = document.createElement("span");
-  layer.className = `seven-segment${/^[0-9]$/.test(character) ? "" : ` nixie-only glyph-${special || "letter"}`}`;
+  layer.className = "seven-segment";
   layer.setAttribute("aria-hidden", "true");
-  if (active) {
-    for (const name of "abcdefg") {
-      const segment = document.createElement("i");
-      segment.className = `segment segment-${name}${active.includes(name) ? " is-on" : ""}`;
-      layer.appendChild(segment);
-    }
+
+  for (const name of "abcdefg") {
+    const segment = document.createElement("i");
+    segment.className = `segment segment-${name}${active.includes(name) ? " is-on" : ""}`;
+    layer.appendChild(segment);
   }
-  if (character === "$") {
-    for (const name of "abcdefg") {
-      const segment = document.createElement("i");
-      segment.className = `segment segment-${name}${"acdfg".includes(name) ? " is-on" : ""}`;
-      layer.appendChild(segment);
-    }
-    const stem = document.createElement("i");
-    stem.className = "segment-currency";
-    layer.appendChild(stem);
-  } else if (character === "." || character === ",") {
-    const dot = document.createElement("i");
-    dot.className = "segment-dot";
-    layer.appendChild(dot);
-    if (character === ",") {
-      const tail = document.createElement("i");
-      tail.className = "segment-tail";
-      layer.appendChild(tail);
-    }
-  } else if (character === "/") {
-    const slash = document.createElement("i");
-    slash.className = "segment-slash";
-    layer.appendChild(slash);
-  }
+
   tile.appendChild(layer);
-  if (!/^[0-9]$/.test(character)) tile.classList.add("segmented-glyph");
-  if (special) tile.classList.add(`glyph-${special}`);
+  tile.classList.add("segmented-glyph");
   return true;
 }
 function renderFlap(id, value) {

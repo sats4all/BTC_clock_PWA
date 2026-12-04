@@ -1,4 +1,4 @@
-const CACHE = "btc-clock-pwa-v12-1-bitcoin-clock-title";
+const CACHE = "btc-clock-pwa-v12-2-nixie-text-restored";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
