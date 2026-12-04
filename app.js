@@ -21,6 +21,7 @@ async function getJSON(path) {
 }
 
 const previousDisplays = new Map();
+const displayRecords = new Map();
 
 function addSevenSegmentLayer(tile, character) {
   const patterns = {
@@ -69,6 +70,7 @@ function renderFlap(id, value) {
   const element = $(id);
   if (!element) return;
   const next = String(value);
+  displayRecords.set(id, { type: "flap", value: next });
   if (previousDisplays.get(id) === next) return;
   const previous = previousDisplays.get(id);
   const old = previous == null ? [] : [...previous];
@@ -80,7 +82,7 @@ function renderFlap(id, value) {
     if (!punctuation) tile.dataset.ghost = "8";
     tile.textContent = character;
     if (!punctuation) addSevenSegmentLayer(tile, character);
-    else addNixieGlyphLayer(tile, character);
+    else if (document.body.dataset.skin === "nixie") addNixieGlyphLayer(tile, character);
     if (!punctuation && old[index] !== undefined && old[index] !== character) {
       tile.classList.add("flip");
       tile.addEventListener("animationend", () => tile.classList.remove("flip"), { once: true });
@@ -95,6 +97,7 @@ function renderTimeFlap(id, value) {
   const element = $(id);
   if (!element) return;
   const next = String(value);
+  displayRecords.set(id, { type: "time", value: next });
   if (previousDisplays.get(id) === next) return;
   const previous = previousDisplays.get(id);
   const old = previous == null ? [] : [...previous];
@@ -105,7 +108,7 @@ function renderTimeFlap(id, value) {
       const separator = document.createElement("span");
       separator.className = "time-separator";
       separator.textContent = ":";
-      addNixieGlyphLayer(separator, ":");
+      if (document.body.dataset.skin === "nixie") addNixieGlyphLayer(separator, ":");
       element.appendChild(separator);
     }
     const group = document.createElement("span");
@@ -158,6 +161,13 @@ const SKINS = {
 function applySkin(name, persist = false) {
   const skin = Object.prototype.hasOwnProperty.call(SKINS, name) ? name : "original";
   document.body.dataset.skin = skin;
+  // Rebuild existing display nodes so skin-specific glyphs are added only
+  // for Nixie and removed again when switching to the other skins.
+  previousDisplays.clear();
+  for (const [id, record] of displayRecords) {
+    if (record.type === "time") renderTimeFlap(id, record.value);
+    else renderFlap(id, record.value);
+  }
   const selector = $("skin-select");
   if (selector && selector.value !== skin) selector.value = skin;
   const themeColor = $("theme-color");
