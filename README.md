@@ -22,3 +22,6 @@ The package is checked for archive integrity, expected files, JavaScript syntax,
 
 
 Matrix skin update: slanted, clipped seven-segment LED geometry based on the supplied green display reference. Active segments remain sharp; glow stays outside the segment edges. Matrix punctuation and metadata use a lighter phosphor-green secondary accent.
+
+
+Studio refinement: the header now places the skin selector at the upper right and the Live Network indicator on a second row at the left. Nixie inactive segments are slightly brighter and active filaments thicker; Matrix segments are thicker while retaining their slanted geometry. Secondary punctuation and units remain crisp without glow blur. The five lower data panels share one numeral scale.

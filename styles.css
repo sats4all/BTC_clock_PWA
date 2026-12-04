@@ -914,3 +914,85 @@ body[data-skin="matrix"] .skin-control select{
 }
 body[data-skin="matrix"] .live-dot{background:#65dc89!important}
 body[data-skin="matrix"] .skin-control:after{border-color:#a8ffba!important}
+
+/* Studio refinement — consistent hierarchy and crisp secondary characters. */
+.topline{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"brand skin" "live live";
+  align-items:center;
+  column-gap:10px;
+  row-gap:8px;
+}
+.brand{grid-area:brand;min-width:0}
+.header-actions{display:contents}
+.skin-control{grid-area:skin;justify-self:end;gap:5px}
+.live{grid-area:live;justify-self:start;align-self:center;margin-left:1px}
+@media(max-width:390px){
+  .topline{column-gap:6px;row-gap:7px}
+  .skin-control{gap:3px}
+  .skin-control select{max-width:91px;padding-left:5px}
+  .live{font-size:7px;letter-spacing:.06em}
+}
+
+/* The five lower information panels use one shared numeral scale. */
+#block-height,#halving,#hashrate,#block-age,.fee-value{
+  font-size:clamp(16px,4.5vw,22px)!important;
+}
+@media (orientation:landscape) and (max-height:600px){
+  #block-height,#halving,#hashrate,#block-age,.fee-value{
+    font-size:clamp(14px,2.4vw,21px)!important;
+  }
+}
+
+/* Nixie: slightly fuller filaments and more visible, unlit neighbours. */
+body[data-skin="nixie"] .seven-segment .segment{opacity:.16}
+body[data-skin="nixie"] .seven-segment .segment-a,
+body[data-skin="nixie"] .seven-segment .segment-g,
+body[data-skin="nixie"] .seven-segment .segment-d{height:10%}
+body[data-skin="nixie"] .seven-segment .segment-f,
+body[data-skin="nixie"] .seven-segment .segment-b,
+body[data-skin="nixie"] .seven-segment .segment-e,
+body[data-skin="nixie"] .seven-segment .segment-c{width:11%}
+body[data-skin="nixie"] .seven-segment .segment-f{left:12%}
+body[data-skin="nixie"] .seven-segment .segment-b{right:12%}
+body[data-skin="nixie"] .seven-segment .segment-e{left:12%}
+body[data-skin="nixie"] .seven-segment .segment-c{right:12%}
+
+/* Matrix: slightly heavier LED bars, retaining the slanted clipped profile. */
+body[data-skin="matrix"] .seven-segment .segment-a,
+body[data-skin="matrix"] .seven-segment .segment-g,
+body[data-skin="matrix"] .seven-segment .segment-d{
+  height:10%;
+  width:62%;
+  left:19%;
+}
+body[data-skin="matrix"] .seven-segment .segment-f,
+body[data-skin="matrix"] .seven-segment .segment-b,
+body[data-skin="matrix"] .seven-segment .segment-e,
+body[data-skin="matrix"] .seven-segment .segment-c{width:14%}
+body[data-skin="matrix"] .seven-segment .segment-f{left:9%}
+body[data-skin="matrix"] .seven-segment .segment-b{right:9%}
+body[data-skin="matrix"] .seven-segment .segment-e{left:9%}
+body[data-skin="matrix"] .seven-segment .segment-c{right:9%}
+
+/* Secondary characters are coloured, not blurred. Glow belongs to digits only. */
+body[data-skin="nixie"] .flap-char.punct,
+body[data-skin="nixie"] .time-separator,
+body[data-skin="nixie"] .unit,
+body[data-skin="nixie"] .price-source,
+body[data-skin="nixie"] .price-live .price-source,
+body[data-skin="miami"] .flap-char.punct,
+body[data-skin="miami"] .time-separator,
+body[data-skin="miami"] .unit,
+body[data-skin="miami"] .price-source,
+body[data-skin="miami"] .price-live .price-source,
+body[data-skin="matrix"] .flap-char.punct,
+body[data-skin="matrix"] .time-separator,
+body[data-skin="matrix"] .unit,
+body[data-skin="matrix"] .price-source,
+body[data-skin="matrix"] .price-live .price-source{
+  text-shadow:none!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+}
