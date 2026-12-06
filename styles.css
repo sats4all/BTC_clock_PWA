@@ -264,36 +264,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   .data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-bottom-label){top:calc(50% + 20px)}
   .data-cell > .fee-unit{top:calc(50% + 35px)}
   .data-cell.halving-cell > .halving-date{top:calc(50% + 21px)}
-  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 35px)}
-  .data-cell > .fee-values{height:32px}
-  .data-cell > .fee-values > .fee-value{height:32px}
-}
-@media (orientation:landscape) and (max-height:600px){
-  .data-cell, .network-column .data-cell{min-height:clamp(100px,25vh,124px)}
-  .data-cell > .eyebrow{top:13px}
-  .data-cell > .last-block-units, .data-cell > .fee-labels{top:calc(50% + 20px)}
-  .data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-bottom-label){top:calc(50% + 20px)}
-  .data-cell > .fee-unit{top:calc(50% + 35px)}
-  .data-cell.halving-cell > .halving-date{top:calc(50% + 20px)}
-  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 35px)}
-  .data-cell > .fee-values{height:32px}
-  .data-cell > .fee-values > .fee-value{height:32px;font-size:clamp(13px,1.9vw,18px)}
-  .data-cell > .last-block-units{font-size:6.5px;letter-spacing:.035em}
-}
-@media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
-  .data-cell, .network-column .data-cell{min-height:clamp(108px,26dvh,132px)}
-}
-
-/* Portrait card sizing: keep both columns on the same card height.
-   Do not let height:100% on the two-card network column stretch each card
-   to the full three-card block column height. Landscape sizing is untouched. */
-@media (orientation:portrait){
-  .data-column .data-cell{
-    height:auto;
-    flex:0 0 auto;
-    min-height:112px;
-  }
-}
+  
 @media (max-height:740px) and (orientation:portrait){
   .data-column .data-cell{min-height:92px}
 }
@@ -967,10 +938,8 @@ body[data-skin="nixie"] .credit{color:#ed7950}
   border-color:var(--skin-accent,var(--amber));
   box-shadow:0 0 10px color-mix(in srgb,var(--skin-accent,var(--amber)) 58%,transparent),inset 0 0 3px #fff8;
 }
-/* Next Halving follows the exact shared card geometry: title at the shared
-   eyebrow line, flap value at the shared numeral center, date on the same
-   baseline as the neighbouring metric labels, and its caption on the
-   mempool unit baseline. No custom grid or card-specific dimensions. */
+/* Next Halving shares the common card geometry. The bottom caption also
+   reuses the exact fee-unit class so its baseline matches sat/vB in landscape. */
 .data-cell.halving-cell > #halving{
   position:absolute;
   top:50%;
