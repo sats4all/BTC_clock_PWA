@@ -242,7 +242,7 @@ async function updateNetwork() {
     const blocksRemaining = nextHalving - height;
     renderFlap("halving", fmtInt(blocksRemaining));
     const estimatedHalving = new Date(Date.now() + blocksRemaining * EXPECTED_BLOCK_SECONDS * 1000);
-    $("halving-date").textContent = `EST. DATE · ${estimatedHalving.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).toUpperCase()}`;
+    $("halving-date").textContent = `${estimatedHalving.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).toUpperCase()}`;
     const hashrate = Number(hash.currentHashrate);
     renderFlap("hashrate", Number.isFinite(hashrate) && hashrate > 0 ? `${(hashrate / 1e18).toFixed(0)} EH/s` : "N/A");
     const lowFee = Number(fees.economyFee);

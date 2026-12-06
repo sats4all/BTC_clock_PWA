@@ -918,20 +918,20 @@ body[data-skin="nixie"] .footer-meta{border-top-color:#a84b35}
 body[data-skin="nixie"] .credit{color:#ed7950}
 
 
-/* Bitcoin Fear & Greed strip: minimal, unboxed, full-width and skin-aware. */
+/* Fear & Greed: larger dashboard LEDs, vertically centered in the free space. */
 .fear-greed{
   width:100%;
   display:grid;
   grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center;
-  column-gap:10px;
-  margin:16px 0 0;
-  padding:0 3px;
+  column-gap:clamp(10px,2.5vw,16px);
+  margin:auto 0;
+  padding:12px 3px;
   color:var(--muted);
 }
 .fear-greed-label{
   color:var(--skin-accent,var(--amber));
-  font-size:8px;
+  font-size:9px;
   font-weight:600;
   letter-spacing:.12em;
   white-space:nowrap;
@@ -939,54 +939,82 @@ body[data-skin="nixie"] .credit{color:#ed7950}
 .fear-greed-leds{
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:clamp(7px,2.4vw,16px);
+  gap:clamp(8px,2.2vw,16px);
   align-items:center;
   min-width:0;
 }
 .fear-greed-led{
   display:block;
-  width:clamp(8px,2.2vw,11px);
-  height:clamp(8px,2.2vw,11px);
+  width:clamp(22px,6vw,27px);
+  height:clamp(22px,6vw,27px);
   justify-self:center;
   border-radius:50%;
   background:color-mix(in srgb,var(--skin-accent,var(--amber)) 16%,#151515);
-  border:1px solid color-mix(in srgb,var(--skin-accent,var(--amber)) 35%,#302820);
-  box-shadow:inset 0 1px 2px #000b;
+  border:2px solid color-mix(in srgb,var(--skin-accent,var(--amber)) 35%,#302820);
+  box-shadow:inset 0 1px 3px #000b;
 }
 .fear-greed-led.is-on{
   background:var(--skin-accent,var(--amber));
   border-color:var(--skin-accent,var(--amber));
-  box-shadow:0 0 7px color-mix(in srgb,var(--skin-accent,var(--amber)) 55%,transparent),inset 0 0 2px #fff8;
+  box-shadow:0 0 10px color-mix(in srgb,var(--skin-accent,var(--amber)) 58%,transparent),inset 0 0 3px #fff8;
 }
-@media (orientation:landscape) and (max-height:600px){
-  .fear-greed{margin-top:9px;column-gap:12px}
-  .fear-greed-label{font-size:7px}
+/* Keep the halving card the same size as its neighbours. The date is static
+   typography in the active skin's digit colour, not a split-flap display. */
+.data-cell.halving-cell > #halving{
+  top:44%;
 }
-@media (max-width:360px){
-  .fear-greed{column-gap:7px}
-  .fear-greed-label{font-size:7px;letter-spacing:.08em}
-  .fear-greed-leds{gap:clamp(5px,1.8vw,8px)}
-}
-.data-cell > .halving-remaining-label{
-  top:calc(50% + 15px);
-  height:11px;
-  line-height:11px;
-  font-size:6.5px;
-}
-.data-cell > .halving-date{
-  top:calc(50% + 29px);
-  height:11px;
-  line-height:11px;
+.data-cell.halving-cell > .halving-remaining-label{
+  top:calc(50% + 17px);
+  height:10px;
+  line-height:10px;
   font-size:6.5px;
   letter-spacing:.045em;
 }
-@media (max-height:740px) and (orientation:portrait){
-  .data-cell > .halving-remaining-label{top:calc(50% + 12px)}
-  .data-cell > .halving-date{top:calc(50% + 25px)}
-  .fear-greed{margin-top:11px}
+.halving-date-wrap{
+  position:absolute;
+  top:calc(50% + 29px);
+  left:5px;
+  right:5px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  white-space:nowrap;
 }
-@media(max-width:360px){
-  .fear-greed{column-gap:6px}
+.halving-date{
+  color:var(--amber);
+  font-size:clamp(10px,2.8vw,12px);
+  font-weight:700;
+  letter-spacing:.035em;
+  line-height:1.15;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 7px color-mix(in srgb,var(--amber) 28%,transparent);
+}
+.halving-date-label{
+  color:var(--dim);
+  font-size:6px;
+  letter-spacing:.09em;
+  line-height:1.1;
+}
+@media (max-height:740px) and (orientation:portrait){
+  .fear-greed{padding:9px 3px}
+  .data-cell.halving-cell > .halving-remaining-label{top:calc(50% + 15px)}
+  .halving-date-wrap{top:calc(50% + 27px)}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .fear-greed{padding:7px 3px;column-gap:clamp(12px,2vw,22px)}
+  .fear-greed-label{font-size:8px}
+  .fear-greed-led{width:clamp(16px,4vh,22px);height:clamp(16px,4vh,22px)}
+  .fear-greed-leds{gap:clamp(8px,1.5vw,16px)}
+  .halving-date{font-size:clamp(9px,1.3vw,12px)}
+  .halving-date-label{font-size:6px}
+}
+@media (max-width:360px){
+  .fear-greed{column-gap:7px;padding-left:0;padding-right:0}
   .fear-greed-label{font-size:7px;letter-spacing:.08em}
+  .fear-greed-led{width:clamp(19px,5.8vw,23px);height:clamp(19px,5.8vw,23px)}
   .fear-greed-leds{gap:5px}
+  .halving-date{font-size:10px}
+  .data-cell.halving-cell > .halving-remaining-label{font-size:5.8px}
 }
