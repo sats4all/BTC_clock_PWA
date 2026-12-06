@@ -108,7 +108,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   justify-content:center;
   max-width:none;
 }
-.data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-remaining-label){
+.data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-bottom-label){
   position:absolute;
   top:calc(50% + 24px);
   left:7px;
@@ -261,8 +261,10 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   .data-cell, .network-column .data-cell{min-height:92px}
   .data-cell > .eyebrow{top:12px}
   .data-cell > .last-block-units, .data-cell > .fee-labels{top:calc(50% + 21px)}
-  .data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-remaining-label){top:calc(50% + 20px)}
+  .data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-bottom-label){top:calc(50% + 20px)}
   .data-cell > .fee-unit{top:calc(50% + 35px)}
+  .data-cell.halving-cell > .halving-date{top:calc(50% + 21px)}
+  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 35px)}
   .data-cell > .fee-values{height:32px}
   .data-cell > .fee-values > .fee-value{height:32px}
 }
@@ -270,8 +272,10 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   .data-cell, .network-column .data-cell{min-height:clamp(100px,25vh,124px)}
   .data-cell > .eyebrow{top:13px}
   .data-cell > .last-block-units, .data-cell > .fee-labels{top:calc(50% + 20px)}
-  .data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-remaining-label){top:calc(50% + 20px)}
+  .data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-bottom-label){top:calc(50% + 20px)}
   .data-cell > .fee-unit{top:calc(50% + 35px)}
+  .data-cell.halving-cell > .halving-date{top:calc(50% + 20px)}
+  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 35px)}
   .data-cell > .fee-values{height:32px}
   .data-cell > .fee-values > .fee-value{height:32px;font-size:clamp(13px,1.9vw,18px)}
   .data-cell > .last-block-units{font-size:6.5px;letter-spacing:.035em}
@@ -963,82 +967,66 @@ body[data-skin="nixie"] .credit{color:#ed7950}
   border-color:var(--skin-accent,var(--amber));
   box-shadow:0 0 10px color-mix(in srgb,var(--skin-accent,var(--amber)) 58%,transparent),inset 0 0 3px #fff8;
 }
-/* Halving card: five explicit rows keep every label and value separate
-   without changing the card dimensions or the surrounding dashboard layout. */
-.data-cell.halving-cell{
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  grid-template-rows:10px 32px 10px 14px 8px;
-  row-gap:2px;
-  align-content:center;
-  justify-items:center;
-  padding:4px 4px;
-  overflow:hidden;
-}
-.data-cell.halving-cell > .eyebrow,
-.data-cell.halving-cell > #halving,
-.data-cell.halving-cell > .halving-remaining-label,
-.data-cell.halving-cell > .halving-date-wrap{
-  position:static;
-  inset:auto;
-  width:100%;
-  height:auto;
+/* Next Halving follows the exact shared card geometry: title at the shared
+   eyebrow line, flap value at the shared numeral center, date on the same
+   baseline as the neighbouring metric labels, and its caption on the
+   mempool unit baseline. No custom grid or card-specific dimensions. */
+.data-cell.halving-cell > #halving{
+  position:absolute;
+  top:50%;
+  left:8px;
+  right:8px;
+  width:auto;
+  height:34px;
   min-height:0;
   margin:0;
   padding:0;
-  transform:none;
-  white-space:nowrap;
-}
-.data-cell.halving-cell > .eyebrow{
-  grid-row:1;
-  align-self:center;
-  font-size:8px;
-}
-.data-cell.halving-cell > #halving{
-  grid-row:2;
-  align-self:center;
+  transform:translateY(-50%);
   display:flex;
   align-items:center;
   justify-content:center;
-  height:32px;
-  font-size:clamp(16px,4.5vw,22px);
-  line-height:1;
   flex-wrap:nowrap;
+  white-space:nowrap;
+  font-size:inherit;
 }
-.data-cell.halving-cell > .halving-remaining-label{
-  grid-row:3;
-  align-self:center;
+.data-cell.halving-cell > .halving-date{
+  position:absolute;
+  top:calc(50% + 24px);
+  left:7px;
+  right:7px;
+  width:auto;
+  height:14px;
+  min-height:0;
+  margin:0;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--skin-accent,var(--amber));
+  font-size:7px;
+  font-weight:700;
+  letter-spacing:.07em;
+  line-height:14px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.data-cell.halving-cell > .halving-bottom-label{
+  position:absolute;
+  top:calc(50% + 42px);
+  left:7px;
+  right:7px;
+  width:auto;
+  height:13px;
+  min-height:0;
+  margin:0;
+  padding:0;
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:6px;
-  letter-spacing:.045em;
-  line-height:10px;
-}
-.data-cell.halving-cell > .halving-date-wrap{
-  grid-row:4 / span 2;
-  display:grid;
-  grid-template-rows:14px 8px;
-  row-gap:1px;
-  align-content:center;
-  justify-items:center;
-}
-.data-cell.halving-cell .halving-date{
-  grid-row:1;
-  color:var(--skin-accent,var(--amber));
-  font-size:8px;
-  font-weight:700;
-  letter-spacing:.08em;
-  line-height:14px;
-  font-variant-numeric:tabular-nums;
-  text-shadow:0 0 6px color-mix(in srgb,var(--skin-accent,var(--amber)) 24%,transparent);
-}
-.data-cell.halving-cell .halving-date-label{
-  grid-row:2;
-  color:var(--dim);
-  font-size:6px;
-  letter-spacing:.09em;
-  line-height:8px;
+  letter-spacing:.035em;
+  line-height:13px;
+  white-space:nowrap;
 }
 @media (max-height:740px) and (orientation:portrait){
   .fear-greed{padding:9px 3px}
