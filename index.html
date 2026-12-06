@@ -11,7 +11,7 @@
 <meta name="description" content="A retro split-flap Bitcoin network clock.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-v12-12-halving-baseline">
+<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-v12-12-halving-caption-landscape">
 <title>Bitcoin Clock</title>
 </head>
 <body>
@@ -33,7 +33,7 @@
     <div class="data-column block-column" aria-label="Block information">
       <article class="data-cell recessed"><div class="eyebrow">BLOCK HEIGHT</div><div class="flap-display value digits" id="block-height">---,---</div><div class="subvalue" aria-hidden="true"></div></article>
       <article class="data-cell last-block-cell recessed"><div class="eyebrow">TIME SINCE LAST BLOCK</div><div class="flap-display value digits last-block-value" id="block-age">--:--:--</div><div class="subvalue last-block-units"><span>HOURS</span><span>MINUTES</span><span>SECONDS</span></div></article>
-      <article class="data-cell halving-cell recessed"><div class="eyebrow">NEXT HALVING</div><div class="flap-display value digits" id="halving">---,---</div><div class="subvalue halving-date" id="halving-date">-- APR ----</div><div class="subvalue fee-unit halving-bottom-label">EST. BLOCKS REMAINING &amp; DATE</div></article>
+      <article class="data-cell halving-cell recessed"><div class="eyebrow">NEXT HALVING</div><div class="flap-display value digits" id="halving">---,---</div><div class="subvalue halving-date" id="halving-date">-- APR ----</div><div class="subvalue halving-bottom-label">EST. BLOCKS REMAINING &amp; DATE</div></article>
     </div>
     <div class="data-column network-column" aria-label="Network metrics">
       <article class="data-cell mempool-cell recessed">
@@ -61,6 +61,6 @@
     <div class="error" id="error" role="status" aria-live="polite"></div>
   </footer>
 </main>
-<script src="./app.js?v=btc-clock-pwa-v12-12-halving-baseline" defer></script>
+<script src="./app.js?v=btc-clock-pwa-v12-12-halving-caption-landscape" defer></script>
 </body>
 </html>
