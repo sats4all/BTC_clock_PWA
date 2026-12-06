@@ -1036,18 +1036,18 @@ body[data-skin="nixie"] .credit{color:#ed7950}
   .fear-greed-label{font-size:8px}
   .fear-greed-led{width:clamp(16px,4vh,22px);height:clamp(16px,4vh,22px)}
   .fear-greed-leds{gap:clamp(8px,1.5vw,16px)}
-  /* Match the bottom caption to Mempool's sat/vB line exactly in landscape. */
-  .data-cell.halving-cell > .halving-bottom-label{
-    top:calc(50% + 42px);
-    height:13px;
-    font-size:7px;
-    letter-spacing:.07em;
-    line-height:13px;
-  }
 }
 @media (max-width:360px){
   .fear-greed{column-gap:7px;padding-left:0;padding-right:0}
   .fear-greed-label{font-size:7px;letter-spacing:.08em}
   .fear-greed-led{width:clamp(19px,5.8vw,23px);height:clamp(19px,5.8vw,23px)}
   .fear-greed-leds{gap:5px}
+}
+
+/* Landscape-only alignment: place the Next Halving caption on the same
+   baseline as the Mempool Fee sat/vB unit. Portrait remains unchanged. */
+@media (orientation:landscape) and (max-height:600px){
+  .data-cell.halving-cell > .halving-bottom-label{
+    top:calc(50% + 35px);
+  }
 }
