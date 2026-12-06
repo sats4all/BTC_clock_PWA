@@ -11,7 +11,7 @@
 <meta name="description" content="A retro split-flap Bitcoin network clock.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-v12-13-landscape-caption-align">
+<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-v12-14-fear-greed-bar">
 <title>Bitcoin Clock</title>
 </head>
 <body>
@@ -51,8 +51,10 @@
   </section>
   <section class="fear-greed" aria-label="Bitcoin Fear and Greed Index">
     <span class="fear-greed-label">FEAR</span>
-    <div class="fear-greed-leds" id="fear-greed-leds" role="img" aria-label="Bitcoin Fear and Greed data loading">
-      <span class="fear-greed-led"></span><span class="fear-greed-led"></span><span class="fear-greed-led"></span><span class="fear-greed-led"></span><span class="fear-greed-led"></span>
+    <div class="fear-greed-meter" id="fear-greed-meter" role="img" aria-label="Bitcoin Fear and Greed data loading">
+      <div class="fear-greed-track" aria-hidden="true"></div>
+      <span class="fear-greed-marker" aria-hidden="true"></span>
+      <span class="fear-greed-value" id="fear-greed-value" aria-hidden="true">--</span>
     </div>
     <span class="fear-greed-label">GREED</span>
   </section>
@@ -61,6 +63,6 @@
     <div class="error" id="error" role="status" aria-live="polite"></div>
   </footer>
 </main>
-<script src="./app.js?v=btc-clock-pwa-v12-13-landscape-caption-align" defer></script>
+<script src="./app.js?v=btc-clock-pwa-v12-14-fear-greed-bar" defer></script>
 </body>
 </html>

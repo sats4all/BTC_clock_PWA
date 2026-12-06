@@ -273,13 +273,14 @@ async function updateFearGreed() {
     const payload = await response.json();
     const value = Number(payload?.data?.[0]?.value);
     if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error("Invalid Fear & Greed value");
-    const activeCount = Math.max(1, Math.min(5, Math.ceil(value / 20)));
-    const leds = $("fear-greed-leds");
-    [...leds.children].forEach((led, index) => led.classList.toggle("is-on", index < activeCount));
-    leds.setAttribute("aria-label", `Bitcoin Fear and Greed Index: ${value} out of 100`);
+    const meter = $("fear-greed-meter");
+    const roundedValue = Math.round(value);
+    meter.style.setProperty("--fg-position", `${value}%`);
+    $("fear-greed-value").textContent = String(roundedValue);
+    meter.setAttribute("aria-label", `Bitcoin Fear and Greed Index: ${roundedValue} out of 100`);
   } catch {
-    $("fear-greed-leds")?.setAttribute("aria-label", "Bitcoin Fear and Greed data unavailable");
-    $("fear-greed-leds")?.querySelectorAll(".fear-greed-led").forEach(led => led.classList.remove("is-on"));
+    $("fear-greed-meter")?.setAttribute("aria-label", "Bitcoin Fear and Greed data unavailable");
+    $("fear-greed-value").textContent = "--";
   } finally {
     fearGreedBusy = false;
   }
