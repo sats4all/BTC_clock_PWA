@@ -942,6 +942,8 @@ body[data-skin="nixie"] .credit{color:#ed7950}
   color:var(--muted);
 }
 .fear-greed-label{
+  position:relative;
+  top:-8px;
   color:var(--fg-marker);
   font-size:9px;
   font-weight:600;
