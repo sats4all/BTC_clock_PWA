@@ -1,6 +1,8 @@
 const API = "https://mempool.space/api";
 const KRAKEN_WS = "wss://ws.kraken.com";
 const HALVING_INTERVAL = 210000;
+const EXPECTED_BLOCK_SECONDS = 600;
+const FEAR_GREED_API = "https://api.alternative.me/fng/?limit=1&format=json";
 const $ = id => document.getElementById(id);
 
 function fmtInt(n) {
@@ -237,7 +239,10 @@ async function updateNetwork() {
     if (!Number.isFinite(height)) throw new Error("Block height unavailable");
     renderFlap("block-height", fmtInt(height));
     const nextHalving = (Math.floor(height / HALVING_INTERVAL) + 1) * HALVING_INTERVAL;
-    renderFlap("halving", fmtInt(nextHalving - height));
+    const blocksRemaining = nextHalving - height;
+    renderFlap("halving", fmtInt(blocksRemaining));
+    const estimatedHalving = new Date(Date.now() + blocksRemaining * EXPECTED_BLOCK_SECONDS * 1000);
+    $("halving-date").textContent = `EST. DATE · ${estimatedHalving.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).toUpperCase()}`;
     const hashrate = Number(hash.currentHashrate);
     renderFlap("hashrate", Number.isFinite(hashrate) && hashrate > 0 ? `${(hashrate / 1e18).toFixed(0)} EH/s` : "N/A");
     const lowFee = Number(fees.economyFee);
@@ -257,6 +262,29 @@ async function updateNetwork() {
   }
 }
 
+
+let fearGreedBusy = false;
+async function updateFearGreed() {
+  if (fearGreedBusy) return;
+  fearGreedBusy = true;
+  try {
+    const response = await fetch(FEAR_GREED_API, { cache: "no-store" });
+    if (!response.ok) throw new Error(`Fear & Greed API ${response.status}`);
+    const payload = await response.json();
+    const value = Number(payload?.data?.[0]?.value);
+    if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error("Invalid Fear & Greed value");
+    const activeCount = Math.max(1, Math.min(5, Math.ceil(value / 20)));
+    const leds = $("fear-greed-leds");
+    [...leds.children].forEach((led, index) => led.classList.toggle("is-on", index < activeCount));
+    leds.setAttribute("aria-label", `Bitcoin Fear and Greed Index: ${value} out of 100`);
+  } catch {
+    $("fear-greed-leds")?.setAttribute("aria-label", "Bitcoin Fear and Greed data unavailable");
+    $("fear-greed-leds")?.querySelectorAll(".fear-greed-led").forEach(led => led.classList.remove("is-on"));
+  } finally {
+    fearGreedBusy = false;
+  }
+}
+
 function updateBlockAge() {
   renderTimeFlap("block-age", blockTimestamp ? fmtAgeClock(Date.now() / 1000 - blockTimestamp) : "--:--:--");
 }
@@ -271,7 +299,9 @@ initSkinSelector();
 connectKraken();
 fallbackPrice();
 updateNetwork();
+updateFearGreed();
 setInterval(fallbackPrice, 15000);
+setInterval(updateFearGreed, 15 * 60 * 1000);
 setInterval(updateNetwork, 60000);
 setInterval(updateBlockAge, 1000);
 window.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));

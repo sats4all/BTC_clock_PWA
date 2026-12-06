@@ -916,3 +916,77 @@ body[data-skin="nixie"] .skin-control select{border-color:#75401f;background:#16
 body[data-skin="nixie"] .skin-control:after{border-color:#ed7950}
 body[data-skin="nixie"] .footer-meta{border-top-color:#a84b35}
 body[data-skin="nixie"] .credit{color:#ed7950}
+
+
+/* Bitcoin Fear & Greed strip: minimal, unboxed, full-width and skin-aware. */
+.fear-greed{
+  width:100%;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  column-gap:10px;
+  margin:16px 0 0;
+  padding:0 3px;
+  color:var(--muted);
+}
+.fear-greed-label{
+  color:var(--skin-accent,var(--amber));
+  font-size:8px;
+  font-weight:600;
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+.fear-greed-leds{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(7px,2.4vw,16px);
+  align-items:center;
+  min-width:0;
+}
+.fear-greed-led{
+  display:block;
+  width:clamp(8px,2.2vw,11px);
+  height:clamp(8px,2.2vw,11px);
+  justify-self:center;
+  border-radius:50%;
+  background:color-mix(in srgb,var(--skin-accent,var(--amber)) 16%,#151515);
+  border:1px solid color-mix(in srgb,var(--skin-accent,var(--amber)) 35%,#302820);
+  box-shadow:inset 0 1px 2px #000b;
+}
+.fear-greed-led.is-on{
+  background:var(--skin-accent,var(--amber));
+  border-color:var(--skin-accent,var(--amber));
+  box-shadow:0 0 7px color-mix(in srgb,var(--skin-accent,var(--amber)) 55%,transparent),inset 0 0 2px #fff8;
+}
+@media (orientation:landscape) and (max-height:600px){
+  .fear-greed{margin-top:9px;column-gap:12px}
+  .fear-greed-label{font-size:7px}
+}
+@media (max-width:360px){
+  .fear-greed{column-gap:7px}
+  .fear-greed-label{font-size:7px;letter-spacing:.08em}
+  .fear-greed-leds{gap:clamp(5px,1.8vw,8px)}
+}
+.data-cell > .halving-remaining-label{
+  top:calc(50% + 15px);
+  height:11px;
+  line-height:11px;
+  font-size:6.5px;
+}
+.data-cell > .halving-date{
+  top:calc(50% + 29px);
+  height:11px;
+  line-height:11px;
+  font-size:6.5px;
+  letter-spacing:.045em;
+}
+@media (max-height:740px) and (orientation:portrait){
+  .data-cell > .halving-remaining-label{top:calc(50% + 12px)}
+  .data-cell > .halving-date{top:calc(50% + 25px)}
+  .fear-greed{margin-top:11px}
+}
+@media(max-width:360px){
+  .fear-greed{column-gap:6px}
+  .fear-greed-label{font-size:7px;letter-spacing:.08em}
+  .fear-greed-leds{gap:5px}
+}
