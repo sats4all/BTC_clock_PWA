@@ -742,6 +742,10 @@ body[data-skin="matrix"] .skin-control:after{border-color:#a8ffba!important}
   .live{font-size:7px;letter-spacing:.06em}
 }
 
+/* Keep split-flap characters on one unbroken horizontal line in every layout. */
+.flap-display{flex-wrap:nowrap;white-space:nowrap}
+.flap-display > .flap-char{flex:0 0 auto;white-space:nowrap}
+
 /* The five lower information panels use one shared numeral scale. */
 #block-height, #halving, #hashrate, #block-age, .fee-value{
   font-size:clamp(16px,4.5vw,22px)!important;
@@ -958,63 +962,95 @@ body[data-skin="nixie"] .credit{color:#ed7950}
   border-color:var(--skin-accent,var(--amber));
   box-shadow:0 0 10px color-mix(in srgb,var(--skin-accent,var(--amber)) 58%,transparent),inset 0 0 3px #fff8;
 }
-/* Keep the halving card the same size as its neighbours. The date is static
-   typography in the active skin's digit colour, not a split-flap display. */
-.data-cell.halving-cell > #halving{
-  top:44%;
+/* Halving card: five explicit rows keep every label and value separate
+   without changing the card dimensions or the surrounding dashboard layout. */
+.data-cell.halving-cell{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:12px 30px 9px 13px 8px;
+  row-gap:1px;
+  align-content:center;
+  justify-items:center;
+  padding:6px 4px;
+  overflow:hidden;
 }
-.data-cell.halving-cell > .halving-remaining-label{
-  top:calc(50% + 17px);
-  height:10px;
-  line-height:10px;
-  font-size:6.5px;
-  letter-spacing:.045em;
-}
-.halving-date-wrap{
-  position:absolute;
-  top:calc(50% + 29px);
-  left:5px;
-  right:5px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:2px;
+.data-cell.halving-cell > .eyebrow,
+.data-cell.halving-cell > #halving,
+.data-cell.halving-cell > .halving-remaining-label,
+.data-cell.halving-cell > .halving-date-wrap{
+  position:static;
+  inset:auto;
+  width:100%;
+  height:auto;
+  min-height:0;
+  margin:0;
+  padding:0;
+  transform:none;
   white-space:nowrap;
 }
-.halving-date{
-  color:var(--amber);
-  font-size:clamp(10px,2.8vw,12px);
-  font-weight:700;
-  letter-spacing:.035em;
-  line-height:1.15;
-  font-variant-numeric:tabular-nums;
-  text-shadow:0 0 7px color-mix(in srgb,var(--amber) 28%,transparent);
+.data-cell.halving-cell > .eyebrow{
+  grid-row:1;
+  align-self:center;
+  font-size:8px;
 }
-.halving-date-label{
+.data-cell.halving-cell > #halving{
+  grid-row:2;
+  align-self:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:30px;
+  font-size:clamp(16px,4.5vw,22px);
+  line-height:1;
+  flex-wrap:nowrap;
+}
+.data-cell.halving-cell > .halving-remaining-label{
+  grid-row:3;
+  align-self:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:6px;
+  letter-spacing:.045em;
+  line-height:9px;
+}
+.data-cell.halving-cell > .halving-date-wrap{
+  grid-row:4 / span 2;
+  display:grid;
+  grid-template-rows:13px 8px;
+  row-gap:1px;
+  align-content:center;
+  justify-items:center;
+}
+.data-cell.halving-cell .halving-date{
+  grid-row:1;
+  color:var(--skin-accent,var(--amber));
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.08em;
+  line-height:13px;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 6px color-mix(in srgb,var(--skin-accent,var(--amber)) 24%,transparent);
+}
+.data-cell.halving-cell .halving-date-label{
+  grid-row:2;
   color:var(--dim);
   font-size:6px;
   letter-spacing:.09em;
-  line-height:1.1;
+  line-height:8px;
 }
 @media (max-height:740px) and (orientation:portrait){
   .fear-greed{padding:9px 3px}
-  .data-cell.halving-cell > .halving-remaining-label{top:calc(50% + 15px)}
-  .halving-date-wrap{top:calc(50% + 27px)}
 }
 @media (orientation:landscape) and (max-height:600px){
   .fear-greed{padding:7px 3px;column-gap:clamp(12px,2vw,22px)}
   .fear-greed-label{font-size:8px}
   .fear-greed-led{width:clamp(16px,4vh,22px);height:clamp(16px,4vh,22px)}
   .fear-greed-leds{gap:clamp(8px,1.5vw,16px)}
-  .halving-date{font-size:clamp(9px,1.3vw,12px)}
-  .halving-date-label{font-size:6px}
 }
 @media (max-width:360px){
   .fear-greed{column-gap:7px;padding-left:0;padding-right:0}
   .fear-greed-label{font-size:7px;letter-spacing:.08em}
   .fear-greed-led{width:clamp(19px,5.8vw,23px);height:clamp(19px,5.8vw,23px)}
   .fear-greed-leds{gap:5px}
-  .halving-date{font-size:10px}
-  .data-cell.halving-cell > .halving-remaining-label{font-size:5.8px}
 }
