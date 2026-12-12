@@ -1059,6 +1059,27 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
   }
 }
 
-/* Approved shell placement: move the existing-size instrument, never enlarge it. */
-@media (orientation:portrait){.clock-shell{transform:translateY(clamp(24px,5svh,52px))}}
-@media (orientation:landscape){.clock-shell{transform:translateY(clamp(12px,3svh,28px))}}
+/* Approved shell placement: retain the centered instrument while leaving
+   a little more clearance at the bottom on compact iPhone viewports. */
+@media (orientation:portrait){.clock-shell{transform:translateY(clamp(8px,2svh,18px)) scale(.97)}}
+@media (orientation:landscape){.clock-shell{transform:translateY(clamp(4px,1.5svh,9px)) scale(.98)}}
+
+/* The price panel and all five metric cards share one exact height in each
+   orientation. This is intentionally the final sizing authority. */
+@media (orientation:portrait){
+  .clock-shell{--shared-panel-height:112px}
+  .price-panel{box-sizing:border-box;height:var(--shared-panel-height);min-height:var(--shared-panel-height);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:17px 0 12px;padding:10px 8px}
+  .data-column .data-cell,.data-cell,.network-column .data-cell{box-sizing:border-box;height:var(--shared-panel-height);min-height:var(--shared-panel-height);max-height:var(--shared-panel-height);flex:0 0 var(--shared-panel-height)}
+}
+@media (max-height:740px) and (orientation:portrait){
+  .clock-shell{--shared-panel-height:92px}
+  .price-panel{margin:14px 0 10px;padding:8px}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .clock-shell{--shared-panel-height:clamp(96px,25vh,112px)}
+  .price-panel{box-sizing:border-box;height:var(--shared-panel-height);min-height:var(--shared-panel-height);max-height:var(--shared-panel-height);margin:9px 0 11px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .data-cell,.network-column .data-cell{box-sizing:border-box;height:var(--shared-panel-height);min-height:var(--shared-panel-height);max-height:var(--shared-panel-height)}
+}
+/* Fear & Greed occupies and centers itself in the available space between
+   the metric grid and the fixed footer. */
+.fear-greed{flex:1 1 0;align-content:center;min-height:48px}
