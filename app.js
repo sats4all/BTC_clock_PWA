@@ -286,38 +286,6 @@ async function updateFearGreed() {
   }
 }
 
-
-// Center the complete Fear & Greed group in the actual free space between
-// the metric cards and footer rule. This is a visual-only translation: it
-// does not change the shell, card, or footer dimensions.
-function centerFearGreedInLowerSpace() {
-  const group = document.querySelector(".fear-greed");
-  const grid = document.querySelector(".data-grid");
-  const footerRule = document.querySelector(".footer-meta");
-  if (!group || !grid || !footerRule) return;
-
-  group.style.transform = "none";
-  const gridBottom = grid.getBoundingClientRect().bottom;
-  const footerTop = footerRule.getBoundingClientRect().top;
-  const visualParts = [...group.querySelectorAll(".fear-greed-label, .fear-greed-meter")];
-  if (!visualParts.length || footerTop <= gridBottom) return;
-  const rects = visualParts.map((part) => part.getBoundingClientRect());
-  const visualTop = Math.min(...rects.map((rect) => rect.top));
-  const visualBottom = Math.max(...rects.map((rect) => rect.bottom));
-  const targetCenter = (gridBottom + footerTop) / 2;
-  const currentCenter = (visualTop + visualBottom) / 2;
-  group.style.transform = `translateY(${targetCenter - currentCenter}px)`;
-}
-
-let fearGreedCenterFrame = 0;
-function scheduleFearGreedCenter() {
-  if (fearGreedCenterFrame) cancelAnimationFrame(fearGreedCenterFrame);
-  fearGreedCenterFrame = requestAnimationFrame(() => {
-    fearGreedCenterFrame = 0;
-    centerFearGreedInLowerSpace();
-  });
-}
-
 function updateBlockAge() {
   renderTimeFlap("block-age", blockTimestamp ? fmtAgeClock(Date.now() / 1000 - blockTimestamp) : "--:--:--");
 }
@@ -337,21 +305,11 @@ setInterval(fallbackPrice, 15000);
 setInterval(updateFearGreed, 15 * 60 * 1000);
 setInterval(updateNetwork, 60000);
 setInterval(updateBlockAge, 1000);
-window.addEventListener("resize", () => {
-  requestAnimationFrame(fitAllFlapDisplays);
-  scheduleFearGreedCenter();
-});
+window.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
 if (window.visualViewport) {
-  window.visualViewport.addEventListener("resize", () => {
-    requestAnimationFrame(fitAllFlapDisplays);
-    scheduleFearGreedCenter();
-  });
+  window.visualViewport.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
 }
-const fearGreedLayoutObserver = new ResizeObserver(scheduleFearGreedCenter);
-[document.querySelector(".clock-shell"), document.querySelector(".data-grid"), document.querySelector(".footer-meta"), document.querySelector(".fear-greed")]
-  .filter(Boolean).forEach((element) => fearGreedLayoutObserver.observe(element));
 requestAnimationFrame(fitAllFlapDisplays);
-scheduleFearGreedCenter();
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
     if (!priceSocket || priceSocket.readyState === WebSocket.CLOSED) connectKraken();

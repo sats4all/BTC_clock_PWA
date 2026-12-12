@@ -17,12 +17,12 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 .bottomline{margin-top:auto;padding:14px 3px 0;text-align:center}.sats-label{color:var(--muted);font-size:9px;letter-spacing:.17em}.sats{margin-top:5px;font-size:25px;font-weight:600}.footer-meta{margin-top:11px;padding-top:10px;border-top:1px solid #5b4935;color:var(--dim);font-size:7px;letter-spacing:.045em}.credit{color:#9c876b;white-space:nowrap;margin-left:auto}.error{min-height:10px;margin-top:5px;color:#c17d5c;font-size:8px;line-height:1.3}
 @media (max-height:740px) and (orientation:portrait){.clock-shell{padding-top:23px;padding-bottom:13px}.price-panel{margin:17px 0 12px;padding:12px 8px 10px}.data-grid, .data-column{gap:6px}.data-cell{min-height:92px;padding:10px 8px}.network-column .data-cell{min-height:92px;padding:10px 8px}.bottomline{padding-top:10px}.footer-meta{margin-top:8px;padding-top:8px}}
 @media (orientation:landscape) and (max-height:600px){
- body{padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));align-items:center}
-  .clock-shell{width:min(100%,1100px);min-height:0;padding:24px 28px 20px;border-radius:16px}
+ body{padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));align-items:flex-start}
+ .clock-shell{width:min(100%,1100px);min-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px);padding:24px 28px 20px;border-radius:16px}
  /* Keep the decorative screws clear of the header and footer text. */
  .screw-tl{top:7px;left:8px}.screw-tr{top:7px;right:8px}.screw-bl{bottom:7px;left:8px}.screw-br{bottom:7px;right:8px}
  .topline{min-height:20px}.brand{font-size:10px}.bitcoin-mark{font-size:17px}.live{font-size:8px}
- .price-panel{margin:9px 0 11px;padding:8px 8px}.eyebrow{font-size:8px}.price{margin-top:4px;font-size:clamp(24px,5.6vh,36px)}.price-foot{margin-top:5px;font-size:7px}
+ .price-panel{box-sizing:border-box;height:clamp(96px,25vh,112px);min-height:clamp(96px,25vh,112px);margin:9px 0 11px;padding:8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center}.eyebrow{font-size:8px}.price{margin-top:4px;font-size:clamp(31px,9vw,47px)}.price-foot{margin-top:5px;font-size:7px}
  .data-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
  .data-column{display:contents}
  .block-column .data-cell:nth-child(1){order:1}
@@ -30,39 +30,11 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
  .block-column .data-cell:nth-child(3){order:3}
  .network-column .data-cell:nth-child(1){order:4}
  .network-column .data-cell:nth-child(2){order:5}
- .data-cell, .network-column .data-cell{min-width:0;min-height:clamp(84px,24vh,112px);height:100%;padding:10px 7px;justify-content:center;overflow:hidden}
+ .data-cell, .network-column .data-cell{box-sizing:border-box;min-width:0;min-height:clamp(96px,25vh,112px);height:clamp(96px,25vh,112px);padding:10px 7px;justify-content:center;overflow:hidden}
  .data-cell .eyebrow{font-size:clamp(7px,1.3vw,9px);letter-spacing:.07em;line-height:1.25;min-height:2.5em}
- .value, .last-block-value{font-size:clamp(14px,2.4vw,21px);margin-top:7px;letter-spacing:-.04em}
- .value .flap-char{min-width:.48em}.subvalue{font-size:7px;margin-top:5px;line-height:1.2}.fee-levels{gap:1px;margin-top:8px}.fee-value{font-size:clamp(13px,2vw,18px)}.fee-label{font-size:clamp(6px,.75vw,7px);letter-spacing:.025em}.mempool-cell .subvalue{margin-top:5px}
+ .value, .last-block-value{font-size:clamp(16px,4.5vw,22px);margin-top:7px;letter-spacing:-.035em}
+ .value .flap-char{min-width:.48em}.subvalue{font-size:7px;margin-top:5px;line-height:1.2}.fee-levels{gap:1px;margin-top:8px}.fee-value{font-size:clamp(15px,3.8vw,20px)}.fee-label{font-size:clamp(6px,.75vw,7px);letter-spacing:.025em}.mempool-cell .subvalue{margin-top:5px}
  .bottomline{padding-top:8px}.sats-label{font-size:8px}.sats{margin-top:3px;font-size:20px}.footer-meta{margin-top:7px;padding-top:7px;font-size:7px}.error{display:none}
-}
-
-/* Safari browser landscape: use the dynamic visible viewport.
-   Keep the installed Home Screen app's standalone layout unchanged. */
-@media (display-mode: browser) and (orientation:landscape) and (max-height:600px){
- body{
-  min-height:100dvh;
-  padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
-  align-items:center;
-  justify-content:center;
- }
- .clock-shell{
-  width:min(100%,1100px);
-  min-height:0;
-  margin:auto;
-  padding:24px 28px 20px;
- }
- .price-panel{margin:12px 0 14px;padding:10px 10px 9px}
- .price{font-size:clamp(31px,9vw,47px)}
- .data-cell, .network-column .data-cell{
-  min-height:clamp(96px,25dvh,132px);
-  padding:12px 8px;
- }
- .data-cell .eyebrow{font-size:clamp(7px,1.35vw,10px)}
- .value, .last-block-value{font-size:clamp(15px,2.5vw,23px)}
- .subvalue{font-size:7px}
- .bottomline{padding-top:10px}
- .footer-meta{margin-top:9px;padding-top:8px;font-size:7px}
 }
 
 /* Final, single-source alignment rules for the five metric cards.
@@ -266,7 +238,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   .data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-bottom-label){top:calc(50% + 20px)}
   .data-cell > .fee-unit{top:calc(50% + 35px)}
   .data-cell.halving-cell > .halving-date{top:calc(50% + 21px)}
-  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 35px)}
+  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 33px)}
   .data-cell > .fee-values{height:32px}
   .data-cell > .fee-values > .fee-value{height:32px}
 }
@@ -277,13 +249,13 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   .data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-bottom-label){top:calc(50% + 20px)}
   .data-cell > .fee-unit{top:calc(50% + 35px)}
   .data-cell.halving-cell > .halving-date{top:calc(50% + 20px)}
-  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 35px)}
+  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 33px)}
   .data-cell > .fee-values{height:32px}
   .data-cell > .fee-values > .fee-value{height:32px;font-size:clamp(13px,1.9vw,18px)}
   .data-cell > .last-block-units{font-size:6.5px;letter-spacing:.035em}
 }
 @media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
-  .data-cell, .network-column .data-cell{min-height:96px}
+  .data-cell, .network-column .data-cell{min-height:clamp(108px,26dvh,132px)}
 }
 
 /* Portrait card sizing: keep both columns on the same card height.
@@ -321,9 +293,11 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 
 /* Miami 80s: restrained cyan/magenta neon on a deep midnight surface. */
 body[data-skin="miami"]{--amber:#71e8ef;--amber-soft:#ff75c8;--muted:#9bb9d0;--dim:#8295b0;background:radial-gradient(ellipse at 15% 8%,#273c7650,transparent 42%),radial-gradient(ellipse at 85% 85%,#7d236b25,transparent 40%),#070811}
-body[data-skin="miami"] .clock-shell{border-color:#37566e;background:linear-gradient(145deg,#15172a,#0c1020 55%,#090a13);box-shadow:0 25px 75px #000e,inset 0 1px 0 #b8faff20,inset 0 0 0 5px #0008,inset 0 0 38px #000b}
+body[data-skin="miami"] .clock-shell{border-color:#8cf6fa;background:linear-gradient(145deg,#15172a,#0c1020 55%,#090a13);box-shadow:0 25px 75px #000e,inset 0 1px 0 #b8faff20,inset 0 0 0 5px #0008,inset 0 0 38px #000b}
 body[data-skin="miami"] .brand{color:#ff8bcf}
-body[data-skin="miami"] .price-panel, body[data-skin="miami"] .data-cell{border-color:#315c75;background:linear-gradient(145deg,#11182a,#090d19);box-shadow:inset 0 0 16px #000c,0 3px 8px #0009}
+body[data-skin="miami"] .price-panel{border-color:#8cf6fa}
+body[data-skin="miami"] .data-cell{border-color:#ff79c9}
+body[data-skin="miami"] .price-panel, body[data-skin="miami"] .data-cell{background:linear-gradient(145deg,#11182a,#090d19);box-shadow:inset 0 0 16px #000c,0 3px 8px #0009}
 body[data-skin="miami"] .price-panel{box-shadow:inset 0 0 18px #000d,0 0 0 1px #ff6dc51c,0 3px 8px #0009}
 body[data-skin="miami"] .flap-char{height:auto;min-width:.57em;padding:0 .025em;border:0;border-radius:0;background:transparent;color:#8cf6fa;text-shadow:0 0 5px #38dce9,0 0 13px #21c8e8a8;box-shadow:none}
 body[data-skin="miami"] .flap-char:before, body[data-skin="miami"] .flap-char:after{display:none}
@@ -938,8 +912,12 @@ body[data-skin="nixie"] .credit{color:#ed7950}
   grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center;
   column-gap:clamp(10px,2.5vw,16px);
-  margin:auto 0;
+  flex:1 1 auto;
+  min-height:48px;
+  align-self:stretch;
+  margin:0;
   padding:8px 3px;
+  justify-content:center;
   color:var(--muted);
 }
 .fear-greed-label{
@@ -983,7 +961,7 @@ body[data-skin="nixie"] .credit{color:#ed7950}
 .fear-greed-value{
   position:absolute;
   top:19px;
-  left:clamp(18px,var(--fg-position),calc(100% - 18px));
+  left:var(--fg-position);
   transform:translateX(-50%);
   color:var(--fg-marker);
   font-size:12px;
@@ -1081,97 +1059,6 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
   }
 }
 
-
-/* BTC Clock PWA — final alignment and frame system.
-   Keep the established shell dimensions: reposition the complete shell only. */
-@media (orientation:portrait){
-  .clock-shell{transform:translateY(clamp(24px,5svh,52px))}
-}
-@media (orientation:landscape){
-  .clock-shell{transform:translateY(clamp(12px,3svh,28px))}
-}
-
-/* One shared lower region: center the complete Fear & Greed group between
-   the metric cards and footer, in both orientations and all responsive modes. */
-.fear-greed{
-  flex:1 1 auto;
-  min-height:48px;
-  align-self:stretch;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin:0;
-  transform:none;
-}
-.fear-greed-meter{flex:1 1 auto;max-width:none}
-.bottomline{flex:0 0 auto;margin-top:0}
-
-/* Landscape price panel matches the metric-card height, while its digits keep
-   the stronger portrait-style visual hierarchy. */
-@media (orientation:landscape) and (max-height:600px){
-  .price-panel{
-    box-sizing:border-box;
-    height:clamp(84px,24vh,112px);
-    min-height:clamp(84px,24vh,112px);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    margin:9px 0 11px;padding:8px;
-  }
-  .price{font-size:clamp(31px,9vh,47px)}
-}
-
-/* Frame tokens support future multi-accent skins without changing the
-   single-colour frame logic used by the other existing skins. */
-body[data-skin="miami"]{--price-frame:#8cf6fa;--metric-frame:#ff79c9;--shell-frame:#8cf6fa}
-body[data-skin="miami"] .clock-shell{border-color:var(--shell-frame)}
-body[data-skin="miami"] .price-panel{border-color:var(--price-frame)}
-body[data-skin="miami"] .data-grid .data-cell{border-color:var(--metric-frame)}
-
-/* Keep the Fear & Greed number centered under its marker for all digit widths. */
-.fear-greed-value{left:var(--fg-position);transform:translateX(-50%)}
-
-/* Browser chrome reduces the usable viewport. Compact only the card frames,
-   not their typography or internal alignment, and lift the whole shell slightly
-   so the complete frame clears Safari/Chrome bottom controls. */
-@media (display-mode:browser) and (orientation:portrait){
-  body{min-height:100dvh;align-items:center}
-  .clock-shell{min-height:0;transform:translateY(-5px)}
-  .data-column .data-cell{min-height:108px}
-}
-@media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
-  body{min-height:100dvh;padding:0;align-items:center}
-  .clock-shell{min-height:0;padding:12px 22px 8px;transform:translateY(-2px)}
-  .data-cell, .network-column .data-cell{min-height:96px;height:96px}
-  .price-panel{height:96px;min-height:96px;margin:4px 0 5px}
-}
-
-/* BTC Clock layout consolidation — shared card grid, no browser-specific
-   geometry. Five direct grid children avoid Safari display:contents quirks. */
-.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(112px,auto);align-items:stretch}
-.data-grid > .data-cell{width:100%;min-width:0;height:100%;min-height:112px}
-@media (max-height:740px) and (orientation:portrait){
-  .data-grid{grid-auto-rows:minmax(92px,auto)}
-  .data-grid > .data-cell{min-height:92px}
-}
-@media (orientation:landscape) and (max-height:600px){
-  .data-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:clamp(100px,25vh,124px);align-items:stretch}
-  .data-grid > .data-cell{height:100%;min-height:0}
-  .price-panel{box-sizing:border-box;height:clamp(100px,25vh,124px);min-height:clamp(100px,25vh,124px);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:9px 0 11px;padding:8px}
-  .price{font-size:clamp(31px,4.2vw,47px)}
-}
-@media (display-mode:browser) and (orientation:portrait){
-  body{min-height:100dvh;align-items:center}
-  .clock-shell{min-height:0;transform:translateY(-5px)}
-  .data-grid{grid-auto-rows:minmax(108px,auto)}
-  .data-grid > .data-cell{min-height:108px}
-  .data-cell > .fee-unit{top:calc(50% + 31px)}
-  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 31px)}
-}
-@media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
-  body{min-height:100dvh;padding:0;align-items:center;justify-content:center}
-  .clock-shell{width:min(calc(100% - 32px),1100px);min-height:0;margin:auto;padding:12px 22px 8px;transform:translateY(-2px)}
-  .data-grid{grid-auto-rows:96px}
-  .data-grid > .data-cell{height:96px;min-height:96px}
-  .price-panel{height:96px;min-height:96px;margin:4px 0 5px}
-  .data-cell > .fee-unit{top:calc(50% + 31px)}
-  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 31px)}
-}
+/* Approved shell placement: move the existing-size instrument, never enlarge it. */
+@media (orientation:portrait){.clock-shell{transform:translateY(clamp(24px,5svh,52px))}}
+@media (orientation:landscape){.clock-shell{transform:translateY(clamp(12px,3svh,28px))}}
