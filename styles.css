@@ -982,7 +982,7 @@ body[data-skin="nixie"] .credit{color:#ed7950}
 .fear-greed-value{
   position:absolute;
   top:19px;
-  left:clamp(18px,var(--fg-position),calc(100% - 18px));
+  left:var(--fg-position);
   transform:translateX(-50%);
   color:var(--fg-marker);
   font-size:12px;
@@ -1079,3 +1079,38 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
     top:calc(50% + 35px);
   }
 }
+
+
+/* Final dashboard consistency pass — landscape geometry and skin parity.
+   Keep portrait sizing untouched; landscape cards share one exact height. */
+@media (orientation:landscape) and (max-height:600px){
+  .data-cell, .network-column .data-cell{
+    height:clamp(96px,25dvh,132px);
+    min-height:clamp(96px,25dvh,132px);
+  }
+  .price-panel{
+    box-sizing:border-box;
+    height:clamp(96px,25dvh,132px);
+    min-height:clamp(96px,25dvh,132px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    margin:9px 0 11px;
+    padding:8px;
+  }
+  /* Preserve the price-versus-metrics hierarchy while scaling both groups
+     together for landscape. */
+  .price{font-size:clamp(24px,5.6vh,36px)}
+  .value, .last-block-value{font-size:clamp(14px,2.4vw,21px)}
+}
+
+/* Miami 80s: the price frame stays cyan; all five metric frames are pink.
+   Override the old alternating odd-card border rule for a uniform set. */
+body[data-skin="miami"] .price-panel{border-color:#315c75}
+body[data-skin="miami"] .data-cell,
+body[data-skin="miami"] .network-column .data-cell{border-color:#ff79c9}
+
+/* Keep Fear & Greed's numeric readout directly under the marker at every
+   value, including 0–9 and 100. Both use the same percentage anchor. */
+.fear-greed-value{left:var(--fg-position);transform:translateX(-50%)}
