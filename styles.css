@@ -22,7 +22,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
  /* Keep the decorative screws clear of the header and footer text. */
  .screw-tl{top:7px;left:8px}.screw-tr{top:7px;right:8px}.screw-bl{bottom:7px;left:8px}.screw-br{bottom:7px;right:8px}
  .topline{min-height:20px}.brand{font-size:10px}.bitcoin-mark{font-size:17px}.live{font-size:8px}
- .price-panel{box-sizing:border-box;height:clamp(96px,25vh,112px);min-height:clamp(96px,25vh,112px);margin:9px 0 11px;padding:8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center}.eyebrow{font-size:8px}.price{margin-top:4px;font-size:clamp(31px,9vw,47px)}.price-foot{margin-top:5px;font-size:7px}
+ .price-panel{margin:9px 0 11px;padding:8px 8px}.eyebrow{font-size:8px}.price{margin-top:4px;font-size:clamp(24px,5.6vh,36px)}.price-foot{margin-top:5px;font-size:7px}
  .data-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
  .data-column{display:contents}
  .block-column .data-cell:nth-child(1){order:1}
@@ -30,11 +30,37 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
  .block-column .data-cell:nth-child(3){order:3}
  .network-column .data-cell:nth-child(1){order:4}
  .network-column .data-cell:nth-child(2){order:5}
- .data-cell, .network-column .data-cell{box-sizing:border-box;min-width:0;min-height:clamp(96px,25vh,112px);height:clamp(96px,25vh,112px);padding:10px 7px;justify-content:center;overflow:hidden}
+ .data-cell, .network-column .data-cell{min-width:0;min-height:clamp(84px,24vh,112px);height:100%;padding:10px 7px;justify-content:center;overflow:hidden}
  .data-cell .eyebrow{font-size:clamp(7px,1.3vw,9px);letter-spacing:.07em;line-height:1.25;min-height:2.5em}
- .value, .last-block-value{font-size:clamp(16px,4.5vw,22px);margin-top:7px;letter-spacing:-.035em}
- .value .flap-char{min-width:.48em}.subvalue{font-size:7px;margin-top:5px;line-height:1.2}.fee-levels{gap:1px;margin-top:8px}.fee-value{font-size:clamp(15px,3.8vw,20px)}.fee-label{font-size:clamp(6px,.75vw,7px);letter-spacing:.025em}.mempool-cell .subvalue{margin-top:5px}
+ .value, .last-block-value{font-size:clamp(14px,2.4vw,21px);margin-top:7px;letter-spacing:-.04em}
+ .value .flap-char{min-width:.48em}.subvalue{font-size:7px;margin-top:5px;line-height:1.2}.fee-levels{gap:1px;margin-top:8px}.fee-value{font-size:clamp(13px,2vw,18px)}.fee-label{font-size:clamp(6px,.75vw,7px);letter-spacing:.025em}.mempool-cell .subvalue{margin-top:5px}
  .bottomline{padding-top:8px}.sats-label{font-size:8px}.sats{margin-top:3px;font-size:20px}.footer-meta{margin-top:7px;padding-top:7px;font-size:7px}.error{display:none}
+}
+
+/* Safari browser landscape: use the dynamic visible viewport.
+   Keep the installed Home Screen app's standalone layout unchanged. */
+@media (display-mode: browser) and (orientation:landscape) and (max-height:600px){
+ body{
+  min-height:100dvh;
+  padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));
+  align-items:stretch;
+ }
+ .clock-shell{
+  width:min(100%,1100px);
+  min-height:calc(100dvh - 16px);
+  padding:27px 28px 22px;
+ }
+ .price-panel{margin:12px 0 14px;padding:10px 10px 9px}
+ .price{font-size:clamp(26px,5.8dvh,38px)}
+ .data-cell, .network-column .data-cell{
+  min-height:clamp(96px,25dvh,132px);
+  padding:12px 8px;
+ }
+ .data-cell .eyebrow{font-size:clamp(7px,1.35vw,10px)}
+ .value, .last-block-value{font-size:clamp(15px,2.5vw,23px)}
+ .subvalue{font-size:7px}
+ .bottomline{padding-top:10px}
+ .footer-meta{margin-top:9px;padding-top:8px;font-size:7px}
 }
 
 /* Final, single-source alignment rules for the five metric cards.
@@ -238,7 +264,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   .data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-bottom-label){top:calc(50% + 20px)}
   .data-cell > .fee-unit{top:calc(50% + 35px)}
   .data-cell.halving-cell > .halving-date{top:calc(50% + 21px)}
-  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 33px)}
+  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 35px)}
   .data-cell > .fee-values{height:32px}
   .data-cell > .fee-values > .fee-value{height:32px}
 }
@@ -249,7 +275,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   .data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-bottom-label){top:calc(50% + 20px)}
   .data-cell > .fee-unit{top:calc(50% + 35px)}
   .data-cell.halving-cell > .halving-date{top:calc(50% + 20px)}
-  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 33px)}
+  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 35px)}
   .data-cell > .fee-values{height:32px}
   .data-cell > .fee-values > .fee-value{height:32px;font-size:clamp(13px,1.9vw,18px)}
   .data-cell > .last-block-units{font-size:6.5px;letter-spacing:.035em}
@@ -293,17 +319,16 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 
 /* Miami 80s: restrained cyan/magenta neon on a deep midnight surface. */
 body[data-skin="miami"]{--amber:#71e8ef;--amber-soft:#ff75c8;--muted:#9bb9d0;--dim:#8295b0;background:radial-gradient(ellipse at 15% 8%,#273c7650,transparent 42%),radial-gradient(ellipse at 85% 85%,#7d236b25,transparent 40%),#070811}
-body[data-skin="miami"] .clock-shell{border-color:#8cf6fa;background:linear-gradient(145deg,#15172a,#0c1020 55%,#090a13);box-shadow:0 25px 75px #000e,inset 0 1px 0 #b8faff20,inset 0 0 0 5px #0008,inset 0 0 38px #000b}
+body[data-skin="miami"] .clock-shell{border-color:#37566e;background:linear-gradient(145deg,#15172a,#0c1020 55%,#090a13);box-shadow:0 25px 75px #000e,inset 0 1px 0 #b8faff20,inset 0 0 0 5px #0008,inset 0 0 38px #000b}
 body[data-skin="miami"] .brand{color:#ff8bcf}
-body[data-skin="miami"] .price-panel{border-color:#8cf6fa}
-body[data-skin="miami"] .data-cell{border-color:#ff79c9}
-body[data-skin="miami"] .price-panel, body[data-skin="miami"] .data-cell{background:linear-gradient(145deg,#11182a,#090d19);box-shadow:inset 0 0 16px #000c,0 3px 8px #0009}
+body[data-skin="miami"] .price-panel, body[data-skin="miami"] .data-cell{border-color:#315c75;background:linear-gradient(145deg,#11182a,#090d19);box-shadow:inset 0 0 16px #000c,0 3px 8px #0009}
 body[data-skin="miami"] .price-panel{box-shadow:inset 0 0 18px #000d,0 0 0 1px #ff6dc51c,0 3px 8px #0009}
 body[data-skin="miami"] .flap-char{height:auto;min-width:.57em;padding:0 .025em;border:0;border-radius:0;background:transparent;color:#8cf6fa;text-shadow:0 0 5px #38dce9,0 0 13px #21c8e8a8;box-shadow:none}
 body[data-skin="miami"] .flap-char:before, body[data-skin="miami"] .flap-char:after{display:none}
 body[data-skin="miami"] .flap-char.punct{color:#ff83ce;text-shadow:0 0 8px #ff4db4}
 body[data-skin="miami"] .flap-char.flip{animation:miami-glow .24s ease-out}
 @keyframes miami-glow{50%{text-shadow:0 0 8px #fff,0 0 18px #ff64c7}}
+body[data-skin="miami"] .data-cell:nth-child(odd){border-color:#4b426f}
 body[data-skin="miami"] .skin-control select{border-color:#315c75;background:#0b1020;color:#8cf6fa}
 
 /* Matrix: clean phosphor-green typography with no falling-code distraction. */
@@ -912,12 +937,8 @@ body[data-skin="nixie"] .credit{color:#ed7950}
   grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center;
   column-gap:clamp(10px,2.5vw,16px);
-  flex:1 1 auto;
-  min-height:48px;
-  align-self:stretch;
-  margin:0;
+  margin:auto 0;
   padding:8px 3px;
-  justify-content:center;
   color:var(--muted);
 }
 .fear-greed-label{
@@ -943,8 +964,8 @@ body[data-skin="nixie"] .credit{color:#ed7950}
   top:5px;
   height:8px;
   border-radius:999px;
-  background:var(--fg-bar);
-  box-shadow:inset 0 1px 2px #0005,0 0 5px color-mix(in srgb,var(--fg-bar) 42%,transparent),0 0 10px color-mix(in srgb,var(--fg-bar) 22%,transparent);
+  background:color-mix(in srgb,var(--fg-bar) 46%,#171717);
+  box-shadow:inset 0 1px 2px #000b,0 0 4px color-mix(in srgb,var(--fg-bar) 12%,transparent);
 }
 .fear-greed-marker{
   position:absolute;
@@ -961,7 +982,7 @@ body[data-skin="nixie"] .credit{color:#ed7950}
 .fear-greed-value{
   position:absolute;
   top:19px;
-  left:var(--fg-position);
+  left:clamp(18px,var(--fg-position),calc(100% - 18px));
   transform:translateX(-50%);
   color:var(--fg-marker);
   font-size:12px;
@@ -1043,7 +1064,7 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
   .fear-greed{padding:7px 3px}
 }
 @media (orientation:landscape) and (max-height:600px){
-  .fear-greed{padding:7px 3px;column-gap:clamp(12px,2vw,22px);transform:none}
+  .fear-greed{padding:7px 3px;column-gap:clamp(12px,2vw,22px);transform:translateY(16px)}
   .fear-greed-label{font-size:8px}
 }
 @media (max-width:360px){
@@ -1058,35 +1079,3 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
     top:calc(50% + 35px);
   }
 }
-
-/* Approved shell placement: retain the centered instrument while leaving
-   a little more clearance at the bottom on compact iPhone viewports. */
-@media (orientation:portrait){.clock-shell{transform:translateY(clamp(8px,2svh,18px)) scale(.97)}}
-@media (orientation:landscape){.clock-shell{transform:translateY(clamp(4px,1.5svh,9px)) scale(.98)}}
-
-/* The price panel and all five metric cards share one exact height in each
-   orientation. This is intentionally the final sizing authority. */
-@media (orientation:portrait){
-  .clock-shell{--shared-panel-height:112px}
-  .price-panel{box-sizing:border-box;height:var(--shared-panel-height);min-height:var(--shared-panel-height);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:17px 0 12px;padding:10px 8px}
-  .data-column .data-cell,.data-cell,.network-column .data-cell{box-sizing:border-box;height:var(--shared-panel-height);min-height:var(--shared-panel-height);max-height:var(--shared-panel-height);flex:0 0 var(--shared-panel-height)}
-}
-@media (max-height:740px) and (orientation:portrait){
-  .clock-shell{--shared-panel-height:92px}
-  .price-panel{margin:14px 0 10px;padding:8px}
-}
-@media (orientation:landscape) and (max-height:600px){
-  .clock-shell{--shared-panel-height:clamp(96px,25vh,112px)}
-  .price-panel{box-sizing:border-box;height:var(--shared-panel-height);min-height:var(--shared-panel-height);max-height:var(--shared-panel-height);margin:9px 0 11px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  /* Match the portrait price size: 9vw in portrait equals 9vh in landscape. */
-  .price{font-size:clamp(31px,9vh,47px)}
-  .data-cell,.network-column .data-cell{box-sizing:border-box;height:var(--shared-panel-height);min-height:var(--shared-panel-height);max-height:var(--shared-panel-height)}
-}
-/* Center Fear & Greed between the bottom of the metric grid and the
-   VISIBLE footer divider. The divider is the top border of .footer-meta,
-   so the footer itself must begin at that exact point: no spacer padding
-   on .bottomline and no margin before .footer-meta. Its existing padding-top
-   remains below the divider, preserving the credit's breathing room. */
-.fear-greed{flex:0 0 auto;margin-block:auto;align-content:center;min-height:48px}
-.bottomline{margin-top:0;padding-top:0}
-.footer-meta{margin-top:0}
