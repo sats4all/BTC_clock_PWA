@@ -1082,9 +1082,11 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
   .price{font-size:clamp(31px,9vh,47px)}
   .data-cell,.network-column .data-cell{box-sizing:border-box;height:var(--shared-panel-height);min-height:var(--shared-panel-height);max-height:var(--shared-panel-height)}
 }
-/* Center the complete Fear & Greed control at the exact vertical midpoint
-   between the metric grid (including Next Halving) and the footer divider.
-   The footer must not also claim an automatic top margin, otherwise the free
-   space is split across three margins and the control sits too high. */
+/* Center Fear & Greed between the bottom of the metric grid and the
+   VISIBLE footer divider. The divider is the top border of .footer-meta,
+   so the footer itself must begin at that exact point: no spacer padding
+   on .bottomline and no margin before .footer-meta. Its existing padding-top
+   remains below the divider, preserving the credit's breathing room. */
 .fear-greed{flex:0 0 auto;margin-block:auto;align-content:center;min-height:48px}
-.bottomline{margin-top:0}
+.bottomline{margin-top:0;padding-top:0}
+.footer-meta{margin-top:0}
