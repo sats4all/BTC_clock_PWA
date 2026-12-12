@@ -305,11 +305,29 @@ setInterval(fallbackPrice, 15000);
 setInterval(updateFearGreed, 15 * 60 * 1000);
 setInterval(updateNetwork, 60000);
 setInterval(updateBlockAge, 1000);
-window.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
-if (window.visualViewport) {
-  window.visualViewport.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
+// iOS Home Screen apps can report a provisional viewport during the first
+// paint. Re-read the visible viewport after startup and after every lifecycle
+// or orientation change, then let CSS perform the same centered layout again.
+function syncAppViewportHeight() {
+  const visibleHeight = window.visualViewport?.height || window.innerHeight;
+  if (Number.isFinite(visibleHeight) && visibleHeight > 0) {
+    document.documentElement.style.setProperty("--app-viewport-height", `${visibleHeight}px`);
+  }
+  requestAnimationFrame(() => requestAnimationFrame(fitAllFlapDisplays));
 }
-requestAnimationFrame(fitAllFlapDisplays);
+function scheduleAppViewportSync() {
+  syncAppViewportHeight();
+  // iOS may settle the standalone viewport shortly after pageshow/load.
+  [100, 350, 800].forEach(delay => setTimeout(syncAppViewportHeight, delay));
+}
+window.addEventListener("resize", scheduleAppViewportSync);
+window.addEventListener("orientationchange", scheduleAppViewportSync);
+window.addEventListener("pageshow", scheduleAppViewportSync);
+window.addEventListener("load", scheduleAppViewportSync);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", scheduleAppViewportSync);
+}
+scheduleAppViewportSync();
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
     if (!priceSocket || priceSocket.readyState === WebSocket.CLOSED) connectKraken();
