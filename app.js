@@ -305,20 +305,11 @@ setInterval(fallbackPrice, 15000);
 setInterval(updateFearGreed, 15 * 60 * 1000);
 setInterval(updateNetwork, 60000);
 setInterval(updateBlockAge, 1000);
-// Let CSS own viewport sizing and safe-area positioning. JavaScript only
-// refits digit displays after orientation/viewport changes; it never writes
-// a measured pixel height that could become stale after an iOS rotation.
-function refitDisplaysAfterViewportChange() {
-  requestAnimationFrame(() => requestAnimationFrame(fitAllFlapDisplays));
-}
-window.addEventListener("resize", refitDisplaysAfterViewportChange);
-window.addEventListener("orientationchange", refitDisplaysAfterViewportChange);
-window.addEventListener("pageshow", refitDisplaysAfterViewportChange);
-window.addEventListener("load", refitDisplaysAfterViewportChange);
+window.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
 if (window.visualViewport) {
-  window.visualViewport.addEventListener("resize", refitDisplaysAfterViewportChange);
+  window.visualViewport.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
 }
-refitDisplaysAfterViewportChange();
+requestAnimationFrame(fitAllFlapDisplays);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
     if (!priceSocket || priceSocket.readyState === WebSocket.CLOSED) connectKraken();
