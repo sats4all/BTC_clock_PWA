@@ -1107,14 +1107,19 @@ body[data-skin="miami"] .data-grid .data-column > .data-cell{
 }
 .price{font-size:42px}
 
-/* Fear & Greed is centered in the remaining space above the footer rule. */
+/* Fear & Greed occupies and is centered within the remaining space between
+   the metric cards and the footer rule in both orientations. */
 .clock-shell > .fear-greed{
   flex:1 1 0;
   min-height:51px;
   margin:0;
   padding:8px 3px;
   align-content:center;
-  transform:translateY(-4px);
+  transform:none;
+}
+/* Landscape uses its own available-space geometry; do not offset the group. */
+@media (orientation:landscape) and (max-height:600px){
+  .clock-shell > .fear-greed{transform:none}
 }
 .clock-shell > .bottomline{
   flex:0 0 auto;
