@@ -1,6 +1,6 @@
-# BTC Clock Studio — Skin Edition
+# BTC Clock PWA — Skin Edition
 
-This is the skin-enabled continuation of BTC Clock PWA. The previously approved Original industrial/split-flap design remains the default and is preserved as the first selectable skin. Three restrained alternatives are included: Nixie Tube, Miami 80s, and Matrix.
+This is the skin-enabled BTC Clock PWA. The previously approved Original industrial/split-flap design remains the default and is preserved as the first selectable skin. Three restrained alternatives are included: Nixie Tube, Miami 80s, and Matrix.
 
 ## What changed
 - Added a compact in-app skin selector in the header.
