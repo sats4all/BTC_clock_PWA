@@ -17,8 +17,8 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 .bottomline{margin-top:auto;padding:14px 3px 0;text-align:center}.sats-label{color:var(--muted);font-size:9px;letter-spacing:.17em}.sats{margin-top:5px;font-size:25px;font-weight:600}.footer-meta{margin-top:11px;padding-top:10px;border-top:1px solid #5b4935;color:var(--dim);font-size:7px;letter-spacing:.045em}.credit{color:#9c876b;white-space:nowrap;margin-left:auto}.error{min-height:10px;margin-top:5px;color:#c17d5c;font-size:8px;line-height:1.3}
 @media (max-height:740px) and (orientation:portrait){.clock-shell{padding-top:23px;padding-bottom:13px}.price-panel{margin:17px 0 12px;padding:12px 8px 10px}.data-grid, .data-column{gap:6px}.data-cell{min-height:92px;padding:10px 8px}.network-column .data-cell{min-height:92px;padding:10px 8px}.bottomline{padding-top:10px}.footer-meta{margin-top:8px;padding-top:8px}}
 @media (orientation:landscape) and (max-height:600px){
- body{padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));align-items:flex-start}
- .clock-shell{width:min(100%,1100px);min-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px);padding:24px 28px 20px;border-radius:16px}
+ body{padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));align-items:center}
+  .clock-shell{width:min(100%,1100px);min-height:0;padding:24px 28px 20px;border-radius:16px}
  /* Keep the decorative screws clear of the header and footer text. */
  .screw-tl{top:7px;left:8px}.screw-tr{top:7px;right:8px}.screw-bl{bottom:7px;left:8px}.screw-br{bottom:7px;right:8px}
  .topline{min-height:20px}.brand{font-size:10px}.bitcoin-mark{font-size:17px}.live{font-size:8px}
@@ -42,16 +42,18 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 @media (display-mode: browser) and (orientation:landscape) and (max-height:600px){
  body{
   min-height:100dvh;
-  padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));
-  align-items:stretch;
+  padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+  align-items:center;
+  justify-content:center;
  }
  .clock-shell{
   width:min(100%,1100px);
-  min-height:calc(100dvh - 16px);
-  padding:27px 28px 22px;
+  min-height:0;
+  margin:auto;
+  padding:24px 28px 20px;
  }
  .price-panel{margin:12px 0 14px;padding:10px 10px 9px}
- .price{font-size:clamp(26px,5.8dvh,38px)}
+ .price{font-size:clamp(31px,9vw,47px)}
  .data-cell, .network-column .data-cell{
   min-height:clamp(96px,25dvh,132px);
   padding:12px 8px;
@@ -281,7 +283,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   .data-cell > .last-block-units{font-size:6.5px;letter-spacing:.035em}
 }
 @media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
-  .data-cell, .network-column .data-cell{min-height:clamp(108px,26dvh,132px)}
+  .data-cell, .network-column .data-cell{min-height:96px}
 }
 
 /* Portrait card sizing: keep both columns on the same card height.
@@ -328,7 +330,6 @@ body[data-skin="miami"] .flap-char:before, body[data-skin="miami"] .flap-char:af
 body[data-skin="miami"] .flap-char.punct{color:#ff83ce;text-shadow:0 0 8px #ff4db4}
 body[data-skin="miami"] .flap-char.flip{animation:miami-glow .24s ease-out}
 @keyframes miami-glow{50%{text-shadow:0 0 8px #fff,0 0 18px #ff64c7}}
-body[data-skin="miami"] .data-cell:nth-child(odd){border-color:#4b426f}
 body[data-skin="miami"] .skin-control select{border-color:#315c75;background:#0b1020;color:#8cf6fa}
 
 /* Matrix: clean phosphor-green typography with no falling-code distraction. */
@@ -964,8 +965,8 @@ body[data-skin="nixie"] .credit{color:#ed7950}
   top:5px;
   height:8px;
   border-radius:999px;
-  background:color-mix(in srgb,var(--fg-bar) 46%,#171717);
-  box-shadow:inset 0 1px 2px #000b,0 0 4px color-mix(in srgb,var(--fg-bar) 12%,transparent);
+  background:var(--fg-bar);
+  box-shadow:inset 0 1px 2px #0005,0 0 5px color-mix(in srgb,var(--fg-bar) 42%,transparent),0 0 10px color-mix(in srgb,var(--fg-bar) 22%,transparent);
 }
 .fear-greed-marker{
   position:absolute;
@@ -1064,7 +1065,7 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
   .fear-greed{padding:7px 3px}
 }
 @media (orientation:landscape) and (max-height:600px){
-  .fear-greed{padding:7px 3px;column-gap:clamp(12px,2vw,22px);transform:translateY(16px)}
+  .fear-greed{padding:7px 3px;column-gap:clamp(12px,2vw,22px);transform:none}
   .fear-greed-label{font-size:8px}
 }
 @media (max-width:360px){
@@ -1081,99 +1082,64 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
 }
 
 
-/* BTC Clock PWA: approved shared layout requirements. */
-body[data-skin="miami"] .clock-shell,
-body[data-skin="miami"] .price-panel{
-  border-color:#8cf6fa;
+/* BTC Clock PWA — final alignment and frame system.
+   Keep the established shell dimensions: reposition the complete shell only. */
+@media (orientation:portrait){
+  .clock-shell{transform:translateY(clamp(24px,5svh,52px))}
 }
-body[data-skin="miami"] .data-grid .data-column > .data-cell{
-  border-color:#ff79c9;
+@media (orientation:landscape){
+  .clock-shell{transform:translateY(clamp(12px,3svh,28px))}
 }
 
-/* The price panel and all five metric panels share one fixed geometry. */
-.price-panel,
-.data-cell,
-.network-column .data-cell{
-  box-sizing:border-box;
-  height:112px;
-  min-height:112px;
-}
-.price-panel{
+/* One shared lower region: center the complete Fear & Greed group between
+   the metric cards and footer, in both orientations and all responsive modes. */
+.fear-greed{
+  flex:1 1 auto;
+  min-height:48px;
+  align-self:stretch;
   display:flex;
-  flex-direction:column;
+  align-items:center;
   justify-content:center;
-}
-.price{font-size:42px}
-
-/* Fear & Greed is centered in the remaining space above the footer rule. */
-.clock-shell > .fear-greed{
-  flex:1 1 0;
-  min-height:51px;
   margin:0;
-  padding:8px 3px;
-  align-content:center;
   transform:none;
 }
-.clock-shell > .bottomline{
-  flex:0 0 auto;
-  margin-top:0;
-  padding-top:0;
-}
-.clock-shell > .bottomline > .footer-meta{margin-top:0}
+.fear-greed-meter{flex:1 1 auto;max-width:none}
+.bottomline{flex:0 0 auto;margin-top:0}
 
-/* Keep the score centered directly beneath its marker at every value width. */
-.fear-greed-value{
-  left:var(--fg-position);
-  transform:translateX(-50%);
+/* Landscape price panel matches the metric-card height, while its digits keep
+   the stronger portrait-style visual hierarchy. */
+@media (orientation:landscape) and (max-height:600px){
+  .price-panel{
+    box-sizing:border-box;
+    height:clamp(84px,24vh,112px);
+    min-height:clamp(84px,24vh,112px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    margin:9px 0 11px;padding:8px;
+  }
+  .price{font-size:clamp(31px,9vw,47px)}
 }
-.fear-greed-label{top:0}
-body[data-skin="miami"] .fear-greed{
-  --fg-bar:#8cf6fa;
-  --fg-marker:#ff79c9;
-}
-body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
 
-/* Premium hardware depth pass — decorative only; no layout or viewport changes. */
-.clock-shell{
-  box-shadow:
-    0 28px 68px rgba(0,0,0,.78),
-    0 8px 22px rgba(0,0,0,.48),
-    0 0 24px color-mix(in srgb,var(--skin-accent,#b88958) 7%,transparent),
-    inset 0 1px 0 rgba(255,255,255,.22),
-    inset 0 0 0 1px rgba(255,255,255,.045),
-    inset 0 0 0 5px rgba(0,0,0,.43),
-    inset 0 0 38px rgba(0,0,0,.72);
+/* Frame tokens support future multi-accent skins without changing the
+   single-colour frame logic used by the other existing skins. */
+body[data-skin="miami"]{--price-frame:#8cf6fa;--metric-frame:#ff79c9;--shell-frame:#527f85}
+body[data-skin="miami"] .clock-shell{border-color:var(--shell-frame)}
+body[data-skin="miami"] .price-panel{border-color:var(--price-frame)}
+body[data-skin="miami"] .data-grid .data-cell{border-color:var(--metric-frame)}
+
+/* Keep the Fear & Greed number centered under its marker for all digit widths. */
+.fear-greed-value{left:var(--fg-position);transform:translateX(-50%)}
+
+/* Browser chrome reduces the usable viewport. Compact only the card frames,
+   not their typography or internal alignment, and lift the whole shell slightly
+   so the complete frame clears Safari/Chrome bottom controls. */
+@media (display-mode:browser) and (orientation:portrait){
+  body{min-height:100dvh;align-items:center}
+  .clock-shell{min-height:0;transform:translateY(-5px)}
+  .data-column .data-cell{min-height:108px}
 }
-.clock-shell::before{
-  content:"";
-  position:absolute;
-  inset:2px;
-  border:1px solid rgba(255,255,255,.055);
-  border-radius:inherit;
-  pointer-events:none;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.075),inset 0 -1px 0 rgba(0,0,0,.28);
-}
-.price-panel{
-  box-shadow:
-    inset 0 4px 16px rgba(0,0,0,.88),
-    inset 0 1px 0 rgba(255,255,255,.16),
-    inset 0 -1px 0 rgba(255,255,255,.035),
-    0 1px 0 rgba(255,255,255,.10),
-    0 6px 12px rgba(0,0,0,.42);
-}
-.data-cell,.network-column .data-cell{
-  box-shadow:
-    inset 0 2px 8px rgba(0,0,0,.72),
-    inset 0 1px 0 rgba(255,255,255,.15),
-    inset 0 -1px 0 rgba(255,255,255,.035),
-    0 1px 0 rgba(255,255,255,.09),
-    0 4px 8px rgba(0,0,0,.38);
-}
-.screw{
-  box-shadow:
-    0 2px 5px rgba(0,0,0,.8),
-    0 0 0 1px rgba(255,255,255,.08),
-    0 0 0 1px rgba(140,90,53,.55),
-    inset 0 1px 2px rgba(255,255,255,.22),
-    inset 0 -2px 3px rgba(0,0,0,.55);
+@media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
+  body{min-height:100dvh;padding:0;align-items:center}
+  .clock-shell{min-height:0;padding:12px 22px 8px;transform:translateY(-2px)}
+  .data-cell, .network-column .data-cell{min-height:96px;height:96px}
+  .price-panel{height:96px;min-height:96px;margin:4px 0 5px}
 }
