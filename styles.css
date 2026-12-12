@@ -956,6 +956,7 @@ body[data-skin="nixie"] .credit{color:#ed7950}
   min-width:0;
   height:35px;
   --fg-position:50%;
+  transform:translateY(8px);
 }
 .fear-greed-track{
   position:absolute;
@@ -1082,9 +1083,7 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
 
 
 /* BTC Clock PWA: approved shared layout requirements. */
-body[data-skin="miami"] .clock-shell{
-  border-color:#37566e;
-}
+body[data-skin="miami"] .clock-shell,
 body[data-skin="miami"] .price-panel{
   border-color:#8cf6fa;
 }
@@ -1128,7 +1127,7 @@ body[data-skin="miami"] .data-grid .data-column > .data-cell{
   left:var(--fg-position);
   transform:translateX(-50%);
 }
-.fear-greed-label{top:-8px}
+.fear-greed-label{top:8px}
 body[data-skin="miami"] .fear-greed{
   --fg-bar:#8cf6fa;
   --fg-marker:#ff79c9;
