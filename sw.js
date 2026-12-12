@@ -1,5 +1,5 @@
-const CACHE = "btc-clock-pwa-v12-17-miami-frame-and-type-consistency";
-const SHELL = ["./", "./index.html", "./styles.css?v=btc-clock-pwa-v12-17-miami-frame-and-type-consistency", "./app.js?v=btc-clock-pwa-v12-17-miami-frame-and-type-consistency", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
+const CACHE = "btc-clock-pwa-v12-18-layout-centering-and-frame-palette";
+const SHELL = ["./", "./index.html", "./styles.css?v=btc-clock-pwa-v12-18-layout-centering-and-frame-palette", "./app.js?v=btc-clock-pwa-v12-18-layout-centering-and-frame-palette", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(

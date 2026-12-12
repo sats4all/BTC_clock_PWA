@@ -17,7 +17,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 .bottomline{margin-top:auto;padding:14px 3px 0;text-align:center}.sats-label{color:var(--muted);font-size:9px;letter-spacing:.17em}.sats{margin-top:5px;font-size:25px;font-weight:600}.footer-meta{margin-top:11px;padding-top:10px;border-top:1px solid #5b4935;color:var(--dim);font-size:7px;letter-spacing:.045em}.credit{color:#9c876b;white-space:nowrap;margin-left:auto}.error{min-height:10px;margin-top:5px;color:#c17d5c;font-size:8px;line-height:1.3}
 @media (max-height:740px) and (orientation:portrait){.clock-shell{padding-top:23px;padding-bottom:13px}.price-panel{margin:17px 0 12px;padding:12px 8px 10px}.data-grid, .data-column{gap:6px}.data-cell{min-height:92px;padding:10px 8px}.network-column .data-cell{min-height:92px;padding:10px 8px}.bottomline{padding-top:10px}.footer-meta{margin-top:8px;padding-top:8px}}
 @media (orientation:landscape) and (max-height:600px){
- body{padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));align-items:flex-start}
+ body{padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));align-items:center}
  .clock-shell{width:min(100%,1100px);min-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px);padding:24px 28px 20px;border-radius:16px}
  /* Keep the decorative screws clear of the header and footer text. */
  .screw-tl{top:7px;left:8px}.screw-tr{top:7px;right:8px}.screw-bl{bottom:7px;left:8px}.screw-br{bottom:7px;right:8px}
@@ -1105,12 +1105,13 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
   .value, .last-block-value{font-size:clamp(14px,2.4vw,21px)}
 }
 
-/* Miami 80s: the price frame stays cyan; all five metric frames are pink.
-   Override the old alternating odd-card border rule for a uniform set. */
-body[data-skin="miami"] .price-panel{border-color:#315c75}
-body[data-skin="miami"] .data-cell:nth-child(n),
-body[data-skin="miami"] .network-column .data-cell:nth-child(n){border-color:#ff79c9}
-
-/* Keep Fear & Greed's numeric readout directly under the marker at every
-   value, including 0–9 and 100. Both use the same percentage anchor. */
+/* Shared frame-colour architecture. Multi-accent skins assign separate palette
+   tokens to the price panel and metric cards; single-accent skins keep their
+   existing shared frame colour rules unchanged. */
+body[data-skin="miami"]{--price-frame:#8cf6fa;--metric-frame:#ff79c9}
+body[data-skin="miami"] .price-panel{border-color:var(--price-frame)}
+body[data-skin="miami"] .data-cell,
+body[data-skin="miami"] .network-column .data-cell{border-color:var(--metric-frame)}
+/* Keep Fear & Greed as one centred group in all viewport classes, including tablets. */
+.fear-greed{align-self:stretch;margin-block:auto;transform:none}
 .fear-greed-value{left:var(--fg-position);transform:translateX(-50%)}
