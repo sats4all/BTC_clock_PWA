@@ -1078,8 +1078,10 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
 @media (orientation:landscape) and (max-height:600px){
   .clock-shell{--shared-panel-height:clamp(96px,25vh,112px)}
   .price-panel{box-sizing:border-box;height:var(--shared-panel-height);min-height:var(--shared-panel-height);max-height:var(--shared-panel-height);margin:9px 0 11px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  /* Match the portrait price size: 9vw in portrait equals 9vh in landscape. */
+  .price{font-size:clamp(31px,9vh,47px)}
   .data-cell,.network-column .data-cell{box-sizing:border-box;height:var(--shared-panel-height);min-height:var(--shared-panel-height);max-height:var(--shared-panel-height)}
 }
-/* Fear & Greed occupies and centers itself in the available space between
-   the metric grid and the fixed footer. */
-.fear-greed{flex:1 1 0;align-content:center;min-height:48px}
+/* Center the complete Fear & Greed control in the free vertical space
+   between the metric grid and the fixed footer in both orientations. */
+.fear-greed{flex:0 0 auto;margin-block:auto;align-content:center;min-height:48px}
