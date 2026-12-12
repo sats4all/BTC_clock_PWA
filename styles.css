@@ -1085,13 +1085,19 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
    These rules intentionally apply only to the Miami 80s skin. */
 body[data-skin="miami"] .clock-shell{
   border-color:#8cf6fa;
-  transform:translateY(7px);
+  transform:translateY(10px);
 }
 body[data-skin="miami"] .price-panel{
   border-color:#8cf6fa;
 }
 body[data-skin="miami"] .data-cell,
 body[data-skin="miami"] .network-column .data-cell{
+  border-color:#ff79c9;
+}
+
+/* All five information cards use the same Miami pink border.
+   This intentionally overrides the older alternating nth-child palette. */
+body[data-skin="miami"] .data-grid .data-column > .data-cell{
   border-color:#ff79c9;
 }
 
