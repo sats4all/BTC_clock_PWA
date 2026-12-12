@@ -283,7 +283,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   .data-cell > .last-block-units{font-size:6.5px;letter-spacing:.035em}
 }
 @media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
-  .data-cell, .network-column .data-cell{min-height:clamp(108px,26dvh,132px)}
+  .data-cell, .network-column .data-cell{min-height:96px}
 }
 
 /* Portrait card sizing: keep both columns on the same card height.
@@ -1129,6 +1129,17 @@ body[data-skin="miami"] .data-grid .data-cell{border-color:var(--metric-frame)}
 /* Keep the Fear & Greed number centered under its marker for all digit widths. */
 .fear-greed-value{left:var(--fg-position);transform:translateX(-50%)}
 
+/* Browser chrome reduces the usable viewport. Compact only the card frames,
+   not their typography or internal alignment, and lift the whole shell slightly
+   so the complete frame clears Safari/Chrome bottom controls. */
+@media (display-mode:browser) and (orientation:portrait){
+  body{min-height:100dvh;align-items:center}
+  .clock-shell{min-height:0;transform:translateY(-5px)}
+  .data-column .data-cell{min-height:108px}
+}
 @media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
-  .price-panel{height:clamp(96px,25dvh,132px);min-height:clamp(96px,25dvh,132px)}
+  body{min-height:100dvh;padding:0;align-items:center}
+  .clock-shell{min-height:0;padding:12px 22px 8px;transform:translateY(-2px)}
+  .data-cell, .network-column .data-cell{min-height:96px;height:96px}
+  .price-panel{height:96px;min-height:96px;margin:4px 0 5px}
 }
