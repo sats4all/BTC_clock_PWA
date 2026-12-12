@@ -22,7 +22,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
  /* Keep the decorative screws clear of the header and footer text. */
  .screw-tl{top:7px;left:8px}.screw-tr{top:7px;right:8px}.screw-bl{bottom:7px;left:8px}.screw-br{bottom:7px;right:8px}
  .topline{min-height:20px}.brand{font-size:10px}.bitcoin-mark{font-size:17px}.live{font-size:8px}
- .price-panel{margin:9px 0 11px;padding:8px 8px}.eyebrow{font-size:8px}.price{margin-top:4px;font-size:clamp(24px,5.6vh,36px)}.price-foot{margin-top:5px;font-size:7px}
+ .price-panel{margin:9px 0 11px;padding:8px 8px}.eyebrow{font-size:8px}.price{margin-top:4px}.price-foot{margin-top:5px;font-size:7px}
  .data-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
  .data-column{display:contents}
  .block-column .data-cell:nth-child(1){order:1}
@@ -1079,3 +1079,74 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
     top:calc(50% + 35px);
   }
 }
+
+
+/* User-approved reset baseline: shared geometry and Miami 80s accents.
+   These rules intentionally apply only to the Miami 80s skin. */
+body[data-skin="miami"] .clock-shell{
+  border-color:#8cf6fa;
+  transform:translateY(7px);
+}
+body[data-skin="miami"] .price-panel{
+  border-color:#8cf6fa;
+}
+body[data-skin="miami"] .data-cell,
+body[data-skin="miami"] .network-column .data-cell{
+  border-color:#ff79c9;
+}
+
+/* Keep the six display panels on one common height in both orientations. */
+.price-panel{
+  box-sizing:border-box;
+  height:112px;
+  min-height:112px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.data-cell,
+.network-column .data-cell{
+  box-sizing:border-box;
+  height:112px;
+  min-height:112px;
+}
+
+/* One price size for portrait and landscape; no orientation-specific scaling. */
+.price{
+  font-size:42px;
+}
+
+/* Let Fear & Greed occupy the complete space between the cards and footer.
+   The footer's top border is the visible pink line and is the lower reference. */
+.clock-shell > .fear-greed{
+  flex:1 1 0;
+  min-height:51px;
+  margin:0;
+  padding:8px 3px;
+  align-content:center;
+  transform:none;
+}
+.clock-shell > .bottomline{
+  flex:0 0 auto;
+  margin-top:0;
+  padding-top:0;
+}
+.clock-shell > .bottomline > .footer-meta{
+  margin-top:0;
+}
+
+/* The score is centered on the marker itself for one-, two- or three-digit values. */
+.fear-greed-value{
+  left:var(--fg-position);
+  transform:translateX(-50%);
+}
+
+/* Miami uses cyan for the scale and frame, pink for the marker and score. */
+body[data-skin="miami"] .fear-greed{
+  --fg-bar:#8cf6fa;
+  --fg-marker:#ff79c9;
+}
+body[data-skin="miami"] .fear-greed-track{
+  background:var(--fg-bar);
+}
+.fear-greed-label{top:0}
