@@ -1116,7 +1116,7 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     margin:9px 0 11px;padding:8px;
   }
-  .price{font-size:clamp(31px,9vw,47px)}
+  .price{font-size:clamp(31px,9vh,47px)}
 }
 
 /* Frame tokens support future multi-accent skins without changing the
@@ -1142,4 +1142,13 @@ body[data-skin="miami"] .data-grid .data-cell{border-color:var(--metric-frame)}
   .clock-shell{min-height:0;padding:12px 22px 8px;transform:translateY(-2px)}
   .data-cell, .network-column .data-cell{min-height:96px;height:96px}
   .price-panel{height:96px;min-height:96px;margin:4px 0 5px}
+}
+
+
+/* Safari iOS browser landscape: its viewport includes the full horizontal
+   canvas while the browser controls differ from Chrome. Match the inset seen
+   in Chrome without changing standalone app or other browsers. */
+@media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
+  html.is-safari body{padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(safe-area-inset-right))}
+  html.is-safari .clock-shell{width:min(100%,1100px)}
 }

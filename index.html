@@ -11,7 +11,8 @@
 <meta name="description" content="A retro split-flap Bitcoin network clock.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-v12-24-browser-fit">
+<script>if(navigator.vendor === "Apple Computer, Inc." && !/(CriOS|FxiOS|EdgiOS|OPiOS)/.test(navigator.userAgent)){document.documentElement.classList.add("is-safari")}</script>
+<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-v12-25-safari-landscape-fit">
 <title>Bitcoin Clock</title>
 </head>
 <body>
@@ -63,6 +64,6 @@
     <div class="error" id="error" role="status" aria-live="polite"></div>
   </footer>
 </main>
-<script src="./app.js?v=btc-clock-pwa-v12-24-browser-fit" defer></script>
+<script src="./app.js?v=btc-clock-pwa-v12-25-safari-landscape-fit" defer></script>
 </body>
 </html>
