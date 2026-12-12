@@ -328,7 +328,6 @@ body[data-skin="miami"] .flap-char:before, body[data-skin="miami"] .flap-char:af
 body[data-skin="miami"] .flap-char.punct{color:#ff83ce;text-shadow:0 0 8px #ff4db4}
 body[data-skin="miami"] .flap-char.flip{animation:miami-glow .24s ease-out}
 @keyframes miami-glow{50%{text-shadow:0 0 8px #fff,0 0 18px #ff64c7}}
-body[data-skin="miami"] .data-cell:nth-child(odd){border-color:#4b426f}
 body[data-skin="miami"] .skin-control select{border-color:#315c75;background:#0b1020;color:#8cf6fa}
 
 /* Matrix: clean phosphor-green typography with no falling-code distraction. */
@@ -1106,12 +1105,15 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
 }
 
 /* Shared frame-colour architecture. Multi-accent skins assign separate palette
-   tokens to the price panel and metric cards; single-accent skins keep their
-   existing shared frame colour rules unchanged. */
+   tokens to the price panel and all metric cards. */
 body[data-skin="miami"]{--price-frame:#8cf6fa;--metric-frame:#ff79c9}
 body[data-skin="miami"] .price-panel{border-color:var(--price-frame)}
-body[data-skin="miami"] .data-cell,
-body[data-skin="miami"] .network-column .data-cell{border-color:var(--metric-frame)}
-/* Keep Fear & Greed as one centred group in all viewport classes, including tablets. */
-.fear-greed{align-self:stretch;margin-block:auto;transform:none}
+body[data-skin="miami"] .data-grid .data-cell,
+body[data-skin="miami"] .data-grid .network-column .data-cell{border-color:var(--metric-frame)}
+
+/* The clock shell is centred by the body flex layout in both orientations.
+   Give Fear & Greed the flexible space between the metric grid and footer so
+   the complete meter group is centred in that lower available region. */
+.fear-greed{align-self:stretch;flex:0 0 auto;margin-top:auto;margin-bottom:auto;transform:none}
+.bottomline{margin-top:0}
 .fear-greed-value{left:var(--fg-position);transform:translateX(-50%)}
