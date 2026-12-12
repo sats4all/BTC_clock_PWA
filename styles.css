@@ -1144,11 +1144,34 @@ body[data-skin="miami"] .data-grid .data-cell{border-color:var(--metric-frame)}
   .price-panel{height:96px;min-height:96px;margin:4px 0 5px}
 }
 
-
-/* Safari iOS browser landscape: its viewport includes the full horizontal
-   canvas while the browser controls differ from Chrome. Match the inset seen
-   in Chrome without changing standalone app or other browsers. */
+/* BTC Clock layout consolidation — shared card grid, no browser-specific
+   geometry. Five direct grid children avoid Safari display:contents quirks. */
+.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(112px,auto);align-items:stretch}
+.data-grid > .data-cell{width:100%;min-width:0;height:100%;min-height:112px}
+@media (max-height:740px) and (orientation:portrait){
+  .data-grid{grid-auto-rows:minmax(92px,auto)}
+  .data-grid > .data-cell{min-height:92px}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .data-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:clamp(100px,25vh,124px);align-items:stretch}
+  .data-grid > .data-cell{height:100%;min-height:0}
+  .price-panel{box-sizing:border-box;height:clamp(100px,25vh,124px);min-height:clamp(100px,25vh,124px);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:9px 0 11px;padding:8px}
+  .price{font-size:clamp(31px,4.2vw,47px)}
+}
+@media (display-mode:browser) and (orientation:portrait){
+  body{min-height:100dvh;align-items:center}
+  .clock-shell{min-height:0;transform:translateY(-5px)}
+  .data-grid{grid-auto-rows:minmax(108px,auto)}
+  .data-grid > .data-cell{min-height:108px}
+  .data-cell > .fee-unit{top:calc(50% + 31px)}
+  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 31px)}
+}
 @media (display-mode:browser) and (orientation:landscape) and (max-height:600px){
-  html.is-safari body{padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(safe-area-inset-right))}
-  html.is-safari .clock-shell{width:min(100%,1100px)}
+  body{min-height:100dvh;padding:0;align-items:center;justify-content:center}
+  .clock-shell{width:min(calc(100% - 32px),1100px);min-height:0;margin:auto;padding:12px 22px 8px;transform:translateY(-2px)}
+  .data-grid{grid-auto-rows:96px}
+  .data-grid > .data-cell{height:96px;min-height:96px}
+  .price-panel{height:96px;min-height:96px;margin:4px 0 5px}
+  .data-cell > .fee-unit{top:calc(50% + 31px)}
+  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 31px)}
 }
