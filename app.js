@@ -22,6 +22,25 @@ async function getJSON(path) {
   return response.json();
 }
 
+async function getBlocksWithServerTime() {
+  const requestStartedAt = Date.now();
+  const response = await fetch(`${API}/blocks`, { cache: "no-store" });
+  const responseReceivedAt = Date.now();
+  if (!response.ok) throw new Error(`API ${response.status}`);
+
+  // Use mempool.space's HTTP Date header to compensate for differences
+  // between device clocks. The midpoint reduces network-latency bias.
+  const serverDate = response.headers.get("Date");
+  if (serverDate) {
+    const serverTimeMs = Date.parse(serverDate);
+    if (Number.isFinite(serverTimeMs)) {
+      const requestMidpoint = (requestStartedAt + responseReceivedAt) / 2;
+      serverClockOffsetMs = serverTimeMs - requestMidpoint;
+    }
+  }
+  return response.json();
+}
+
 const previousDisplays = new Map();
 
 function addSevenSegmentLayer(tile, character) {
@@ -159,6 +178,7 @@ function initSkinSelector() {
 }
 
 let blockTimestamp = null;
+let serverClockOffsetMs = 0;
 let priceSocket = null;
 let reconnectTimer = null;
 let fallbackTimer = null;
@@ -233,7 +253,7 @@ async function updateNetwork() {
       getJSON("/blocks/tip/height"),
       getJSON("/v1/fees/recommended"),
       getJSON("/v1/mining/hashrate/3d"),
-      getJSON("/blocks")
+      getBlocksWithServerTime()
     ]);
     const height = Number(rawHeight);
     if (!Number.isFinite(height)) throw new Error("Block height unavailable");
@@ -287,7 +307,7 @@ async function updateFearGreed() {
 }
 
 function updateBlockAge() {
-  renderTimeFlap("block-age", blockTimestamp ? fmtAgeClock(Date.now() / 1000 - blockTimestamp) : "--:--:--");
+  renderTimeFlap("block-age", blockTimestamp ? fmtAgeClock((Date.now() + serverClockOffsetMs) / 1000 - blockTimestamp) : "--:--:--");
 }
 function markOnline(online, message = "") {
   document.querySelector(".live")?.classList.toggle("offline", !online);
