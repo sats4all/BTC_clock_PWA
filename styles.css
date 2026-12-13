@@ -1203,3 +1203,32 @@ body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
    padding-right:0!important;
    box-sizing:border-box;
  }
+
+
+/* Separator refinement v2: slightly narrower punctuation with true optical
+   centering. Applies globally to every skin and both orientations. */
+.flap-char.glyph-comma,
+.flap-char.glyph-dot{
+  flex:0 0 .24em!important;
+  width:.24em!important;
+  min-width:.24em!important;
+  max-width:.24em!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  margin:0!important;
+  text-align:center;
+}
+#block-age{
+  grid-template-columns:minmax(0,1fr) 6px minmax(0,1fr) 6px minmax(0,1fr)!important;
+}
+#block-age > .time-separator{
+  width:6px!important;
+  min-width:6px!important;
+  justify-content:center!important;
+  text-align:center;
+  margin:0!important;
+  padding:0!important;
+}
+.data-cell > .last-block-units{
+  grid-template-columns:minmax(0,1fr) 6px minmax(0,1fr) 6px minmax(0,1fr)!important;
+}
