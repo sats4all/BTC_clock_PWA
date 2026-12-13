@@ -1170,3 +1170,21 @@ body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
   .footer-meta{font-size:7px!important}
   .error{font-size:8px!important}
 }
+
+
+/* Portrait/landscape card-content position parity.
+   Landscape keeps its five-column grid, but every item inside each card uses
+   the same anchors and offsets as the normal portrait layout. */
+@media (orientation:landscape) and (max-height:600px){
+  .data-cell > .eyebrow{top:16px!important}
+  .data-cell > .value:not(.last-block-value){top:50%!important}
+  .data-cell > .last-block-units{top:calc(50% + 25px)!important;font-size:7px!important;letter-spacing:.045em!important}
+  .data-cell > .subvalue:not(.last-block-units):not(.fee-labels):not(.fee-unit):not(.halving-bottom-label){top:calc(50% + 24px)!important}
+  .data-cell > .fee-values{top:50%!important;height:34px!important}
+  .data-cell > .fee-values > .fee-value{height:34px!important}
+  .data-cell > .fee-labels{top:calc(50% + 24px)!important;font-size:7px!important;letter-spacing:.045em!important}
+  .data-cell > .fee-unit{top:calc(50% + 42px)!important}
+  .data-cell.halving-cell > #halving{top:50%!important}
+  .data-cell.halving-cell > .halving-date{top:calc(50% + 24px)!important}
+  .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 42px)!important}
+}
