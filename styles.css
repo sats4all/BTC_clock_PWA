@@ -1146,3 +1146,15 @@ body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
   min-height:112px;
   flex:0 0 112px;
 }
+
+
+/* Separator spacing: only comma and decimal point get tighter neighbours.
+   Ordinary digit-to-digit spacing remains 3px. */
+.flap-display{gap:0}
+.flap-display > .flap-char{margin-right:3px}
+.flap-display > .flap-char:has(+ .glyph-comma),
+.flap-display > .flap-char:has(+ .glyph-dot),
+.flap-display > .glyph-comma,
+.flap-display > .glyph-dot{margin-right:1px}
+/* Time display uses its own 3-column grid; narrow only the two colon tracks. */
+.data-cell > #block-age{grid-template-columns:minmax(0,1fr) 5px minmax(0,1fr) 5px minmax(0,1fr)}

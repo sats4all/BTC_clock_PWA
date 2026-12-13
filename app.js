@@ -135,15 +135,15 @@ function renderTimeFlap(id, value) {
 // the panel dimensions. This protects future prices and network values.
 function fitFlapDisplay(element) {
   if (!element) return;
-  element.style.fontSize = "";
+  element.style.removeProperty("font-size");
   const available = element.clientWidth;
   if (!available) return;
   const baseSize = parseFloat(getComputedStyle(element).fontSize);
   if (!Number.isFinite(baseSize) || baseSize <= 0) return;
   const contentWidth = element.scrollWidth;
   if (contentWidth > available) {
-    const scale = Math.max(0.62, (available / contentWidth) * 0.96);
-    element.style.fontSize = `${baseSize * scale}px`;
+    const scale = Math.max(0.62, (available / contentWidth) * 0.90);
+    element.style.setProperty("font-size", `${baseSize * scale}px`, "important");
   }
 }
 
