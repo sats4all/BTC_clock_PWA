@@ -140,7 +140,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   padding:0;
   transform:translateY(-50%);
   display:grid;
-  grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr) 8px minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr) 5px minmax(0,1fr) 5px minmax(0,1fr);
   align-items:center;
   justify-items:center;
   column-gap:0;
@@ -160,8 +160,13 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   display:flex;
   align-items:center;
   justify-content:center;
-  min-width:0;
-  width:100%;
+  width:5px;
+  min-width:5px;
+  max-width:5px;
+  margin:0;
+  padding:0;
+  text-align:center;
+  line-height:1;
 }
 .data-cell > .last-block-units{
   position:absolute;
@@ -175,7 +180,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   margin:0;
   padding:0;
   display:grid !important;
-  grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr) 8px minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr) 5px minmax(0,1fr) 5px minmax(0,1fr);
   align-items:center;
   justify-items:center;
   font-size:7px;
@@ -854,8 +859,6 @@ body[data-skin="nixie"] .flap-char.segmented-glyph{
   -webkit-text-fill-color:transparent!important;
 }
 body[data-skin="nixie"] .flap-char.punct{min-width:.57em}
-body[data-skin="nixie"] .flap-char.glyph-comma,
-body[data-skin="nixie"] .flap-char.glyph-dot{min-width:.30em}
 body[data-skin="nixie"] .flap-char.glyph-slash{min-width:.42em}
 body[data-skin="nixie"] .time-separator{
   position:relative;
@@ -1190,23 +1193,10 @@ body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
   .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 42px)!important}
 }
 
-/* Shared numeric punctuation width: decimal points and thousands commas use
-   the same compact width in every skin, field, and screen orientation.
-   Digit sizing and all surrounding layout rules remain unchanged. */
- .flap-char.glyph-comma,
- .flap-char.glyph-dot{
-   flex:0 0 .30em!important;
-   width:.30em!important;
-   min-width:.30em!important;
-   max-width:.30em!important;
-   padding-left:0!important;
-   padding-right:0!important;
-   box-sizing:border-box;
- }
-
-
-/* Separator refinement v2: slightly narrower punctuation with true optical
-   centering. Applies globally to every skin and both orientations. */
+/* One shared separator system for every numeric display, skin and orientation.
+   The glyph itself is narrow and the negative side margins compensate for the
+   parent display's 3px flex gap. This reduces whitespace on BOTH sides while
+   keeping the punctuation glyph centred between its neighbouring digits. */
 .flap-char.glyph-comma,
 .flap-char.glyph-dot{
   flex:0 0 .24em!important;
@@ -1215,20 +1205,11 @@ body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
   max-width:.24em!important;
   padding-left:0!important;
   padding-right:0!important;
-  margin:0!important;
+  margin-left:-2px!important;
+  margin-right:-2px!important;
+  box-sizing:border-box;
   text-align:center;
 }
-#block-age{
-  grid-template-columns:minmax(0,1fr) 6px minmax(0,1fr) 6px minmax(0,1fr)!important;
-}
-#block-age > .time-separator{
-  width:6px!important;
-  min-width:6px!important;
-  justify-content:center!important;
-  text-align:center;
-  margin:0!important;
-  padding:0!important;
-}
-.data-cell > .last-block-units{
-  grid-template-columns:minmax(0,1fr) 6px minmax(0,1fr) 6px minmax(0,1fr)!important;
-}
+
+/* The time colons use a fixed, shared centre track. The labels below the
+   three two-digit groups use the same five-column geometry. */
