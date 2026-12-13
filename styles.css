@@ -559,10 +559,6 @@ body[data-skin="miami"] .flap-char.punct, body[data-skin="miami"] .time-separato
 }
 
 /* Keep punctuation/accent treatment consistent in all secondary labels. */
-body[data-skin="matrix"] .skin-control select{color:#83f5a0;border-color:#367a4b}
-body[data-skin="matrix"] .skin-control:after{border-color:#83f5a0}
-body[data-skin="miami"] .skin-control select{color:#ff91d2;border-color:#ff79c9}
-body[data-skin="miami"] .skin-control:after{border-color:#ff91d2}
 body[data-skin="miami"] .credit{color:#ff91d2}
 body[data-skin="matrix"] .footer-meta{border-top-color:#367a4b}
 
@@ -1092,10 +1088,6 @@ body[data-skin="miami"] .data-grid .data-column > .data-cell{
 .fear-greed-value{
   left:var(--fg-position);
   transform:translateX(-50%);
-}
-body[data-skin="miami"] .fear-greed{
-  --fg-bar:#8cf6fa;
-  --fg-marker:#ff79c9;
 }
 body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
 
