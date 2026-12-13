@@ -51,7 +51,6 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
   padding:27px 28px 22px;
  }
  .price-panel{margin:12px 0 14px;padding:10px 10px 9px}
- 
  .data-cell, .network-column .data-cell{
   min-height:clamp(96px,25dvh,132px);
   padding:12px 8px;
@@ -563,7 +562,7 @@ body[data-skin="miami"] .credit{color:#ff91d2}
 body[data-skin="matrix"] .footer-meta{border-top-color:#367a4b}
 
 
-/* BTC Clock Studio — crisp display system.
+/* BTC Clock PWA — crisp display system.
    Glow is an outer light effect only; numeral edges remain geometrically sharp. */
 .seven-segment{display:none}
 
@@ -1027,7 +1026,7 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
   .fear-greed{padding:7px 3px}
 }
 @media (orientation:landscape) and (max-height:600px){
-  .fear-greed{padding:7px 3px;column-gap:clamp(12px,2vw,22px);transform:translateY(16px)}
+  .fear-greed{padding:7px 3px;column-gap:clamp(12px,2vw,22px)}
   .fear-greed-label{font-size:8px}
 }
 @media (max-width:360px){

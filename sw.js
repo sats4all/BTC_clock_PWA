@@ -1,5 +1,5 @@
-const CACHE = "btc-clock-pwa-v12-29-safe-cleanup";
-const SHELL = ["./", "./index.html", "./styles.css?v=btc-clock-pwa-v12-29-safe-cleanup", "./app.js?v=btc-clock-pwa-v12-29-safe-cleanup", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
+const CACHE = "btc-clock-pwa-v12-30-safe-cleanup";
+const SHELL = ["./", "./index.html", "./styles.css?v=btc-clock-pwa-v12-30-safe-cleanup", "./app.js?v=btc-clock-pwa-v12-30-safe-cleanup", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
