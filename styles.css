@@ -1139,3 +1139,34 @@ body[data-skin="miami"] .fear-greed{
   --fg-marker:#ff79c9;
 }
 body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
+
+
+/* Typography parity: landscape must use the same type scale as portrait.
+   For viewport-width based portrait numerals, landscape uses viewport height
+   (the short side of the same device) to retain the portrait sizing basis.
+   These rules affect typography only; no card, shell, or layout dimensions. */
+@media (orientation:landscape) and (max-height:600px){
+  .brand{font-size:12px!important}
+  .bitcoin-mark{font-size:20px!important}
+  .live{font-size:9px!important}
+  .skin-control{font-size:7px!important}
+  .eyebrow{font-size:9px!important}
+  .price-panel > .eyebrow,
+  .data-cell > .eyebrow{font-size:8px!important}
+  .price{font-size:42px!important}
+  .price-foot{font-size:8px!important}
+  #block-height, #halving, #hashrate, #block-age, .fee-value{
+    font-size:clamp(16px,4.5vh,22px)!important;
+  }
+  .value, .last-block-value{font-size:clamp(16px,4.5vh,22px)!important}
+  .subvalue{font-size:7px!important}
+  .halving-date{font-size:7px!important}
+  .halving-bottom-label{font-size:6px!important}
+  .fee-label, .fee-labels, .fee-unit, .last-block-units{font-size:7px!important}
+  .fear-greed-label{font-size:9px!important}
+  .fear-greed-value{font-size:12px!important}
+  .sats-label{font-size:9px!important}
+  .sats{font-size:25px!important}
+  .footer-meta{font-size:7px!important}
+  .error{font-size:8px!important}
+}
