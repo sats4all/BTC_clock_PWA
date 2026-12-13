@@ -412,20 +412,12 @@ body[data-skin="matrix"] .skin-control select{border-color:#245a35;background:#0
    mechanical split-flap treatment. Their distinct glow/flicker transitions
    remain subtle and readable. */
 body[data-skin="miami"]{--skin-accent:#ff79c9}
-body[data-skin="miami"] .live-dot{background:#ff79c9}
 body[data-skin="miami"] .price-source, body[data-skin="miami"] .price-live .price-source{color:#ff79c9}
-body[data-skin="miami"] .footer-meta{border-top-color:#ff79c9}
-body[data-skin="miami"] .credit{color:#ff91d2}
 body[data-skin="miami"] .skin-control select{border-color:#ff79c9;color:#ff91d2}
-body[data-skin="miami"] .skin-control:after{border-color:#ff91d2}
 
 body[data-skin="matrix"]{--skin-accent:#65dc89}
-body[data-skin="matrix"] .live-dot{background:#65dc89}
 body[data-skin="matrix"] .price-source, body[data-skin="matrix"] .price-live .price-source{color:#65dc89}
-body[data-skin="matrix"] .footer-meta{border-top-color:#367a4b}
-body[data-skin="matrix"] .credit{color:#65dc89}
 body[data-skin="matrix"] .skin-control select{border-color:#367a4b;color:#83f5a0}
-body[data-skin="matrix"] .skin-control:after{border-color:#83f5a0}
 
 /* Original retains its approved amber hardware palette. */
 body[data-skin="original"]{--skin-accent:#d28d3d}
@@ -489,35 +481,17 @@ body[data-skin] .screw{
 /* Miami: cyan numerals, pink punctuation and separators. Apply the same
    pink secondary accent to every non-digit character, including $ , . : /,
    USD and EH/s, not only selected pieces of the price. */
-body[data-skin="miami"]{
-  --skin-accent:#ff79c9;
-  --skin-secondary:#ff79c9;
-}
 body[data-skin="miami"] .flap-char.punct, body[data-skin="miami"] .time-separator, body[data-skin="miami"] .unit, body[data-skin="miami"] .price-source, body[data-skin="miami"] .price-live .price-source{
   color:#ff79c9;
   text-shadow:0 0 5px #ff4db4a0,0 0 10px #ff4db455;
 }
-body[data-skin="miami"] .live-dot{background:#ff79c9}
 body[data-skin="miami"] .skin-control select{color:#ff91d2;border-color:#ff79c9}
 body[data-skin="miami"] .skin-control:after{border-color:#ff91d2}
-body[data-skin="miami"] .footer-meta{border-top-color:#ff79c9}
-body[data-skin="miami"] .credit{color:#ff91d2}
 
 /* Matrix: keep every component green, using a lighter phosphor-green for
    punctuation, separators, units and source metadata. */
-body[data-skin="matrix"]{
-  --skin-accent:#65dc89;
-  --skin-secondary:#65dc89;
-}
-body[data-skin="matrix"] .flap-char.punct, body[data-skin="matrix"] .time-separator, body[data-skin="matrix"] .unit, body[data-skin="matrix"] .price-source, body[data-skin="matrix"] .price-live .price-source{
-  color:#65dc89;
-  text-shadow:0 0 5px #26b95470,0 0 9px #26b95435;
-}
-body[data-skin="matrix"] .live-dot{background:#65dc89}
 body[data-skin="matrix"] .skin-control select{color:#83f5a0;border-color:#367a4b}
 body[data-skin="matrix"] .skin-control:after{border-color:#83f5a0}
-body[data-skin="matrix"] .footer-meta{border-top-color:#367a4b}
-body[data-skin="matrix"] .credit{color:#65dc89}
 
 
 /* Studio visual direction update:
@@ -585,16 +559,12 @@ body[data-skin="miami"] .flap-char.punct, body[data-skin="miami"] .time-separato
 }
 
 /* Keep punctuation/accent treatment consistent in all secondary labels. */
-body[data-skin="matrix"] .live-dot{background:#65dc89}
 body[data-skin="matrix"] .skin-control select{color:#83f5a0;border-color:#367a4b}
 body[data-skin="matrix"] .skin-control:after{border-color:#83f5a0}
-body[data-skin="matrix"] .footer-meta{border-top-color:#367a4b}
-body[data-skin="matrix"] .credit{color:#65dc89}
-body[data-skin="miami"] .live-dot{background:#ff79c9}
 body[data-skin="miami"] .skin-control select{color:#ff91d2;border-color:#ff79c9}
 body[data-skin="miami"] .skin-control:after{border-color:#ff91d2}
-body[data-skin="miami"] .footer-meta{border-top-color:#ff79c9}
 body[data-skin="miami"] .credit{color:#ff91d2}
+body[data-skin="matrix"] .footer-meta{border-top-color:#367a4b}
 
 
 /* BTC Clock Studio — crisp display system.
@@ -738,17 +708,14 @@ body[data-skin="matrix"] .skin-control:after{border-color:#a8ffba!important}
 }
 .brand{grid-area:brand;min-width:0}
 .header-actions{display:contents}
-.skin-control{grid-area:skin;justify-self:end;gap:5px}
+.skin-control{grid-area:skin;justify-self:end}
 .live{grid-area:live;justify-self:start;align-self:center;margin-left:1px}
 @media(max-width:390px){
   .topline{column-gap:6px;row-gap:7px}
-  .skin-control{gap:3px}
-  .skin-control select{max-width:91px;padding-left:5px}
-  .live{font-size:7px;letter-spacing:.06em}
 }
 
 /* Keep split-flap characters on one unbroken horizontal line in every layout. */
-.flap-display{flex-wrap:nowrap;white-space:nowrap}
+.flap-display{flex-wrap:nowrap}
 .flap-display > .flap-char{flex:0 0 auto;white-space:nowrap}
 
 /* The five lower information panels use one shared numeral scale. */
@@ -1072,13 +1039,6 @@ body[data-skin="matrix"] .fear-greed{--fg-bar:#65dc89;--fg-marker:#a8ffba}
   .fear-greed-label{font-size:7px;letter-spacing:.08em}
 }
 
-/* Landscape-only alignment: place the Next Halving caption on the same
-   baseline as the Mempool Fee sat/vB unit. Portrait remains unchanged. */
-@media (orientation:landscape) and (max-height:600px){
-  .data-cell.halving-cell > .halving-bottom-label{
-    top:calc(50% + 35px);
-  }
-}
 
 
 /* BTC Clock PWA: approved shared layout requirements. */
@@ -1133,7 +1093,6 @@ body[data-skin="miami"] .data-grid .data-column > .data-cell{
   left:var(--fg-position);
   transform:translateX(-50%);
 }
-.fear-greed-label{top:-8px}
 body[data-skin="miami"] .fear-greed{
   --fg-bar:#8cf6fa;
   --fg-marker:#ff79c9;
