@@ -1188,3 +1188,11 @@ body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
   .data-cell.halving-cell > .halving-date{top:calc(50% + 24px)!important}
   .data-cell.halving-cell > .halving-bottom-label{top:calc(50% + 42px)!important}
 }
+
+/* Shared numeric punctuation width: decimal points and thousands commas use
+   the same compact width in every skin, field, and screen orientation.
+   Digit sizing and all surrounding layout rules remain unchanged. */
+.flap-char.glyph-comma,
+.flap-char.glyph-dot{
+  min-width:.30em!important;
+}
