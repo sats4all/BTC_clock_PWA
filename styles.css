@@ -1146,3 +1146,23 @@ body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
   min-height:112px;
   flex:0 0 112px;
 }
+
+/* Approved colour alignment — Original, Nixie and Matrix only.
+   Miami 80s is intentionally left completely unchanged. */
+body[data-skin="original"] .price-panel,
+body[data-skin="original"] .data-cell{
+  border-color:#74583b;
+}
+body[data-skin="original"] .data-cell,
+body[data-skin="original"] .data-cell.last-block-cell{
+  background:linear-gradient(145deg,#211e19,#0d0d0c);
+}
+body[data-skin="original"] .skin-control select{
+  border-color:#74583b;
+}
+body[data-skin="nixie"] .skin-control select{
+  border-color:#744326;
+}
+body[data-skin="matrix"] .skin-control select{
+  border-color:#245a35;
+}
