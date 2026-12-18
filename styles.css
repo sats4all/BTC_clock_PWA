@@ -1147,22 +1147,25 @@ body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
   flex:0 0 112px;
 }
 
-/* Approved colour alignment — Original, Nixie and Matrix only.
-   Miami 80s is intentionally left completely unchanged. */
+
+/* Colour alignment release — 2026-12-18
+   Original: one shared frame colour across the six panels; the five metric
+   panels share the Mempool interior. The price panel keeps its darker fill.
+   Nixie and Matrix: the selector frame matches their panel frames.
+   Miami 80s is intentionally untouched. */
 body[data-skin="original"] .price-panel,
-body[data-skin="original"] .data-cell{
-  border-color:#74583b;
+body[data-skin="original"] .data-cell {
+  border-color: #74583b;
 }
-body[data-skin="original"] .data-cell,
-body[data-skin="original"] .data-cell.last-block-cell{
-  background:linear-gradient(145deg,#211e19,#0d0d0c);
+body[data-skin="original"] .data-cell {
+  background: linear-gradient(145deg, #211e19, #0d0d0c);
 }
-body[data-skin="original"] .skin-control select{
-  border-color:#74583b;
+body[data-skin="original"] .skin-control select {
+  border-color: #74583b;
 }
-body[data-skin="nixie"] .skin-control select{
-  border-color:#744326;
+body[data-skin="nixie"] .skin-control select {
+  border-color: #744326;
 }
-body[data-skin="matrix"] .skin-control select{
-  border-color:#245a35;
+body[data-skin="matrix"] .skin-control select {
+  border-color: #245a35;
 }

@@ -42,3 +42,15 @@ Header refinement: the skin selector keeps its original alignment with the brand
 - Added segmented Nixie glyphs for `$`, comma, decimal point, slash, and `E`, `H`, `s`; the time colon is rendered as two matching filament dots.
 - Active filaments are crisp red-orange with restrained edge glow; inactive neighbouring segments remain faint. No separate text glow is applied to punctuation or unit glyphs.
 - Original split-flap behavior and the Miami/Matrix skin rules are preserved.
+
+
+## Visual colour alignment (2026-12-18)
+- Original: the Bitcoin Price panel and all five metric panels share the same frame colour (#74583b).
+- Original: all five metric panels use the Mempool Fee interior background; Bitcoin Price retains its darker original background.
+- Original skin selector frame matches the shared panel frame.
+- Nixie Tube and Matrix skin selector frames match their respective panel frames.
+- Miami 80s styling is unchanged.
+- Service-worker cache name and CSS/JS asset query versions were advanced together for this release.
+
+## Mandatory release rule for every app/PWA
+Whenever any cached app asset changes (HTML, CSS, JavaScript, images, manifest, or other shell resources), advance the service-worker cache version and the relevant asset URL version identifiers together. Verify the new worker installs, activates, claims clients, removes obsolete caches, and causes the latest assets to load. This is a release requirement for every app, not an optional BTC Clock-specific step.
