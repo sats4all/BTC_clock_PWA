@@ -22,7 +22,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
  /* Keep the decorative screws clear of the header and footer text. */
  .screw-tl{top:7px;left:8px}.screw-tr{top:7px;right:8px}.screw-bl{bottom:7px;left:8px}.screw-br{bottom:7px;right:8px}
  .topline{min-height:20px}.brand{font-size:10px}.bitcoin-mark{font-size:17px}.live{font-size:8px}
- .price-panel{margin:9px 0 11px;padding:8px 8px}.eyebrow{font-size:8px}.price{margin-top:4px}.price-foot{margin-top:5px;font-size:7px}
+ .price-panel{margin:9px 0 11px;padding:12px 8px 10px}.eyebrow{font-size:8px}.price{margin-top:8px}.price-foot{margin-top:9px;font-size:8px}
  .data-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
  .data-column{display:contents}
  .block-column .data-cell:nth-child(1){order:1}
