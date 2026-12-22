@@ -1279,3 +1279,15 @@ body[data-skin="matrix"] .skin-control select {
   .data-grid > .price-panel{height:92px;min-height:92px}
   .data-grid .data-cell:not(.mempool-cell){height:92px;min-height:92px}
 }
+/* Portrait only: keep LOW/MEDIUM/HIGH and their fee values as a compact,
+   centered group, matching the content margins of the neighboring cards. */
+@media (orientation:portrait){
+  .data-grid .fee-row{
+    left:50%;
+    right:auto;
+    width:max-content;
+    grid-template-columns:58px auto;
+    column-gap:10px;
+    transform:translate(-50%,-50%);
+  }
+}
