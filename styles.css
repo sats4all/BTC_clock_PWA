@@ -1210,10 +1210,13 @@ body[data-skin="matrix"] .skin-control select {
   }
   .data-grid > .price-panel{margin:0;height:112px;min-height:112px}
 }
-@media (orientation:landscape) and (max-width:900px){
-  /* Match the 8px inner left/right inset used by #block-age in
-     Time Since Last Block, keeping the fee rows comfortably spaced. */
+/* Keep the existing compact-browser margin, and give the installed app
+   that same 8px landscape margin at every app viewport width. */
+@media (orientation:landscape) and (max-width:900px),
+       (display-mode:standalone) and (orientation:landscape){
   .data-grid .mempool-cell > .fee-rows{left:8px;right:8px}
+}
+@media (orientation:landscape) and (max-width:900px){
   .data-grid .fee-row{grid-template-columns:minmax(0,1fr) 4.2em}
   .data-grid .fee-row > .fee-value{width:4.2em}
 }
