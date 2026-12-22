@@ -54,3 +54,14 @@ Header refinement: the skin selector keeps its original alignment with the brand
 
 ## Mandatory release rule for every app/PWA
 Whenever any cached app asset changes (HTML, CSS, JavaScript, images, manifest, or other shell resources), advance the service-worker cache version and the relevant asset URL version identifiers together. Verify the new worker installs, activates, claims clients, removes obsolete caches, and causes the latest assets to load. This is a release requirement for every app, not an optional BTC Clock-specific step.
+
+
+Mempool Fee layout update (2026-12-22): the fee panel now spans two card rows in portrait and the full price/metric height at the right in landscape. LOW/MEDIUM/HIGH labels sit to the left of their respective values. Values use mempool.space's precise recommended-fees endpoint and display two integer digits (minimum) plus two decimal places.
+
+
+## Mempool Fee panel expansion (2026-12-22)
+
+- The Mempool Fee card is extended vertically in both portrait and landscape layouts.
+- LOW, MEDIUM, and HIGH labels are placed at the left of their respective rows; fee values are right-aligned.
+- Fee values use the Mempool `/v1/fees/precise` endpoint and are rounded to two decimal places using decimal half-up formatting. Integer digits are not zero-padded (for example `3.25`, `23.50`); values below one retain the meaningful leading zero (for example `0.20`).
+- The layout change is shared across skins; skin-specific colours, typography and effects are otherwise preserved.

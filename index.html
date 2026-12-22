@@ -11,7 +11,7 @@
 <meta name="description" content="A retro split-flap Bitcoin network clock.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-22-mempool-hashrate-swap-01">
+<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-22-mempool-fee-expanded-03">
 <title>Bitcoin Clock</title>
 </head>
 <body>
@@ -24,12 +24,12 @@
       <div class="live"><span class="live-dot"></span><span id="connection">CONNECTING</span></div>
     </div>
   </header>
-  <section class="price-panel recessed" id="price-panel" aria-label="Bitcoin price">
-    <div class="eyebrow">BITCOIN PRICE <span class="unit">USD</span></div>
-    <div class="flap-display price digits" id="price" aria-live="polite">--,---.--</div>
-    <div class="price-foot"><span id="price-updated">WAITING FOR MARKET DATA</span><span class="price-source">KRAKEN SPOT</span></div>
-  </section>
-  <section class="data-grid" aria-label="Bitcoin network data">
+  <section class="data-grid" aria-label="Bitcoin dashboard">
+    <section class="price-panel recessed" id="price-panel" aria-label="Bitcoin price">
+      <div class="eyebrow">BITCOIN PRICE <span class="unit">USD</span></div>
+      <div class="flap-display price digits" id="price" aria-live="polite">--,---.--</div>
+      <div class="price-foot"><span id="price-updated">WAITING FOR MARKET DATA</span><span class="price-source">KRAKEN SPOT</span></div>
+    </section>
     <div class="data-column block-column" aria-label="Block information">
       <article class="data-cell recessed"><div class="eyebrow">BLOCK HEIGHT</div><div class="flap-display value digits" id="block-height">---,---</div><div class="subvalue" aria-hidden="true"></div></article>
       <article class="data-cell last-block-cell recessed"><div class="eyebrow">TIME SINCE LAST BLOCK</div><div class="flap-display value digits last-block-value" id="block-age">--:--:--</div><div class="subvalue last-block-units"><span>HOURS</span><span>MINUTES</span><span>SECONDS</span></div></article>
@@ -38,12 +38,11 @@
     <div class="data-column network-column" aria-label="Network metrics">
       <article class="data-cell mempool-cell recessed">
         <div class="eyebrow">MEMPOOL FEE</div>
-        <div class="fee-levels fee-values" aria-label="Estimated transaction fees">
-          <div class="flap-display fee-value digits" id="fee-low">--</div>
-          <div class="flap-display fee-value digits" id="fee-medium">--</div>
-          <div class="flap-display fee-value digits" id="fee-high">--</div>
+        <div class="fee-rows" aria-label="Estimated transaction fees">
+          <div class="fee-row"><span class="fee-label">LOW</span><div class="flap-display fee-value digits" id="fee-low">--.--</div></div>
+          <div class="fee-row"><span class="fee-label">MEDIUM</span><div class="flap-display fee-value digits" id="fee-medium">--.--</div></div>
+          <div class="fee-row"><span class="fee-label">HIGH</span><div class="flap-display fee-value digits" id="fee-high">--.--</div></div>
         </div>
-        <div class="subvalue fee-labels"><span>LOW</span><span>MEDIUM</span><span>HIGH</span></div>
         <div class="subvalue fee-unit">sat/vB</div>
       </article>
       <article class="data-cell hashrate-cell recessed"><div class="eyebrow">NETWORK HASHRATE</div><div class="flap-display value digits" id="hashrate">--- EH/s</div><div class="subvalue">3-DAY NETWORK ESTIMATE</div></article>
@@ -63,6 +62,6 @@
     <div class="error" id="error" role="status" aria-live="polite"></div>
   </footer>
 </main>
-<script src="./app.js?v=btc-clock-pwa-2026-12-22-mempool-hashrate-swap-01" defer></script>
+<script src="./app.js?v=btc-clock-pwa-2026-12-22-mempool-fee-expanded-03" defer></script>
 </body>
 </html>

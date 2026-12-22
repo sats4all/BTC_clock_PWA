@@ -1169,3 +1169,113 @@ body[data-skin="nixie"] .skin-control select {
 body[data-skin="matrix"] .skin-control select {
   border-color: #245a35;
 }
+
+
+/* Expanded Mempool Fee panel: one dashboard grid keeps the same 112px
+   geometry for the price and four ordinary metrics. Mempool spans the two
+   relevant rows in portrait and the price+metric rows in landscape. */
+.data-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(4,112px);
+  grid-template-areas:
+    "price price"
+    "block hashrate"
+    "time mempool"
+    "halving mempool";
+  gap:8px;
+  align-items:stretch;
+  margin:24px 0 8px;
+  flex:0 0 auto;
+  min-width:0;
+}
+.data-grid > .data-column{display:contents}
+.data-grid > .price-panel{grid-area:price;margin:0;width:auto;height:112px;min-height:112px}
+.data-grid .block-column > .data-cell:nth-child(1){grid-area:block}
+.data-grid .last-block-cell{grid-area:time}
+.data-grid .halving-cell{grid-area:halving}
+.data-grid .hashrate-cell{grid-area:hashrate}
+.data-grid .mempool-cell{grid-area:mempool;grid-row:span 2;height:auto;min-height:0;align-self:stretch;overflow:hidden}
+.data-grid .data-cell{width:auto;height:112px;min-height:112px;flex:none;padding:0}
+.data-grid .mempool-cell > .eyebrow{top:16px}
+.data-grid .mempool-cell > .fee-rows{
+  position:absolute;
+  top:42px;
+  left:12px;
+  right:12px;
+  bottom:27px;
+  display:grid;
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:4px;
+  min-height:0;
+}
+.data-grid .fee-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  column-gap:8px;
+  min-width:0;
+  min-height:0;
+}
+.data-grid .fee-label{
+  justify-self:start;
+  color:var(--dim);
+  font-size:7px;
+  line-height:1;
+  letter-spacing:.06em;
+  white-space:nowrap;
+  text-align:left;
+}
+.data-grid .fee-row > .fee-value{
+  justify-self:end;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  width:auto;
+  max-width:100%;
+  min-width:0;
+  height:34px;
+  margin:0;
+  padding:0;
+  font-size:clamp(16px,4.5vw,22px)!important;
+  line-height:1;
+  letter-spacing:-.04em;
+  white-space:nowrap;
+}
+.data-grid .fee-row > .fee-value .flap-char{min-width:.48em;padding:0 .015em}
+.data-grid .mempool-cell > .fee-unit{
+  position:absolute;
+  top:auto;
+  left:8px;
+  right:8px;
+  bottom:7px;
+  width:auto;
+  height:13px;
+  margin:0;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:7px;
+  line-height:13px;
+}
+@media (orientation:landscape) and (max-height:600px){
+  .data-grid{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    grid-template-rows:112px 112px;
+    grid-template-areas:
+      "price price price price mempool"
+      "block time halving hashrate mempool";
+    margin:9px 0 8px;
+    gap:8px;
+  }
+  .data-grid > .price-panel{margin:0;height:112px;min-height:112px}
+  .data-grid .fee-row > .fee-value{font-size:clamp(16px,4.5vh,22px)!important}
+}
+@media (max-height:740px) and (orientation:portrait){
+  .data-grid{grid-template-rows:repeat(4,92px);margin-top:17px;margin-bottom:6px;gap:6px}
+  .data-grid > .price-panel{height:92px;min-height:92px}
+  .data-grid .data-cell:not(.mempool-cell){height:92px;min-height:92px}
+  .data-grid .mempool-cell > .fee-rows{top:34px;bottom:24px;gap:2px}
+}

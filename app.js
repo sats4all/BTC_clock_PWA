@@ -11,6 +11,16 @@ function fmtInt(n) {
 function fmtPrice(n) {
   return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
+function fmtFee(n) {
+  const value = Number(n);
+  if (!Number.isFinite(value) || value < 0) return "N/A";
+  // Decimal half-up rounding to two places, without relying on toFixed's
+  // binary floating-point tie behaviour. Do not pad the integer part.
+  const cents = Math.floor(value * 100 + 0.50000001);
+  const whole = Math.floor(cents / 100);
+  const fraction = String(cents % 100).padStart(2, "0");
+  return `${whole}.${fraction}`;
+}
 function fmtAgeClock(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return "--:--:--";
   const s = Math.floor(seconds), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
@@ -251,7 +261,7 @@ async function updateNetwork() {
   try {
     const [rawHeight, fees, hash, blocks] = await Promise.all([
       getJSON("/blocks/tip/height"),
-      getJSON("/v1/fees/recommended"),
+      getJSON("/v1/fees/precise"),
       getJSON("/v1/mining/hashrate/3d"),
       getBlocksWithServerTime()
     ]);
@@ -268,9 +278,9 @@ async function updateNetwork() {
     const lowFee = Number(fees.economyFee);
     const mediumFee = Number(fees.halfHourFee);
     const highFee = Number(fees.fastestFee);
-    renderFlap("fee-low", Number.isFinite(lowFee) ? fmtInt(lowFee) : "N/A");
-    renderFlap("fee-medium", Number.isFinite(mediumFee) ? fmtInt(mediumFee) : "N/A");
-    renderFlap("fee-high", Number.isFinite(highFee) ? fmtInt(highFee) : "N/A");
+    renderFlap("fee-low", fmtFee(lowFee));
+    renderFlap("fee-medium", fmtFee(mediumFee));
+    renderFlap("fee-high", fmtFee(highFee));
     const latestBlock = Array.isArray(blocks) && blocks.length ? blocks[0] : null;
     blockTimestamp = latestBlock && Number(latestBlock.timestamp) ? Number(latestBlock.timestamp) : null;
     updateBlockAge();
