@@ -1245,3 +1245,20 @@ body[data-skin="matrix"] .skin-control select {
   }
   .data-grid > .price-panel{margin:0;width:auto;height:112px;min-height:112px}
 }
+
+
+/* Installed PWA landscape: match the approved browser landscape Mempool
+   Fee side margins and preserve enough width for the complete fee value.
+   Scoped to standalone + landscape only; portrait and browser remain intact. */
+@media (display-mode: standalone) and (orientation: landscape){
+  .data-grid .mempool-cell > .fee-rows{
+    left:24px;
+    right:24px;
+  }
+  .data-grid .fee-row{
+    grid-template-columns:minmax(0,1fr) 4.6em;
+  }
+  .data-grid .fee-row > .fee-value{
+    width:4.6em;
+  }
+}
