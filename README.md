@@ -83,3 +83,5 @@ Mempool Fee spacing and typography correction (2026-12-22, cache 17): replaced t
 
 
 Mempool Fee layout correction (2026-12-22, cache 18): fixed the fee group container width so its absolutely positioned rows have a real containing width; labels and values now form one compact centered group with equal outer margins. Fee digits use the same font weight and letter spacing as the other metric numerals.
+
+Mempool Fee spacing and numeral parity correction (2026-12-22, cache 19): replaced the oversized fixed-width/flexible-column arrangement with a content-sized, centered three-row grid. LOW/MEDIUM/HIGH share one label column and the values share one numeral column; the compact group is centered as a whole to preserve equal left/right panel margins. Fee digits now inherit the same character sizing and use the same 500 weight and letter spacing as the other metric numerals. Portrait and landscape use the same component rules. No other skins or panels were intentionally changed.

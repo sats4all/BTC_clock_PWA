@@ -13,7 +13,7 @@ body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center
 .flap-char{position:relative;display:inline-grid;place-items:center;min-width:.57em;height:1.16em;padding:0 .035em;color:var(--amber);background:linear-gradient(180deg,#39352e 0%,#292722 49.5%,#171613 50%,#29251f 100%);border:1px solid #6b5439;border-radius:3px;box-shadow:0 2px 3px #000b,inset 0 1px 0 #ffffff1c,inset 0 -1px 2px #000b,1px 0 1px #0006;text-shadow:0 0 9px #ffae4548;line-height:1}
 .flap-char:before{content:"";position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(180deg,#ffffff0b,transparent);pointer-events:none}.flap-char:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#090909;box-shadow:0 1px 0 #ffffff0b;pointer-events:none}.flap-char.punct{min-width:.28em;background:transparent;border-color:transparent;box-shadow:none;text-shadow:none}.flap-char.punct:before, .flap-char.punct:after{display:none}.flap-char.flip{animation:flap .38s cubic-bezier(.2,.7,.25,1)}@keyframes flap{0%{transform:perspective(160px) rotateX(0);filter:brightness(1)}45%{transform:perspective(160px) rotateX(-76deg);filter:brightness(.58)}100%{transform:perspective(160px) rotateX(0);filter:brightness(1)}}
 .price{margin-top:8px;font-weight:600;letter-spacing:-.04em}.price-foot{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:9px;font-size:8px;color:var(--dim);letter-spacing:.09em}.price-disconnected .price-source{color:#9b5544}
-.data-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch;border:0;border-radius:0;overflow:visible;box-shadow:none}.data-column{display:flex;flex-direction:column;gap:8px;min-width:0}.network-column > .hashrate-cell{order:1}.network-column > .mempool-cell{order:2}.data-cell{text-align:center;min-width:0;border:1px solid #5b4935;border-radius:6px;background:linear-gradient(145deg,#211e19,#0d0d0c);box-shadow:inset 0 2px 8px #000c,inset 0 1px 0 #ffffff12,0 3px 6px #0009}.data-cell .eyebrow{font-size:8px;letter-spacing:.12em}.value{margin-top:10px;font-size:clamp(16px,4.5vw,22px);font-weight:500;letter-spacing:-.035em}.value .flap-char{min-width:.52em}.subvalue{margin-top:7px;color:var(--dim);font-size:7px;letter-spacing:.07em;line-height:1.4}.last-block-cell{border-color:#795b3b;background:radial-gradient(ellipse at 50% 0%,#70431d24,transparent 72%),linear-gradient(145deg,#211d17,#0b0c0b)}.last-block-value{font-size:clamp(18px,5vw,24px);letter-spacing:-.025em}.fee-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:3px;margin-top:12px}.fee-value{font-weight:600;letter-spacing:-.04em;max-width:100%;min-width:0}.fee-value .flap-char{min-width:.48em;padding:0 .015em}.mempool-cell .subvalue{margin-top:7px}
+.data-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch;border:0;border-radius:0;overflow:visible;box-shadow:none}.data-column{display:flex;flex-direction:column;gap:8px;min-width:0}.network-column > .hashrate-cell{order:1}.network-column > .mempool-cell{order:2}.data-cell{text-align:center;min-width:0;border:1px solid #5b4935;border-radius:6px;background:linear-gradient(145deg,#211e19,#0d0d0c);box-shadow:inset 0 2px 8px #000c,inset 0 1px 0 #ffffff12,0 3px 6px #0009}.data-cell .eyebrow{font-size:8px;letter-spacing:.12em}.value{margin-top:10px;font-size:clamp(16px,4.5vw,22px);font-weight:500;letter-spacing:-.035em}.value .flap-char{min-width:.52em}.subvalue{margin-top:7px;color:var(--dim);font-size:7px;letter-spacing:.07em;line-height:1.4}.last-block-cell{border-color:#795b3b;background:radial-gradient(ellipse at 50% 0%,#70431d24,transparent 72%),linear-gradient(145deg,#211d17,#0b0c0b)}.last-block-value{font-size:clamp(18px,5vw,24px);letter-spacing:-.025em}.fee-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:3px;margin-top:12px}.mempool-cell .subvalue{margin-top:7px}
 .bottomline{margin-top:auto;padding:14px 3px 0;text-align:center}.footer-meta{margin-top:11px;padding-top:10px;border-top:1px solid #5b4935;color:var(--dim);font-size:7px;letter-spacing:.045em}.credit{white-space:nowrap;margin-left:auto}.error{min-height:10px;margin-top:5px;color:#c17d5c;font-size:8px;line-height:1.3}
 @media (max-height:740px) and (orientation:portrait){.clock-shell{padding-top:23px;padding-bottom:13px}.price-panel{margin:17px 0 12px;padding:12px 8px 10px}.data-grid, .data-column{gap:6px}.data-cell{min-height:92px;padding:10px 8px}.network-column .data-cell{min-height:92px;padding:10px 8px}.bottomline{padding-top:10px}.footer-meta{margin-top:8px;padding-top:8px}}
 @media (orientation:landscape) and (max-height:600px){
@@ -1117,37 +1117,36 @@ body[data-skin="matrix"] .skin-control select {
 .data-grid .mempool-cell{grid-area:mempool;height:auto;min-height:0;align-self:stretch;overflow:hidden}
 .data-grid .data-cell:not(.mempool-cell){width:auto;height:112px;min-height:112px;flex:none;padding:0}
 .data-grid .mempool-cell > .eyebrow{top:16px}
-/* Mempool Fee: one compact, centered label/value group. The explicit
-   width is essential: the rows are absolutely positioned and therefore
-   cannot contribute an intrinsic width to their parent. */
+/* Mempool Fee: compact intrinsic-width group, centered as one unit.
+   The label and numeral columns stay aligned across all three rows. */
 .data-grid .mempool-cell > .fee-rows{
   position:absolute;
-  top:0;
+  top:8%;
+  bottom:8%;
   left:50%;
   right:auto;
-  bottom:0;
-  width:min(calc(100% - 24px), 154px);
+  width:max-content;
   max-width:calc(100% - 24px);
   box-sizing:border-box;
   transform:translateX(-50%);
-  display:block;
+  display:grid;
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  align-items:center;
   min-height:0;
 }
 .data-grid .fee-row{
-  position:absolute;
-  left:0;
-  right:0;
-  transform:translateY(-50%);
+  position:relative;
+  left:auto;
+  right:auto;
+  width:max-content;
+  transform:none;
   display:grid;
-  grid-template-columns:34px minmax(0,1fr);
+  grid-template-columns:27px 3.75em;
   align-items:center;
-  column-gap:6px;
+  column-gap:8px;
   min-width:0;
   min-height:0;
 }
-.data-grid .fee-row:nth-child(1){top:25%}
-.data-grid .fee-row:nth-child(2){top:50%}
-.data-grid .fee-row:nth-child(3){top:75%}
 .data-grid .fee-label{
   justify-self:start;
   color:var(--dim);
@@ -1162,7 +1161,7 @@ body[data-skin="matrix"] .skin-control select {
   display:flex;
   align-items:center;
   justify-content:flex-end;
-  width:4.6em;
+  width:3.75em;
   max-width:100%;
   min-width:0;
   height:34px;
@@ -1173,7 +1172,7 @@ body[data-skin="matrix"] .skin-control select {
   font-weight:500;
   white-space:nowrap;
 }
-.data-grid .fee-row > .fee-value .flap-char{min-width:.48em;padding:0 .015em}
+.data-grid .fee-row > .fee-value .flap-char{min-width:.52em}
 .data-grid .mempool-cell > .fee-unit{
   position:absolute;
   top:auto;
