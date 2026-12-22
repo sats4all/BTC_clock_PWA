@@ -68,3 +68,9 @@ Mempool Fee layout update (2026-12-22): the fee panel now spans two card rows in
 
 
 Release correction 2026-12-22 (expanded Mempool Fee): corrected the legacy fixed-height selectors so they exclude `.mempool-cell`. The Mempool card now stretches across its two explicit grid rows in both portrait and landscape; ordinary metric cards retain their existing fixed heights. Cache version: btc-clock-pwa-2026-12-22-mempool-fee-expanded-05.
+
+
+Release adjustment 2026-12-22 (Mempool alignment): moved the Mempool unit label to the bottom anchor so it aligns with the Next Halving bottom caption in portrait and landscape. Tightened the three fee rows slightly in portrait. Removed legacy landscape fee-unit top offsets that overrode the expanded panel's bottom positioning. Cache version: btc-clock-pwa-2026-12-22-mempool-fee-expanded-06.
+
+
+Mempool row alignment refinement (2026-12-22, cache 07): LOW is vertically centered against the upper adjacent metric card, MEDIUM is centered in the inter-card gap, and HIGH is centered against the lower adjacent metric card. The same 25% / 50% / 75% anchor positions apply in portrait and landscape. The fee unit remains anchored at the bottom of the expanded panel.
