@@ -1,87 +1,38 @@
-# BTC Clock PWA — Skin Edition
+# Bitcoin Clock PWA — V10
 
-This is the skin-enabled BTC Clock PWA. The previously approved Original industrial/split-flap design remains the default and is preserved as the first selectable skin. Three restrained alternatives are included: Nixie Tube, Miami 80s, and Matrix.
+V10 is built on the working V6 layout baseline and the V7 visual prototype. It remains in the existing `bitcoin-clock` GitHub Pages repository and keeps the existing public URL.
 
-## What changed
-- Added a compact in-app skin selector in the header.
-- Original remains the default; the selected skin is saved locally on the device.
-- Nixie uses warm red-orange filament segments for digits, currency/punctuation and EH/s unit glyphs; Miami uses restrained cyan/magenta neon; Matrix uses phosphor-green segmented numerals.
-- The existing data layout, calculations, Kraken Spot WebSocket, mempool.space data, portrait/landscape structure, and PWA assets are retained.
+## V10 changes
+- BTC/USD last-trade price now uses Kraken's public Spot WebSocket ticker (`XBT/USD`) for event-driven live updates, rather than relying on a 15-second polling interval as the primary feed.
+- The displayed price refresh timestamp changes when a ticker message arrives. The price itself is shown to two decimals, so it may remain visually unchanged when the market moves by less than one cent.
+- A 15-second mempool.space REST fallback is retained when the Kraken ticker has not delivered a message for 45 seconds.
+- Network metrics continue to use mempool.space. Network data refreshes every 60 seconds; last-block age updates every second.
+- Last-block age is now a separate display tile in the data grid.
+- Display recesses and split-flap segments have stronger but restrained depth, highlights and shadows.
+- Fasteners use a subtle five-sided industrial head; metal patina/rust accents are slightly stronger.
+- Existing amber/retro industrial direction is retained; no red/green market arrows or gaming effects are added.
+- Service-worker cache key is updated to `bitcoin-clock-v8-kraken-depth`.
 
 ## Data sources
-- BTC/USD: Kraken public Spot WebSocket (`wss://ws.kraken.com`, `XBT/USD`).
-- Network metrics and fee estimates: public mempool.space API.
+- Live BTC/USD ticker: Kraken public Spot WebSocket API, `wss://ws.kraken.com`, ticker pair `XBT/USD`.
+- Fallback BTC/USD price and network data: public mempool.space API.
 
 ## Publish
-Upload the files in this ZIP to the root of `sats4all/BTC_clock_PWA`, replacing matching files. Keep GitHub Pages on branch `main`, folder `/(root)`.
+Upload the seven files in this ZIP directly to the root of the existing `bitcoin-clock` repository, replacing files with matching names. Do not create a new repository. GitHub Pages URL remains `https://sats4all.github.io/bitcoin-clock/`.
 
-GitHub Pages: https://sats4all.github.io/BTC_clock_PWA/
-
-## Verification status
-The package is checked for archive integrity, expected files, JavaScript syntax, manifest JSON, and preservation of existing application element IDs. It has not been published or tested on the user's iPhone. Verify the four skins in portrait and landscape after deployment.
+## Testing note
+The source files and package can be statically checked before upload. A real iPhone Home Screen PWA test and live Kraken connection test must be completed after publication on the user's device.
 
 
-Matrix skin update: slanted, clipped seven-segment LED geometry based on the supplied green display reference. Active segments remain sharp; glow stays outside the segment edges. Matrix punctuation and metadata use a lighter phosphor-green secondary accent.
+## V10 changes
+- Keeps the V8 Kraken Spot WebSocket ticker and mempool.space fallback unchanged.
+- Restores the small round, aged machine screws from V7.
+- Returns to a thinner, clearer split-flap hinge line while retaining restrained tile depth.
+- Reorganizes the portrait dashboard into two columns: Block Height and Time Since Last Block on the left; Next Halving, Network Hashrate and Mempool Fee stacked on the right.
+- Keeps Sats per USD at the bottom and retains the existing PWA layout/safe-area behavior.
 
 
-Studio refinement: the header now places the skin selector at the upper right and the Live Network indicator on a second row at the left. Nixie inactive segments are slightly brighter and active filaments thicker; Matrix segments are thicker while retaining their slanted geometry. Secondary punctuation and units remain crisp without glow blur. The five lower data panels share one numeral scale.
-
-
-Header refinement: the skin selector keeps its original alignment with the brand, but its focus highlight is now drawn inside the control rather than outside it. This prevents the active-state ring from overlapping the top-right screw or crowding the SKIN label.
-
-
-## Typography correction (2026-12-04)
-- Restored the shared, original text typography for punctuation, currency symbols, time separators, and units across all skins.
-- Removed custom SVG replacements for $, comma, decimal point, colon, and EH/s.
-- Kept the Nixie glass/filament treatment exclusively on numeric seven-segment digits.
-- Kept Original, Miami, and Matrix typography unchanged from the approved pre-SVG baseline.
-
-
-## Nixie typography correction (2026-12-04)
-- Consolidated Nixie-specific CSS into one authoritative section; removed earlier competing Nixie selector rules.
-- Added segmented Nixie glyphs for `$`, comma, decimal point, slash, and `E`, `H`, `s`; the time colon is rendered as two matching filament dots.
-- Active filaments are crisp red-orange with restrained edge glow; inactive neighbouring segments remain faint. No separate text glow is applied to punctuation or unit glyphs.
-- Original split-flap behavior and the Miami/Matrix skin rules are preserved.
-
-
-## Visual colour alignment (2026-12-18)
-- Original: the Bitcoin Price panel and all five metric panels share the same frame colour (#74583b).
-- Original: all five metric panels use the Mempool Fee interior background; Bitcoin Price retains its darker original background.
-- Original skin selector frame matches the shared panel frame.
-- Nixie Tube and Matrix skin selector frames match their respective panel frames.
-- Miami 80s styling is unchanged.
-- Service-worker cache name and CSS/JS asset query versions were advanced together for this release.
-
-## Mandatory release rule for every app/PWA
-Whenever any cached app asset changes (HTML, CSS, JavaScript, images, manifest, or other shell resources), advance the service-worker cache version and the relevant asset URL version identifiers together. Verify the new worker installs, activates, claims clients, removes obsolete caches, and causes the latest assets to load. This is a release requirement for every app, not an optional BTC Clock-specific step.
-
-
-Mempool Fee layout update (2026-12-22): the fee panel now spans two card rows in portrait and the full price/metric height at the right in landscape. LOW/MEDIUM/HIGH labels sit to the left of their respective values. Values use mempool.space's precise recommended-fees endpoint and display two integer digits (minimum) plus two decimal places.
-
-
-## Mempool Fee panel expansion (2026-12-22)
-
-- The Mempool Fee card is extended vertically in both portrait and landscape layouts.
-- LOW, MEDIUM, and HIGH labels are placed at the left of their respective rows; fee values are right-aligned.
-- Fee values use the Mempool `/v1/fees/precise` endpoint and are rounded to two decimal places using decimal half-up formatting. Integer digits are not zero-padded (for example `3.25`, `23.50`); values below one retain the meaningful leading zero (for example `0.20`).
-- The layout change is shared across skins; skin-specific colours, typography and effects are otherwise preserved.
-
-
-Release correction 2026-12-22 (expanded Mempool Fee): corrected the legacy fixed-height selectors so they exclude `.mempool-cell`. The Mempool card now stretches across its two explicit grid rows in both portrait and landscape; ordinary metric cards retain their existing fixed heights. Cache version: btc-clock-pwa-2026-12-22-mempool-fee-expanded-05.
-
-
-Release adjustment 2026-12-22 (Mempool alignment): moved the Mempool unit label to the bottom anchor so it aligns with the Next Halving bottom caption in portrait and landscape. Tightened the three fee rows slightly in portrait. Removed legacy landscape fee-unit top offsets that overrode the expanded panel's bottom positioning. Cache version: btc-clock-pwa-2026-12-22-mempool-fee-expanded-06.
-
-
-Mempool row alignment refinement (2026-12-22, cache 07): LOW is vertically centered against the upper adjacent metric card, MEDIUM is centered in the inter-card gap, and HIGH is centered against the lower adjacent metric card. The same 25% / 50% / 75% anchor positions apply in portrait and landscape. The fee unit remains anchored at the bottom of the expanded panel.
-
-
-Price width refinement (2026-12-22): reduced the shared Bitcoin price font size from 42px to 36px in both portrait and landscape. This reserves room for at least one additional integer digit (for example, $444,813.20) while keeping the same font size in both orientations. No other layout or skin styling was changed. Cache and asset query version advanced to price-width-10.
-
-
-Mempool Fee spacing and typography correction (2026-12-22, cache 17): replaced the oversized fixed-width fee group with a compact intrinsic-width group centered inside the panel. This gives equal left/right outer margins and brings LOW/MEDIUM/HIGH closer to their corresponding values while retaining a shared label start and vertical centering against each value. Removed the fee-specific font-size overrides; fee digits now use the same responsive numeral sizing rules as the other metric panels in portrait and landscape. No other layout or skin styling was changed.
-
-
-Mempool Fee layout correction (2026-12-22, cache 18): fixed the fee group container width so its absolutely positioned rows have a real containing width; labels and values now form one compact centered group with equal outer margins. Fee digits use the same font weight and letter spacing as the other metric numerals.
-
-Mempool Fee spacing and numeral parity correction (2026-12-22, cache 19): replaced the oversized fixed-width/flexible-column arrangement with a content-sized, centered three-row grid. LOW/MEDIUM/HIGH share one label column and the values share one numeral column; the compact group is centered as a whole to preserve equal left/right panel margins. Fee digits now inherit the same character sizing and use the same 500 weight and letter spacing as the other metric numerals. Portrait and landscape use the same component rules. No other skins or panels were intentionally changed.
+## V11 layout update
+- Portrait: block information remains grouped in the left column (Block Height, then Time Since Last Block); network metrics remain grouped in the right column (Next Halving, Network Hashrate, Mempool Fee).
+- Landscape: all five cards appear in one horizontal row, ordered Block Height, Time Since Last Block, Next Halving, Network Hashrate, Mempool Fee.
+- Kraken WebSocket ticker and existing visual styling are retained.

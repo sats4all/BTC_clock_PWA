@@ -1,8 +1,6 @@
 const API = "https://mempool.space/api";
 const KRAKEN_WS = "wss://ws.kraken.com";
 const HALVING_INTERVAL = 210000;
-const EXPECTED_BLOCK_SECONDS = 600;
-const FEAR_GREED_API = "https://api.alternative.me/fng/?limit=1&format=json";
 const $ = id => document.getElementById(id);
 
 function fmtInt(n) {
@@ -10,16 +8,6 @@ function fmtInt(n) {
 }
 function fmtPrice(n) {
   return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-function fmtFee(n) {
-  const value = Number(n);
-  if (!Number.isFinite(value) || value < 0) return "N/A";
-  // Decimal half-up rounding to two places, without relying on toFixed's
-  // binary floating-point tie behaviour. Do not pad the integer part.
-  const cents = Math.floor(value * 100 + 0.50000001);
-  const whole = Math.floor(cents / 100);
-  const fraction = String(cents % 100).padStart(2, "0");
-  return `${whole}.${fraction}`;
 }
 function fmtAgeClock(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return "--:--:--";
@@ -32,52 +20,7 @@ async function getJSON(path) {
   return response.json();
 }
 
-async function getBlocksWithServerTime() {
-  const requestStartedAt = Date.now();
-  const response = await fetch(`${API}/blocks`, { cache: "no-store" });
-  const responseReceivedAt = Date.now();
-  if (!response.ok) throw new Error(`API ${response.status}`);
-
-  // Use mempool.space's HTTP Date header to compensate for differences
-  // between device clocks. The midpoint reduces network-latency bias.
-  const serverDate = response.headers.get("Date");
-  if (serverDate) {
-    const serverTimeMs = Date.parse(serverDate);
-    if (Number.isFinite(serverTimeMs)) {
-      const requestMidpoint = (requestStartedAt + responseReceivedAt) / 2;
-      serverClockOffsetMs = serverTimeMs - requestMidpoint;
-    }
-  }
-  return response.json();
-}
-
 const previousDisplays = new Map();
-
-function addSevenSegmentLayer(tile, character) {
-  // Nixie segment geometry is reserved exclusively for digits 0–9.
-  // Symbols, punctuation and units remain ordinary IBM Plex Mono text.
-  if (!/^[0-9]$/.test(character)) return false;
-
-  const patterns = {
-    "0":"abcdef", "1":"bc", "2":"abdeg", "3":"abcdg",
-    "4":"bcfg", "5":"acdfg", "6":"acdefg", "7":"abc",
-    "8":"abcdefg", "9":"abcdfg"
-  };
-  const active = patterns[character];
-  const layer = document.createElement("span");
-  layer.className = "seven-segment";
-  layer.setAttribute("aria-hidden", "true");
-
-  for (const name of "abcdefg") {
-    const segment = document.createElement("i");
-    segment.className = `segment segment-${name}${active.includes(name) ? " is-on" : ""}`;
-    layer.appendChild(segment);
-  }
-
-  tile.appendChild(layer);
-  tile.classList.add("segmented-glyph");
-  return true;
-}
 function renderFlap(id, value) {
   const element = $(id);
   if (!element) return;
@@ -90,105 +33,17 @@ function renderFlap(id, value) {
     const tile = document.createElement("span");
     const punctuation = !/[0-9]/.test(character);
     tile.className = `flap-char${punctuation ? " punct" : ""}`;
-    const textGlyphClass = {"$":"glyph-dollar", ",":"glyph-comma", ".":"glyph-dot", "/":"glyph-slash"}[character];
-    if (textGlyphClass) tile.classList.add(textGlyphClass);
-    if (!punctuation) tile.dataset.ghost = "8";
     tile.textContent = character;
-    addSevenSegmentLayer(tile, character);
-    if (document.body.dataset.skin !== "nixie" && !punctuation && old[index] !== undefined && old[index] !== character) {
+    if (!punctuation && old[index] !== undefined && old[index] !== character) {
       tile.classList.add("flip");
       tile.addEventListener("animationend", () => tile.classList.remove("flip"), { once: true });
     }
     element.appendChild(tile);
   });
   previousDisplays.set(id, next);
-  fitFlapDisplay(element);
-}
-
-function renderTimeFlap(id, value) {
-  const element = $(id);
-  if (!element) return;
-  const next = String(value);
-  if (previousDisplays.get(id) === next) return;
-  const previous = previousDisplays.get(id);
-  const old = previous == null ? [] : [...previous];
-  element.replaceChildren();
-  const parts = next.split(":");
-  parts.forEach((part, groupIndex) => {
-    if (groupIndex > 0) {
-      const separator = document.createElement("span");
-      separator.className = "time-separator";
-      separator.textContent = ":";
-      element.appendChild(separator);
-    }
-    const group = document.createElement("span");
-    group.className = "time-pair";
-    [...part].forEach((character, digitIndex) => {
-      const tile = document.createElement("span");
-      tile.className = "flap-char";
-      tile.dataset.ghost = "8";
-      tile.textContent = character;
-      addSevenSegmentLayer(tile, character);
-      const flatIndex = groupIndex * 3 + digitIndex;
-      if (document.body.dataset.skin !== "nixie" && old[flatIndex] !== undefined && old[flatIndex] !== character) {
-        tile.classList.add("flip");
-        tile.addEventListener("animationend", () => tile.classList.remove("flip"), { once: true });
-      }
-      group.appendChild(tile);
-    });
-    element.appendChild(group);
-  });
-  previousDisplays.set(id, next);
-}
-
-// Shrink long split-flap values to fit their existing panel without changing
-// the panel dimensions. This protects future prices and network values.
-function fitFlapDisplay(element) {
-  if (!element) return;
-  element.style.fontSize = "";
-  const available = element.clientWidth;
-  if (!available) return;
-  const baseSize = parseFloat(getComputedStyle(element).fontSize);
-  if (!Number.isFinite(baseSize) || baseSize <= 0) return;
-  const contentWidth = element.scrollWidth;
-  if (contentWidth > available) {
-    const scale = Math.max(0.62, (available / contentWidth) * 0.96);
-    element.style.fontSize = `${baseSize * scale}px`;
-  }
-}
-
-function fitAllFlapDisplays() {
-  document.querySelectorAll(".flap-display").forEach(fitFlapDisplay);
-}
-
-// Visual skins only change presentation. The original design remains the default.
-const SKINS = {
-  original: { theme: "#11100e" },
-  nixie: { theme: "#100905" },
-  miami: { theme: "#090914" },
-  matrix: { theme: "#030a06" }
-};
-function applySkin(name, persist = false) {
-  const skin = Object.prototype.hasOwnProperty.call(SKINS, name) ? name : "original";
-  document.body.dataset.skin = skin;
-  const selector = $("skin-select");
-  if (selector && selector.value !== skin) selector.value = skin;
-  const themeColor = $("theme-color");
-  if (themeColor) themeColor.content = SKINS[skin].theme;
-  if (persist) {
-    try { localStorage.setItem("btc-clock-skin", skin); } catch { /* Storage may be unavailable. */ }
-  }
-  requestAnimationFrame(fitAllFlapDisplays);
-}
-function initSkinSelector() {
-  let saved = "original";
-  try { saved = localStorage.getItem("btc-clock-skin") || "original"; } catch { /* Use Original when storage is unavailable. */ }
-  applySkin(saved);
-  $("skin-select")?.addEventListener("change", event => applySkin(event.target.value, true));
 }
 
 let blockTimestamp = null;
-let serverClockOffsetMs = 0;
 let priceSocket = null;
 let reconnectTimer = null;
 let fallbackTimer = null;
@@ -200,6 +55,7 @@ function showPrice(usd, sourceLabel) {
   if (!Number.isFinite(usd) || usd <= 0) return;
   const formatted = fmtPrice(usd);
   renderFlap("price", `$${formatted}`);
+  renderFlap("sats", fmtInt(1e8 / usd));
   lastPrice = usd;
   $("price-updated").textContent = `${sourceLabel} · ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
   $("price-panel")?.classList.add("price-live");
@@ -261,29 +117,23 @@ async function updateNetwork() {
   try {
     const [rawHeight, fees, hash, blocks] = await Promise.all([
       getJSON("/blocks/tip/height"),
-      getJSON("/v1/fees/precise"),
+      getJSON("/v1/fees/recommended"),
       getJSON("/v1/mining/hashrate/3d"),
-      getBlocksWithServerTime()
+      getJSON("/blocks")
     ]);
     const height = Number(rawHeight);
     if (!Number.isFinite(height)) throw new Error("Block height unavailable");
     renderFlap("block-height", fmtInt(height));
     const nextHalving = (Math.floor(height / HALVING_INTERVAL) + 1) * HALVING_INTERVAL;
-    const blocksRemaining = nextHalving - height;
-    renderFlap("halving", fmtInt(blocksRemaining));
-    const estimatedHalving = new Date(Date.now() + blocksRemaining * EXPECTED_BLOCK_SECONDS * 1000);
-    $("halving-date").textContent = `${estimatedHalving.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).toUpperCase()}`;
+    renderFlap("halving", fmtInt(nextHalving - height));
     const hashrate = Number(hash.currentHashrate);
     renderFlap("hashrate", Number.isFinite(hashrate) && hashrate > 0 ? `${(hashrate / 1e18).toFixed(0)} EH/s` : "N/A");
-    const lowFee = Number(fees.economyFee);
-    const mediumFee = Number(fees.halfHourFee);
-    const highFee = Number(fees.fastestFee);
-    renderFlap("fee-low", fmtFee(lowFee));
-    renderFlap("fee-medium", fmtFee(mediumFee));
-    renderFlap("fee-high", fmtFee(highFee));
+    const fee = Number(fees.fastestFee);
+    renderFlap("fee", Number.isFinite(fee) ? `${fmtInt(fee)} sat/vB` : "N/A");
     const latestBlock = Array.isArray(blocks) && blocks.length ? blocks[0] : null;
     blockTimestamp = latestBlock && Number(latestBlock.timestamp) ? Number(latestBlock.timestamp) : null;
     updateBlockAge();
+    $("last-refresh").textContent = `NETWORK · ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
     markOnline(true);
   } catch {
     markOnline(false, "NETWORK DATA TEMPORARILY UNAVAILABLE");
@@ -292,32 +142,8 @@ async function updateNetwork() {
   }
 }
 
-
-let fearGreedBusy = false;
-async function updateFearGreed() {
-  if (fearGreedBusy) return;
-  fearGreedBusy = true;
-  try {
-    const response = await fetch(FEAR_GREED_API, { cache: "no-store" });
-    if (!response.ok) throw new Error(`Fear & Greed API ${response.status}`);
-    const payload = await response.json();
-    const value = Number(payload?.data?.[0]?.value);
-    if (!Number.isFinite(value) || value < 0 || value > 100) throw new Error("Invalid Fear & Greed value");
-    const meter = $("fear-greed-meter");
-    const roundedValue = Math.round(value);
-    meter.style.setProperty("--fg-position", `${value}%`);
-    $("fear-greed-value").textContent = String(roundedValue);
-    meter.setAttribute("aria-label", `Bitcoin Fear and Greed Index: ${roundedValue} out of 100`);
-  } catch {
-    $("fear-greed-meter")?.setAttribute("aria-label", "Bitcoin Fear and Greed data unavailable");
-    $("fear-greed-value").textContent = "--";
-  } finally {
-    fearGreedBusy = false;
-  }
-}
-
 function updateBlockAge() {
-  renderTimeFlap("block-age", blockTimestamp ? fmtAgeClock((Date.now() + serverClockOffsetMs) / 1000 - blockTimestamp) : "--:--:--");
+  renderFlap("block-age", blockTimestamp ? fmtAgeClock(Date.now() / 1000 - blockTimestamp) : "--:--:--");
 }
 function markOnline(online, message = "") {
   document.querySelector(".live")?.classList.toggle("offline", !online);
@@ -326,20 +152,12 @@ function markOnline(online, message = "") {
   else if (online) $("error").textContent = "";
 }
 
-initSkinSelector();
 connectKraken();
 fallbackPrice();
 updateNetwork();
-updateFearGreed();
 setInterval(fallbackPrice, 15000);
-setInterval(updateFearGreed, 15 * 60 * 1000);
 setInterval(updateNetwork, 60000);
 setInterval(updateBlockAge, 1000);
-window.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
-if (window.visualViewport) {
-  window.visualViewport.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
-}
-requestAnimationFrame(fitAllFlapDisplays);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
     if (!priceSocket || priceSocket.readyState === WebSocket.CLOSED) connectKraken();
