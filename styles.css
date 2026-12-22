@@ -1117,15 +1117,16 @@ body[data-skin="matrix"] .skin-control select {
 .data-grid .mempool-cell{grid-area:mempool;height:auto;min-height:0;align-self:stretch;overflow:hidden}
 .data-grid .data-cell:not(.mempool-cell){width:auto;height:112px;min-height:112px;flex:none;padding:0}
 .data-grid .mempool-cell > .eyebrow{top:16px}
-/* Mempool Fee: compact centered group with balanced inner margins.
-   Labels and values share each row; value column is wide enough for x.xx. */
+/* Mempool Fee: one compact, centered label/value group. The explicit
+   width is essential: the rows are absolutely positioned and therefore
+   cannot contribute an intrinsic width to their parent. */
 .data-grid .mempool-cell > .fee-rows{
   position:absolute;
   top:0;
   left:50%;
   right:auto;
   bottom:0;
-  width:max-content;
+  width:min(calc(100% - 24px), 154px);
   max-width:calc(100% - 24px);
   box-sizing:border-box;
   transform:translateX(-50%);
@@ -1138,7 +1139,7 @@ body[data-skin="matrix"] .skin-control select {
   right:0;
   transform:translateY(-50%);
   display:grid;
-  grid-template-columns:42px 4.6em;
+  grid-template-columns:34px minmax(0,1fr);
   align-items:center;
   column-gap:6px;
   min-width:0;
@@ -1168,7 +1169,8 @@ body[data-skin="matrix"] .skin-control select {
   margin:0;
   padding:0;
   line-height:1;
-  letter-spacing:-.04em;
+  letter-spacing:-.035em;
+  font-weight:500;
   white-space:nowrap;
 }
 .data-grid .fee-row > .fee-value .flap-char{min-width:.48em;padding:0 .015em}

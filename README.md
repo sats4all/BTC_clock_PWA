@@ -80,3 +80,6 @@ Price width refinement (2026-12-22): reduced the shared Bitcoin price font size 
 
 
 Mempool Fee spacing and typography correction (2026-12-22, cache 17): replaced the oversized fixed-width fee group with a compact intrinsic-width group centered inside the panel. This gives equal left/right outer margins and brings LOW/MEDIUM/HIGH closer to their corresponding values while retaining a shared label start and vertical centering against each value. Removed the fee-specific font-size overrides; fee digits now use the same responsive numeral sizing rules as the other metric panels in portrait and landscape. No other layout or skin styling was changed.
+
+
+Mempool Fee layout correction (2026-12-22, cache 18): fixed the fee group container width so its absolutely positioned rows have a real containing width; labels and values now form one compact centered group with equal outer margins. Fee digits use the same font weight and letter spacing as the other metric numerals.
