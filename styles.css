@@ -1058,7 +1058,7 @@ body[data-skin="miami"] .data-grid .data-column > .data-cell{
   flex-direction:column;
   justify-content:center;
 }
-.price{font-size:42px}
+.price{font-size:36px}
 
 /* Fear & Greed occupies and is centered within the remaining space between
    the metric cards and the footer rule in both orientations. */
@@ -1101,7 +1101,7 @@ body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
   .eyebrow{font-size:9px!important}
   .price-panel > .eyebrow,
   .data-cell > .eyebrow{font-size:8px!important}
-  .price{font-size:42px!important}
+  .price{font-size:36px!important}
   .price-foot{font-size:8px!important}
   #block-height, #halving, #hashrate, #block-age, .fee-value{
     font-size:clamp(16px,4.5vh,22px)!important;
@@ -1279,16 +1279,15 @@ body[data-skin="matrix"] .skin-control select {
   .data-grid > .price-panel{height:92px;min-height:92px}
   .data-grid .data-cell:not(.mempool-cell){height:92px;min-height:92px}
 }
-/* Portrait only: keep LOW/MEDIUM/HIGH and their fee values as a compact,
-   centered group, matching the content margins of the neighboring cards. */
+/* Portrait only: restore the previously approved compact fee group.
+   Labels share one fixed left edge; the values retain a consistent right column. */
 @media (orientation:portrait){
   .data-grid .fee-row{
     left:50%;
     right:auto;
     width:max-content;
-    grid-template-columns:58px 4.6em;
-    column-gap:8px;
+    grid-template-columns:58px auto;
+    column-gap:10px;
     transform:translate(-50%,-50%);
   }
-  .data-grid .fee-label{justify-self:center;text-align:center}
 }

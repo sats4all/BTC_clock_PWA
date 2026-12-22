@@ -74,3 +74,6 @@ Release adjustment 2026-12-22 (Mempool alignment): moved the Mempool unit label 
 
 
 Mempool row alignment refinement (2026-12-22, cache 07): LOW is vertically centered against the upper adjacent metric card, MEDIUM is centered in the inter-card gap, and HIGH is centered against the lower adjacent metric card. The same 25% / 50% / 75% anchor positions apply in portrait and landscape. The fee unit remains anchored at the bottom of the expanded panel.
+
+
+Price width refinement (2026-12-22): reduced the shared Bitcoin price font size from 42px to 36px in both portrait and landscape. This reserves room for at least one additional integer digit (for example, $444,813.20) while keeping the same font size in both orientations. No other layout or skin styling was changed. Cache and asset query version advanced to price-width-10.
