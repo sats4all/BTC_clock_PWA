@@ -1210,7 +1210,7 @@ body[data-skin="matrix"] .skin-control select {
   right:0;
   transform:translateY(-50%);
   display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr) 4.6em;
   align-items:center;
   column-gap:8px;
   min-width:0;
@@ -1233,7 +1233,7 @@ body[data-skin="matrix"] .skin-control select {
   display:flex;
   align-items:center;
   justify-content:flex-end;
-  width:auto;
+  width:4.6em;
   max-width:100%;
   min-width:0;
   height:34px;
@@ -1286,8 +1286,9 @@ body[data-skin="matrix"] .skin-control select {
     left:50%;
     right:auto;
     width:max-content;
-    grid-template-columns:58px auto;
-    column-gap:10px;
+    grid-template-columns:58px 4.6em;
+    column-gap:8px;
     transform:translate(-50%,-50%);
   }
+  .data-grid .fee-label{justify-self:center;text-align:center}
 }
