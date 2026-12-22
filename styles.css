@@ -1211,11 +1211,11 @@ body[data-skin="matrix"] .skin-control select {
   .data-grid > .price-panel{margin:0;height:112px;min-height:112px}
 }
 @media (orientation:landscape) and (max-width:900px){
-  /* Landscape only: preserve the approved 24px Mempool Fee side margins
-     and full value width on compact installed-app viewports as well. */
-  .data-grid .mempool-cell > .fee-rows{left:24px;right:24px}
-  .data-grid .fee-row{grid-template-columns:minmax(0,1fr) 4.6em}
-  .data-grid .fee-row > .fee-value{width:4.6em}
+  /* Match the 8px inner left/right inset used by #block-age in
+     Time Since Last Block, keeping the fee rows comfortably spaced. */
+  .data-grid .mempool-cell > .fee-rows{left:8px;right:8px}
+  .data-grid .fee-row{grid-template-columns:minmax(0,1fr) 4.2em}
+  .data-grid .fee-row > .fee-value{width:4.2em}
 }
 @media (max-height:740px) and (orientation:portrait){
   .data-grid{grid-template-rows:repeat(4,92px);margin-top:17px;margin-bottom:6px;gap:6px}
