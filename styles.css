@@ -1140,7 +1140,7 @@ body[data-skin="miami"] .fear-greed-track{background:var(--fg-bar)}
 }
 
 /* Final authority: all five metric cards match the 112px price panel in every viewport. */
-.data-grid > .data-column > .data-cell{
+.data-grid > .data-column > .data-cell:not(.mempool-cell){
   box-sizing:border-box;
   height:112px;
   min-height:112px;
@@ -1196,7 +1196,7 @@ body[data-skin="matrix"] .skin-control select {
 .data-grid .halving-cell{grid-area:halving}
 .data-grid .hashrate-cell{grid-area:hashrate}
 .data-grid .mempool-cell{grid-area:mempool;height:auto;min-height:0;align-self:stretch;overflow:hidden}
-.data-grid .data-cell{width:auto;height:112px;min-height:112px;flex:none;padding:0}
+.data-grid .data-cell:not(.mempool-cell){width:auto;height:112px;min-height:112px;flex:none;padding:0}
 .data-grid .mempool-cell > .eyebrow{top:16px}
 .data-grid .mempool-cell > .fee-rows{
   position:absolute;

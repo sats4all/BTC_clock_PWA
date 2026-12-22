@@ -65,3 +65,6 @@ Mempool Fee layout update (2026-12-22): the fee panel now spans two card rows in
 - LOW, MEDIUM, and HIGH labels are placed at the left of their respective rows; fee values are right-aligned.
 - Fee values use the Mempool `/v1/fees/precise` endpoint and are rounded to two decimal places using decimal half-up formatting. Integer digits are not zero-padded (for example `3.25`, `23.50`); values below one retain the meaningful leading zero (for example `0.20`).
 - The layout change is shared across skins; skin-specific colours, typography and effects are otherwise preserved.
+
+
+Release correction 2026-12-22 (expanded Mempool Fee): corrected the legacy fixed-height selectors so they exclude `.mempool-cell`. The Mempool card now stretches across its two explicit grid rows in both portrait and landscape; ordinary metric cards retain their existing fixed heights. Cache version: btc-clock-pwa-2026-12-22-mempool-fee-expanded-05.
