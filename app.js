@@ -335,7 +335,16 @@ setInterval(fallbackPrice, 15000);
 setInterval(updateFearGreed, 15 * 60 * 1000);
 setInterval(updateNetwork, 60000);
 setInterval(updateBlockAge, 1000);
-window.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
+function updateDesktopScale() {
+  const desktop = window.matchMedia("(min-width:1200px) and (orientation:landscape) and (hover:hover) and (pointer:fine)").matches;
+  const scale = desktop ? Math.min(2, Math.max(1, window.innerWidth / 1420)) : 1;
+  document.documentElement.style.setProperty("--desktop-scale", String(scale));
+}
+updateDesktopScale();
+window.addEventListener("resize", () => {
+  updateDesktopScale();
+  requestAnimationFrame(fitAllFlapDisplays);
+});
 if (window.visualViewport) {
   window.visualViewport.addEventListener("resize", () => requestAnimationFrame(fitAllFlapDisplays));
 }

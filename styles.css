@@ -1232,10 +1232,7 @@ body[data-skin="matrix"] .skin-control select {
   .clock-shell{
     width:min(100%,1100px);
     min-height:0;
-    /* Scale the complete desktop clock to the available viewport.
-       1420 CSS px is the visual reference; cap at 2x on ultrawide screens.
-       This desktop-only rule leaves all mobile layouts untouched. */
-    zoom:clamp(1,7.0422535vw,2);
+    zoom:var(--desktop-scale,1);
   }
   .data-grid{
     grid-template-columns:repeat(5,minmax(0,1fr));
