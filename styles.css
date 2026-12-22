@@ -1222,3 +1222,25 @@ body[data-skin="matrix"] .skin-control select {
   .data-grid > .price-panel{height:92px;min-height:92px}
   .data-grid .data-cell:not(.mempool-cell){height:92px;min-height:92px}
 }
+
+
+/* Desktop landscape: use the established five-track dashboard geometry
+   on wide mouse/trackpad computers. The mobile portrait and compact
+   landscape breakpoints above remain unchanged. */
+@media (min-width:1200px) and (orientation:landscape) and (hover:hover) and (pointer:fine){
+  body{align-items:center}
+  .clock-shell{
+    width:min(100%,1100px);
+    min-height:0;
+  }
+  .data-grid{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    grid-template-rows:112px 112px;
+    grid-template-areas:
+      "price price price price mempool"
+      "block time halving hashrate mempool";
+    gap:8px;
+    margin:9px 0 8px;
+  }
+  .data-grid > .price-panel{margin:0;width:auto;height:112px;min-height:112px}
+}
