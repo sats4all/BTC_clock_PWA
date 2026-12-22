@@ -1195,7 +1195,7 @@ body[data-skin="matrix"] .skin-control select {
 .data-grid .last-block-cell{grid-area:time}
 .data-grid .halving-cell{grid-area:halving}
 .data-grid .hashrate-cell{grid-area:hashrate}
-.data-grid .mempool-cell{grid-area:mempool;grid-row:span 2;height:auto;min-height:0;align-self:stretch;overflow:hidden}
+.data-grid .mempool-cell{grid-area:mempool;height:auto;min-height:0;align-self:stretch;overflow:hidden}
 .data-grid .data-cell{width:auto;height:112px;min-height:112px;flex:none;padding:0}
 .data-grid .mempool-cell > .eyebrow{top:16px}
 .data-grid .mempool-cell > .fee-rows{
@@ -1260,7 +1260,7 @@ body[data-skin="matrix"] .skin-control select {
   font-size:7px;
   line-height:13px;
 }
-@media (orientation:landscape) and (max-height:600px){
+@media (orientation:landscape){
   .data-grid{
     grid-template-columns:repeat(5,minmax(0,1fr));
     grid-template-rows:112px 112px;
