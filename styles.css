@@ -1122,8 +1122,11 @@ body[data-skin="matrix"] .skin-control select {
    with a shared left edge and a shared right edge across all three levels. */
 .data-grid .mempool-cell > .fee-rows{
   position:absolute;
-  top:8%;
-  bottom:8%;
+  /* Portrait: align the first and last fee values with the value rows
+     in Time Since Last Block and Next Halving. Keep the existing side
+     margins unchanged; the middle row remains centered between them. */
+  top:11.5%;
+  bottom:11.5%;
   left:24px;
   right:24px;
   width:auto;
@@ -1191,6 +1194,7 @@ body[data-skin="matrix"] .skin-control select {
   line-height:13px;
 }
 @media (orientation:landscape){
+  .data-grid .mempool-cell > .fee-rows{top:8%;bottom:8%}
   .data-grid{
     grid-template-columns:repeat(5,minmax(0,1fr));
     grid-template-rows:112px 112px;
