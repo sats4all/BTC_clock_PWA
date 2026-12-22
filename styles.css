@@ -1279,15 +1279,5 @@ body[data-skin="matrix"] .skin-control select {
   .data-grid > .price-panel{height:92px;min-height:92px}
   .data-grid .data-cell:not(.mempool-cell){height:92px;min-height:92px}
 }
-/* Portrait only: restore the previously approved compact fee group.
-   Labels share one fixed left edge; the values retain a consistent right column. */
-@media (orientation:portrait){
-  .data-grid .fee-row{
-    left:50%;
-    right:auto;
-    width:max-content;
-    grid-template-columns:58px auto;
-    column-gap:10px;
-    transform:translate(-50%,-50%);
-  }
-}
+/* Portrait and landscape use the same full-width inner fee grid.
+   Equal 12px card insets give labels and values balanced side margins. */
