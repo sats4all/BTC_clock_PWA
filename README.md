@@ -77,3 +77,6 @@ Mempool row alignment refinement (2026-12-22, cache 07): LOW is vertically cente
 
 
 Price width refinement (2026-12-22): reduced the shared Bitcoin price font size from 42px to 36px in both portrait and landscape. This reserves room for at least one additional integer digit (for example, $444,813.20) while keeping the same font size in both orientations. No other layout or skin styling was changed. Cache and asset query version advanced to price-width-10.
+
+
+Mempool Fee spacing and typography correction (2026-12-22, cache 17): replaced the oversized fixed-width fee group with a compact intrinsic-width group centered inside the panel. This gives equal left/right outer margins and brings LOW/MEDIUM/HIGH closer to their corresponding values while retaining a shared label start and vertical centering against each value. Removed the fee-specific font-size overrides; fee digits now use the same responsive numeral sizing rules as the other metric panels in portrait and landscape. No other layout or skin styling was changed.
