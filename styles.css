@@ -1194,7 +1194,9 @@ body[data-skin="matrix"] .skin-control select {
   line-height:13px;
 }
 @media (orientation:landscape){
-  .data-grid .mempool-cell > .fee-rows{top:8%;bottom:8%}
+  /* Landscape: align LOW with the price value row and HIGH with the lower
+     metric value row; MEDIUM stays exactly between them. */
+  .data-grid .mempool-cell > .fee-rows{top:11.5%;bottom:11.5%}
   .data-grid{
     grid-template-columns:repeat(5,minmax(0,1fr));
     grid-template-rows:112px 112px;
@@ -1207,9 +1209,9 @@ body[data-skin="matrix"] .skin-control select {
   .data-grid > .price-panel{margin:0;height:112px;min-height:112px}
 }
 @media (orientation:landscape) and (max-width:900px){
-  /* Keep the same full-row alignment on phone landscape while preserving
-     enough room for the three labels and five-character fee values. */
-  .data-grid .mempool-cell > .fee-rows{left:12px;right:12px}
+  /* Match the 8px inner left/right inset used by #block-age in
+     Time Since Last Block, keeping the fee rows comfortably spaced. */
+  .data-grid .mempool-cell > .fee-rows{left:8px;right:8px}
   .data-grid .fee-row{grid-template-columns:minmax(0,1fr) 4.2em}
   .data-grid .fee-row > .fee-value{width:4.2em}
 }
