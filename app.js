@@ -326,7 +326,117 @@ function markOnline(online, message = "") {
   else if (online) $("error").textContent = "";
 }
 
+
+// Customization Mode stores independent position maps for portrait and landscape.
+// Panels retain their intrinsic dimensions; a drop is accepted only inside the
+// clock shell and when it does not overlap another movable panel.
+function initCustomizationMode() {
+  const shell = document.querySelector('.clock-shell');
+  const toggle = $('customize-toggle');
+  const toolbar = $('customize-toolbar');
+  const backgroundToggle = $('background-toggle');
+  const targets = () => [
+    $('price-panel'),
+    ...document.querySelectorAll('.data-grid .data-cell'),
+    document.querySelector('.fear-greed')
+  ].filter(Boolean);
+  const orientation = () => matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait';
+  const key = () => `btc-clock-layout-${orientation()}`;
+  let active = false;
+
+  function readLayout() {
+    try { return JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch { return {}; }
+  }
+  function applyLayout() {
+    const layout = readLayout();
+    targets().forEach(el => {
+      const pos = layout[el.id || el.classList[0]] || {x:0,y:0};
+      el.style.translate = `${Number(pos.x)||0}px ${Number(pos.y)||0}px`;
+    });
+  }
+  function savePosition(el, x, y) {
+    const layout = readLayout();
+    layout[el.id || el.classList[0]] = {x:Math.round(x),y:Math.round(y)};
+    try { localStorage.setItem(key(), JSON.stringify(layout)); } catch {}
+  }
+  function positionFor(el) {
+    const layout = readLayout();
+    return layout[el.id || el.classList[0]] || {x:0,y:0};
+  }
+  function overlaps(a,b) {
+    return a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2;
+  }
+  function setBackgroundPreference(enabled) {
+    document.documentElement.classList.toggle('no-desktop-background', !enabled);
+    try { localStorage.setItem('btc-clock-desktop-background', enabled ? '1' : '0'); } catch {}
+  }
+  function setActive(value) {
+    active = value;
+    document.body.classList.toggle('customize-mode', active);
+    toggle?.setAttribute('aria-pressed', String(active));
+    if (toggle) toggle.textContent = active ? 'CUSTOMIZING' : 'CUSTOMIZE';
+    if (toolbar) toolbar.hidden = !active;
+    targets().forEach(el => { el.tabIndex = active ? 0 : -1; });
+  }
+
+  toggle?.addEventListener('click', () => setActive(!active));
+  $('customize-done')?.addEventListener('click', () => setActive(false));
+  $('customize-reset')?.addEventListener('click', () => {
+    try { localStorage.removeItem(key()); } catch {}
+    targets().forEach(el => { el.style.translate = '0px 0px'; });
+  });
+  let bg = true;
+  try { bg = localStorage.getItem('btc-clock-desktop-background') !== '0'; } catch {}
+  if (backgroundToggle) backgroundToggle.checked = bg;
+  setBackgroundPreference(bg);
+  backgroundToggle?.addEventListener('change', () => setBackgroundPreference(backgroundToggle.checked));
+
+  let drag = null;
+  targets().forEach(el => {
+    if (!el.id && el.classList.contains('fear-greed')) el.id = 'custom-fear-greed';
+    el.addEventListener('pointerdown', event => {
+      if (!active || event.button > 0) return;
+      if (event.target.closest('button,input,select,label')) return;
+      const start = positionFor(el);
+      drag = {el, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY, x:start.x, y:start.y, original:el.getBoundingClientRect()};
+      el.classList.add('custom-dragging');
+      try { el.setPointerCapture(event.pointerId); } catch {}
+      event.preventDefault();
+    });
+    el.addEventListener('pointermove', event => {
+      if (!drag || drag.el !== el || drag.pointerId !== event.pointerId) return;
+      const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
+      const proposedX = drag.x + dx, proposedY = drag.y + dy;
+      el.style.translate = `${proposedX}px ${proposedY}px`;
+    });
+    const finish = event => {
+      if (!drag || drag.el !== el || (event && drag.pointerId !== event.pointerId)) return;
+      const current = el.getBoundingClientRect();
+      const shellRect = shell.getBoundingClientRect();
+      const others = targets().filter(other => other !== el);
+      const inside = current.left >= shellRect.left + 2 && current.right <= shellRect.right - 2 && current.top >= shellRect.top + 2 && current.bottom <= shellRect.bottom - 2;
+      const collision = others.some(other => overlaps(current, other.getBoundingClientRect()));
+      if (inside && !collision) {
+        const x = drag.x + (current.left - drag.original.left);
+        const y = drag.y + (current.top - drag.original.top);
+        el.style.translate = `${x}px ${y}px`;
+        savePosition(el, x, y);
+      } else {
+        el.style.translate = `${drag.x}px ${drag.y}px`;
+      }
+      el.classList.remove('custom-dragging');
+      drag = null;
+    };
+    el.addEventListener('pointerup', finish);
+    el.addEventListener('pointercancel', finish);
+  });
+  applyLayout();
+  window.addEventListener('orientationchange', () => setTimeout(applyLayout, 180));
+  window.addEventListener('resize', () => { if (!drag) applyLayout(); });
+}
+
 initSkinSelector();
+initCustomizationMode();
 connectKraken();
 fallbackPrice();
 updateNetwork();

@@ -21,7 +21,7 @@
 <meta name="description" content="A retro split-flap Bitcoin network clock.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-25-desktop-backgrounds-11">
+<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-25-customization-12">
 <title>Bitcoin Clock</title>
 </head>
 <body>
@@ -30,10 +30,17 @@
   <header class="topline">
     <div class="brand"><span class="bitcoin-mark">₿</span><span>BITCOIN CLOCK</span></div>
     <div class="header-actions">
+      <button class="customize-toggle" id="customize-toggle" type="button" aria-pressed="false">CUSTOMIZE</button>
       <label class="skin-control" for="skin-select"><span>SKIN</span><select id="skin-select" aria-label="Choose visual skin"><option value="original">Original</option><option value="nixie">Nixie Tube</option><option value="miami">Miami 80s</option><option value="matrix">Matrix</option></select></label>
       <div class="live"><span class="live-dot"></span><span id="connection">CONNECTING</span></div>
     </div>
   </header>
+  <section class="customize-toolbar" id="customize-toolbar" aria-label="Customization controls" hidden>
+    <span class="customize-hint">DRAG PANELS TO REPOSITION</span>
+    <label class="background-toggle"><input id="background-toggle" type="checkbox" checked> DESKTOP BACKGROUND</label>
+    <button id="customize-reset" type="button">DEFAULT LAYOUT</button>
+    <button id="customize-done" type="button">DONE</button>
+  </section>
   <section class="data-grid" aria-label="Bitcoin dashboard">
     <section class="price-panel recessed" id="price-panel" aria-label="Bitcoin price">
       <div class="eyebrow">BITCOIN PRICE <span class="unit">USD</span></div>
@@ -41,12 +48,12 @@
       <div class="price-foot"><span id="price-updated">WAITING FOR MARKET DATA</span><span class="price-source">KRAKEN SPOT</span></div>
     </section>
     <div class="data-column block-column" aria-label="Block information">
-      <article class="data-cell recessed"><div class="eyebrow">BLOCK HEIGHT</div><div class="flap-display value digits" id="block-height">---,---</div><div class="subvalue" aria-hidden="true"></div></article>
-      <article class="data-cell last-block-cell recessed"><div class="eyebrow">TIME SINCE LAST BLOCK</div><div class="flap-display value digits last-block-value" id="block-age">--:--:--</div><div class="subvalue last-block-units"><span>HOURS</span><span>MINUTES</span><span>SECONDS</span></div></article>
-      <article class="data-cell halving-cell recessed"><div class="eyebrow">NEXT HALVING</div><div class="flap-display value digits" id="halving">---,---</div><div class="subvalue halving-date" id="halving-date">-- APR ----</div><div class="subvalue halving-bottom-label">EST. BLOCKS REMAINING &amp; DATE</div></article>
+      <article class="data-cell recessed" id="block-height-panel"><div class="eyebrow">BLOCK HEIGHT</div><div class="flap-display value digits" id="block-height">---,---</div><div class="subvalue" aria-hidden="true"></div></article>
+      <article class="data-cell last-block-cell recessed" id="last-block-panel"><div class="eyebrow">TIME SINCE LAST BLOCK</div><div class="flap-display value digits last-block-value" id="block-age">--:--:--</div><div class="subvalue last-block-units"><span>HOURS</span><span>MINUTES</span><span>SECONDS</span></div></article>
+      <article class="data-cell halving-cell recessed" id="halving-panel"><div class="eyebrow">NEXT HALVING</div><div class="flap-display value digits" id="halving">---,---</div><div class="subvalue halving-date" id="halving-date">-- APR ----</div><div class="subvalue halving-bottom-label">EST. BLOCKS REMAINING &amp; DATE</div></article>
     </div>
     <div class="data-column network-column" aria-label="Network metrics">
-      <article class="data-cell mempool-cell recessed">
+      <article class="data-cell mempool-cell recessed" id="mempool-panel">
         <div class="eyebrow">MEMPOOL FEE</div>
         <div class="fee-rows" aria-label="Estimated transaction fees">
           <div class="fee-row"><span class="fee-label">LOW</span><div class="flap-display fee-value digits" id="fee-low">--.--</div></div>
@@ -55,7 +62,7 @@
         </div>
         <div class="subvalue fee-unit">sat/vB</div>
       </article>
-      <article class="data-cell hashrate-cell recessed"><div class="eyebrow">NETWORK HASHRATE</div><div class="flap-display value digits" id="hashrate">--- EH/s</div><div class="subvalue">3-DAY NETWORK ESTIMATE</div></article>
+      <article class="data-cell hashrate-cell recessed" id="hashrate-panel"><div class="eyebrow">NETWORK HASHRATE</div><div class="flap-display value digits" id="hashrate">--- EH/s</div><div class="subvalue">3-DAY NETWORK ESTIMATE</div></article>
     </div>
   </section>
   <section class="fear-greed" aria-label="Bitcoin Fear and Greed Index">
@@ -72,6 +79,6 @@
     <div class="error" id="error" role="status" aria-live="polite"></div>
   </footer>
 </main>
-<script src="./app.js?v=btc-clock-pwa-2026-12-25-desktop-backgrounds-11" defer></script>
+<script src="./app.js?v=btc-clock-pwa-2026-12-25-customization-12" defer></script>
 </body>
 </html>
