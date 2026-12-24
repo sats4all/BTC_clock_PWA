@@ -1253,12 +1253,12 @@ body[data-skin="matrix"] .skin-control select {
 /* Desktop-only ambient skin backgrounds.
    Fine pointer + hover excludes phones/tablets, in both browser and standalone PWA.
    The dashboard itself remains above this independent background layer. */
-@media (min-width:700px) and (hover:hover) and (pointer:fine){
-  body{
+@media (hover:hover) and (pointer:fine){
+  html.desktop-device body{
     position:relative;
     background-color:#050607;
   }
-  body::before{
+  html.desktop-device body::before{
     content:"";
     position:fixed;
     inset:-18px;
@@ -1267,32 +1267,32 @@ body[data-skin="matrix"] .skin-control select {
     background-position:center center;
     background-size:cover;
     background-repeat:no-repeat;
-    filter:blur(5px);
+    filter:blur(1.25px);
     transform:scale(1.025);
-    opacity:.66;
+    opacity:.82;
   }
-  body > .clock-shell{
+  html.desktop-device body > .clock-shell{
     position:relative;
     z-index:1;
   }
-  body[data-skin="miami"]::before{
+  html.desktop-device body[data-skin="miami"]::before{
     background-image:
-      linear-gradient(rgba(5,7,17,.42),rgba(5,7,17,.48)),
+      linear-gradient(rgba(5,7,17,.22),rgba(5,7,17,.28)),
       url("./background-miami.webp");
   }
-  body[data-skin="matrix"]::before{
+  html.desktop-device body[data-skin="matrix"]::before{
     background-image:
-      linear-gradient(rgba(0,5,2,.28),rgba(0,5,2,.36)),
+      linear-gradient(rgba(0,5,2,.14),rgba(0,5,2,.20)),
       url("./background-matrix.webp");
   }
-  body[data-skin="original"]::before{
+  html.desktop-device body[data-skin="original"]::before{
     background-image:
-      linear-gradient(rgba(8,6,3,.34),rgba(8,6,3,.42)),
+      linear-gradient(rgba(8,6,3,.18),rgba(8,6,3,.24)),
       url("./background-original.webp");
   }
-  body[data-skin="nixie"]::before{
+  html.desktop-device body[data-skin="nixie"]::before{
     background-image:
-      linear-gradient(rgba(10,4,2,.34),rgba(10,4,2,.42)),
+      linear-gradient(rgba(10,4,2,.18),rgba(10,4,2,.24)),
       url("./background-nixie.webp");
   }
 }

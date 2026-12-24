@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+(() => {
+  const ua = navigator.userAgent || "";
+  const platform = navigator.platform || "";
+  const isTouchMac = platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  const isMobile = navigator.userAgentData?.mobile === true ||
+    /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || isTouchMac;
+  if (!isMobile) document.documentElement.classList.add("desktop-device");
+})();
+</script>
 <meta name="theme-color" content="#11100e" id="theme-color">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,7 +21,7 @@
 <meta name="description" content="A retro split-flap Bitcoin network clock.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-24-desktop-backgrounds-09">
+<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-24-desktop-backgrounds-10">
 <title>Bitcoin Clock</title>
 </head>
 <body>
@@ -62,6 +72,6 @@
     <div class="error" id="error" role="status" aria-live="polite"></div>
   </footer>
 </main>
-<script src="./app.js?v=btc-clock-pwa-2026-12-24-desktop-backgrounds-09" defer></script>
+<script src="./app.js?v=btc-clock-pwa-2026-12-24-desktop-backgrounds-10" defer></script>
 </body>
 </html>
