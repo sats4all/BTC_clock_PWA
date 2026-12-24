@@ -1267,9 +1267,9 @@ body[data-skin="matrix"] .skin-control select {
     background-position:center center;
     background-size:cover;
     background-repeat:no-repeat;
-    filter:blur(1.25px);
+    filter:blur(1.25px) brightness(.78) saturate(.86);
     transform:scale(1.025);
-    opacity:.82;
+    opacity:.92;
   }
   html.desktop-device body > .clock-shell{
     position:relative;
@@ -1277,22 +1277,22 @@ body[data-skin="matrix"] .skin-control select {
   }
   html.desktop-device body[data-skin="miami"]::before{
     background-image:
-      linear-gradient(rgba(5,7,17,.22),rgba(5,7,17,.28)),
+      linear-gradient(rgba(5,7,17,.32),rgba(5,7,17,.38)),
       url("./background-miami.webp");
   }
   html.desktop-device body[data-skin="matrix"]::before{
     background-image:
-      linear-gradient(rgba(0,5,2,.14),rgba(0,5,2,.20)),
+      linear-gradient(rgba(0,5,2,.24),rgba(0,5,2,.30)),
       url("./background-matrix.webp");
   }
   html.desktop-device body[data-skin="original"]::before{
     background-image:
-      linear-gradient(rgba(8,6,3,.18),rgba(8,6,3,.24)),
+      linear-gradient(rgba(8,6,3,.28),rgba(8,6,3,.34)),
       url("./background-original.webp");
   }
   html.desktop-device body[data-skin="nixie"]::before{
     background-image:
-      linear-gradient(rgba(10,4,2,.18),rgba(10,4,2,.24)),
+      linear-gradient(rgba(10,4,2,.28),rgba(10,4,2,.34)),
       url("./background-nixie.webp");
   }
 }
