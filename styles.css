@@ -1350,8 +1350,8 @@ html.no-desktop-background body::before{background-image:none!important;opacity:
 .skin-option:hover,.skin-option:focus-visible,.skin-option.is-selected{background:#ffffff12;outline:none}
 .skin-option.is-selected:after{content:"✓";float:right;color:var(--skin-accent,var(--amber))}
 .skin-menu-divider{height:1px;margin:8px 2px;background:var(--skin-menu-border,#66503a);opacity:.9}
-.skin-menu-background{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 7px;color:var(--skin-menu-text,#e3c18f);font-size:8px;cursor:pointer}
-.background-state{margin-left:auto;color:var(--skin-accent,var(--amber));font-size:7px;letter-spacing:.08em}.background-switch{position:relative;display:inline-flex;width:28px;height:16px;flex:0 0 28px}.background-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}.background-switch-track{position:absolute;inset:0;border:1px solid var(--skin-menu-border,#66503a);border-radius:99px;background:#292522;transition:background .18s,border-color .18s}.background-switch-track:after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#92877a;transition:transform .18s,background .18s}.background-switch input:checked + .background-switch-track{background:color-mix(in srgb,var(--skin-accent,var(--amber)) 28%,#171717);border-color:var(--skin-accent,var(--amber))}.background-switch input:checked + .background-switch-track:after{transform:translateX(12px);background:var(--skin-accent,var(--amber));box-shadow:0 0 7px color-mix(in srgb,var(--skin-accent,var(--amber)) 55%,transparent)}.background-switch input:focus-visible + .background-switch-track{outline:2px solid var(--skin-accent,var(--amber));outline-offset:3px}
+.skin-menu-background{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 7px;color:var(--skin-menu-text,#e3c18f);font-size:8px;cursor:pointer}.background-control-group{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;margin-left:auto;transform:translateX(-4px);white-space:nowrap}.background-state{font-size:9px;letter-spacing:.04em;transition:color .18s,opacity .18s}.background-state-on,.background-state-off{color:#92877a;opacity:.72}.background-control-group[data-enabled="true"] .background-state-on{color:var(--bg-control-track,var(--skin-accent,var(--amber)));opacity:1}.background-control-group[data-enabled="false"] .background-state-off{color:#c0b7aa;opacity:1}
+.background-switch{position:relative;display:inline-flex;width:28px;height:16px;flex:0 0 28px}.background-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}.background-switch-track{position:absolute;inset:0;border:1px solid var(--skin-menu-border,#66503a);border-radius:99px;background:#292522;transition:background .18s,border-color .18s}.background-switch-track:after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#92877a;transition:transform .18s,background .18s}.background-switch input:checked + .background-switch-track{background:color-mix(in srgb,var(--skin-accent,var(--amber)) 28%,#171717);border-color:var(--skin-accent,var(--amber))}.background-switch input:checked + .background-switch-track:after{transform:translateX(12px);background:var(--skin-accent,var(--amber));box-shadow:0 0 7px color-mix(in srgb,var(--skin-accent,var(--amber)) 55%,transparent)}.background-switch input:focus-visible + .background-switch-track{outline:2px solid var(--skin-accent,var(--amber));outline-offset:3px}
 .skin-menu-reset{margin-top:5px;border-top:0;border-radius:0;padding-top:8px}
 .skin-menu-done{color:var(--skin-accent,var(--amber))}
 body[data-skin="miami"] .skin-menu-trigger,body[data-skin="miami"] .skin-menu{--skin-menu-border:#315c75;--skin-menu-text:#ff91d2;--skin-menu-surface:linear-gradient(145deg,#17243af5,#171126f5)}
@@ -1424,7 +1424,10 @@ html:not(.desktop-device) .skin-menu-blur {
 /* Dropdown blur slider and Fear & Greed read the same body-level skin tokens.
    Do not derive these from --fg-* because those are local to .fear-greed. */
 .skin-menu{--bg-control-track:var(--skin-bar-track,var(--skin-bar-color,var(--skin-accent,var(--amber))));--bg-control-marker:var(--skin-marker-color,var(--skin-secondary,var(--skin-accent,var(--amber))))}
-.skin-menu .background-state,
+.skin-menu .background-state {
+  color:#92877a !important;
+  opacity:.72;
+}
 .skin-menu .background-blur-value {
   color:var(--bg-control-track,var(--skin-accent,var(--amber))) !important;
 }
@@ -1433,8 +1436,12 @@ html:not(.desktop-device) .skin-menu-blur {
   border-color:var(--bg-control-track,var(--skin-accent,var(--amber))) !important;
 }
 .skin-menu .background-switch input:checked + .background-switch-track:after {
-  background:var(--bg-control-track,var(--skin-accent,var(--amber))) !important;
-  box-shadow:0 0 7px color-mix(in srgb,var(--bg-control-track,var(--skin-accent,var(--amber))) 55%,transparent) !important;
+  background:var(--skin-menu-text,#e3c18f) !important;
+  box-shadow:0 0 7px color-mix(in srgb,var(--skin-menu-text,#e3c18f) 62%,transparent),
+             0 0 11px color-mix(in srgb,var(--skin-menu-text,#e3c18f) 32%,transparent) !important;
+}
+.skin-menu .background-switch input:not(:checked) + .background-switch-track:after {
+  background:#c0b7aa !important;
 }
 .skin-menu .background-switch input:focus-visible + .background-switch-track {
   outline-color:var(--bg-control-track,var(--skin-accent,var(--amber))) !important;
@@ -1442,16 +1449,23 @@ html:not(.desktop-device) .skin-menu-blur {
 .skin-menu .skin-menu-blur input[type="range"] {
   appearance:none;
   -webkit-appearance:none;
-  height:8px;
+  height:19px;
   border:0;
   border-radius:999px;
   outline:none;
-  background:var(--bg-control-track,var(--skin-accent,var(--amber)));
-  box-shadow:inset 0 1px 2px #0008;
+  background:transparent;
+  box-shadow:none;
   accent-color:var(--bg-control-marker,var(--skin-secondary,var(--skin-accent,var(--amber))));
 }
+.skin-menu .skin-menu-blur input[type="range"]::-webkit-slider-runnable-track {
+  height:8px;
+  border:0;
+  border-radius:999px;
+  background:var(--bg-control-track,var(--skin-accent,var(--amber)));
+  box-shadow:inset 0 1px 2px #000b,0 0 4px color-mix(in srgb,var(--bg-control-marker,var(--skin-accent,var(--amber))) 12%,transparent);
+}
 .skin-menu .skin-menu-blur input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance:none; appearance:none; width:5px; height:19px;
+  -webkit-appearance:none; appearance:none; width:3px; height:19px;
   border:0; border-radius:4px;
   background:var(--bg-control-marker,var(--skin-secondary,var(--skin-accent,var(--amber))));
   box-shadow:0 0 6px color-mix(in srgb,var(--bg-control-marker,var(--skin-accent,var(--amber))) 68%,transparent),
@@ -1459,7 +1473,7 @@ html:not(.desktop-device) .skin-menu-blur {
   cursor:grab;
 }
 .skin-menu .skin-menu-blur input[type="range"]::-moz-range-thumb {
-  width:5px; height:19px; border:0; border-radius:4px;
+  width:3px; height:19px; border:0; border-radius:4px;
   background:var(--bg-control-marker,var(--skin-secondary,var(--skin-accent,var(--amber))));
   box-shadow:0 0 6px color-mix(in srgb,var(--bg-control-marker,var(--skin-accent,var(--amber))) 68%,transparent),
              0 0 11px color-mix(in srgb,var(--bg-control-marker,var(--skin-accent,var(--amber))) 38%,transparent);
@@ -1468,4 +1482,5 @@ html:not(.desktop-device) .skin-menu-blur {
 .skin-menu .skin-menu-blur input[type="range"]::-moz-range-track {
   height:8px; border:0; border-radius:999px;
   background:var(--bg-control-track,var(--skin-accent,var(--amber)));
+  box-shadow:inset 0 1px 2px #000b,0 0 4px color-mix(in srgb,var(--bg-control-marker,var(--skin-accent,var(--amber))) 12%,transparent);
 }

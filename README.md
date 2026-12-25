@@ -1,8 +1,6 @@
-BTC Clock PWA – Release 43
+BTC Clock PWA – Release 46
 
-Verified shared skin color tokens for Fear & Greed and the desktop Background Blur slider.
-Both controls now read the same body-level --skin-bar-track and --skin-marker-color tokens.
-The previous menu lookup incorrectly attempted to read --fg-track/--fg-marker from .skin-menu,
-although those variables were scoped locally to .fear-greed.
+Background switch correction: the ON/OFF labels remain muted and are not highlighted when the background is enabled. Only the small checked switch thumb receives the skin-menu text colour and matching glow. The switch track and all other menu styling are unchanged. Applies to Original, Nixie Tube, Miami 80s and Matrix.
 
-Service worker/cache token: btc-clock-pwa-2026-12-25-verified-shared-skin-colors-43
+The update mechanism from release 45 is retained. The service worker cache token and versioned CSS/JS URLs are bumped to:
+btc-clock-pwa-2026-12-25-background-toggle-thumb-menu-text-46

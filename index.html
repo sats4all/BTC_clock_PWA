@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://ws.kraken.com" crossorigin>
 <link rel="preconnect" href="https://api.alternative.me" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-25-verified-shared-skin-colors-43">
+<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-25-background-toggle-thumb-menu-text-46">
 <title>Bitcoin Clock</title>
 </head>
 <body>
@@ -46,7 +46,7 @@
           <button type="button" class="skin-option" data-skin-choice="matrix" role="menuitemradio" aria-checked="false">Matrix</button>
           <div class="skin-menu-divider"></div>
           <div class="skin-menu-heading">LAYOUT</div>
-          <label class="skin-menu-background"><span>Background</span><span class="background-state" id="background-state">ON</span><span class="background-switch"><input id="background-toggle" type="checkbox" checked aria-label="Desktop background on or off"><span class="background-switch-track" aria-hidden="true"></span></span></label>
+          <label class="skin-menu-background"><span class="background-label">Background</span><span class="background-control-group" id="background-control-group" data-enabled="true"><span class="background-state background-state-on" id="background-state-on">ON</span><span class="background-switch"><input id="background-toggle" type="checkbox" checked aria-label="Desktop background on or off"><span class="background-switch-track" aria-hidden="true"></span></span><span class="background-state background-state-off" id="background-state-off">OFF</span></span></label>
           <label class="skin-menu-blur" for="background-blur">
             <span>Background Blur</span>
             <span class="background-blur-value" id="background-blur-value">0 px</span>
@@ -97,6 +97,6 @@
     <div class="error" id="error" role="status" aria-live="polite"></div>
   </footer>
 </main>
-<script src="./app.js?v=btc-clock-pwa-2026-12-25-verified-shared-skin-colors-43" defer></script>
+<script src="./app.js?v=btc-clock-pwa-2026-12-25-background-toggle-thumb-menu-text-46" defer></script>
 </body>
 </html>
