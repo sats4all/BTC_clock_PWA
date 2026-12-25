@@ -433,15 +433,32 @@ function initCustomizationMode() {
     }
     return true;
   }
+  function baseLayoutIsValid() {
+    if (!geometry || !geometry.items.length || geometry.cellW <= 0 || geometry.cellH <= 0) return false;
+    const occupied = fixedObstacles();
+    for (const item of geometry.items) {
+      if (!fits(item, item.base) || occupied.some(o => overlaps(item, item.base, o.item, o.pos))) return false;
+      occupied.push({item, pos:item.base});
+    }
+    return true;
+  }
   function currentLayout() {
     const saved = readMap(key());
+    const expectedIds = geometry.items.map(item => item.id);
+    const hasCompleteLayout = saved && typeof saved === 'object' &&
+      expectedIds.every(id => saved[id] && Number.isInteger(saved[id].col) && Number.isInteger(saved[id].row)) &&
+      Object.keys(saved).length === expectedIds.length;
     const result = {};
     geometry.items.forEach(item => {
-      const pos = saved[item.id];
-      result[item.id] = pos && Number.isInteger(pos.col) && Number.isInteger(pos.row)
-        ? {col:pos.col,row:pos.row} : {...item.base};
+      const pos = hasCompleteLayout ? saved[item.id] : null;
+      result[item.id] = pos ? {col:pos.col,row:pos.row} : {...item.base};
     });
-    if (!layoutIsValid(result)) geometry.items.forEach(item => { result[item.id] = {...item.base}; });
+    if (!baseLayoutIsValid() || !hasCompleteLayout || !layoutIsValid(result)) {
+      if (hasCompleteLayout && !layoutIsValid(result)) {
+        try { localStorage.removeItem(key()); } catch {}
+      }
+      geometry.items.forEach(item => { result[item.id] = {...item.base}; });
+    }
     return result;
   }
   function setGridPosition(item, pos) {
@@ -499,7 +516,7 @@ function initCustomizationMode() {
     document.body.classList.toggle('customize-mode', active);
     allMetricTargets().forEach(el => { el.tabIndex = active && boardTargets().includes(el) ? 0 : -1; });
     if (!active) closeSkinMenu();
-    if (geometry) applyLayout();
+    if (geometry && layoutInitialized) applyLayout();
   }
   function candidates(item, occupied, preferred) {
     const result = [];
@@ -649,9 +666,31 @@ function initCustomizationMode() {
   });
 
   // Bitcoin Price and Fear & Greed remain fixed anchors.
-  applyLayout();
-  window.addEventListener('orientationchange',() => setTimeout(() => { if (!drag) applyLayout(); },220));
-  window.addEventListener('resize',() => { if (!drag) applyLayout(); });
+  // Do not apply persisted coordinates against a half-settled mobile/browser
+  // viewport. Wait for layout, fonts and two paint frames, then validate the
+  // complete saved map against the measured CSS baseline before using it.
+  let layoutInitialized = false;
+  let initialLayoutScheduled = false;
+  function initializeStableLayout() {
+    if (initialLayoutScheduled) return;
+    initialLayoutScheduled = true;
+    const applyAfterPaint = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (drag) { initialLayoutScheduled = false; return; }
+      applyLayout();
+      layoutInitialized = true;
+    }));
+    const fontsReady = document.fonts && document.fonts.ready
+      ? Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 1200))])
+      : Promise.resolve();
+    fontsReady.then(applyAfterPaint);
+  }
+  initializeStableLayout();
+  window.addEventListener('orientationchange',() => setTimeout(() => {
+    if (!drag && layoutInitialized) applyLayout();
+  },300));
+  window.addEventListener('resize',() => {
+    if (!drag && layoutInitialized) requestAnimationFrame(applyLayout);
+  });
 }
 
 initSkinSelector();
@@ -709,11 +748,15 @@ if ("serviceWorker" in navigator) {
       await registration.update();
 
       // Also check again when the user returns to the installed PWA.
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") {
-          registration.update().catch(() => {});
-        }
-      });
+      const checkForAppUpdate = () => {
+        if (document.visibilityState === "visible") registration.update().catch(() => {});
+      };
+      document.addEventListener("visibilitychange", checkForAppUpdate);
+      window.addEventListener("focus", checkForAppUpdate);
+      window.addEventListener("pageshow", checkForAppUpdate);
+      // Check periodically while the page is open; this downloads a new worker
+      // only when its script has changed. It does not reload for unchanged builds.
+      window.setInterval(checkForAppUpdate, 5 * 60 * 1000);
     } catch {
       // The app remains usable if service-worker updates are unavailable.
     }
