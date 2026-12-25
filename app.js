@@ -347,12 +347,10 @@ function closeSkinMenu() {
 }
 
 function initCustomizationMode() {
-  const shell = document.querySelector('.clock-shell');
   const menu = $('skin-menu');
   const menuTrigger = $('skin-menu-trigger');
   const backgroundToggle = $('background-toggle');
   const resetButton = $('customize-reset');
-  const doneButton = $('customize-done');
   const targets = () => [
     $('price-panel'),
     ...document.querySelectorAll('.data-grid .data-cell'),
@@ -361,29 +359,20 @@ function initCustomizationMode() {
   const orientation = () => matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait';
   const key = () => `btc-clock-layout-${orientation()}`;
   let active = false;
+  let drag = null;
 
   function readLayout() {
     try { return JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch { return {}; }
   }
-  function applyLayout() {
+  function idOf(el) { return el.id || el.classList[0]; }
+  function positionFor(el) { return readLayout()[idOf(el)] || {x:0,y:0}; }
+  function setPosition(el, pos) { el.style.translate = `${Math.round(pos.x)}px ${Math.round(pos.y)}px`; }
+  function savePositions(entries) {
     const layout = readLayout();
-    targets().forEach(el => {
-      const pos = layout[el.id || el.classList[0]] || {x:0,y:0};
-      el.style.translate = `${Number(pos.x)||0}px ${Number(pos.y)||0}px`;
-    });
-  }
-  function savePosition(el, x, y) {
-    const layout = readLayout();
-    layout[el.id || el.classList[0]] = {x:Math.round(x),y:Math.round(y)};
+    entries.forEach(([el,pos]) => { layout[idOf(el)] = {x:Math.round(pos.x),y:Math.round(pos.y)}; });
     try { localStorage.setItem(key(), JSON.stringify(layout)); } catch {}
   }
-  function positionFor(el) {
-    const layout = readLayout();
-    return layout[el.id || el.classList[0]] || {x:0,y:0};
-  }
-  function overlaps(a,b) {
-    return a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2;
-  }
+  function applyLayout() { targets().forEach(el => setPosition(el, positionFor(el))); }
   function setBackgroundPreference(enabled) {
     document.documentElement.classList.toggle('no-desktop-background', !enabled);
     try { localStorage.setItem('btc-clock-desktop-background', enabled ? '1' : '0'); } catch {}
@@ -391,9 +380,61 @@ function initCustomizationMode() {
   function setActive(value) {
     active = value;
     document.body.classList.toggle('customize-mode', active);
-    if (doneButton) doneButton.hidden = !active;
     targets().forEach(el => { el.tabIndex = active ? 0 : -1; });
     if (!active) closeSkinMenu();
+  }
+  function rectAt(rect, x, y) {
+    return {left:x, top:y, right:x+rect.width, bottom:y+rect.height, width:rect.width, height:rect.height};
+  }
+  function intersects(a,b) {
+    return a.left < b.right-3 && a.right > b.left+3 && a.top < b.bottom-3 && a.bottom > b.top+3;
+  }
+  function restorePreview(state) {
+    state.snapshots.forEach(({el,pos}) => setPosition(el,pos));
+    state.preview = null;
+  }
+  function previewPush(state, proposed) {
+    const draggedRect = rectAt(state.original, proposed.left, proposed.top);
+    const others = state.items.filter(item => item.el !== state.el);
+    const hit = others.filter(item => intersects(draggedRect, item.rect));
+    if (!hit.length) { if (state.preview) restorePreview(state); return null; }
+
+    // A same-size panel swaps with one panel. A two-cell panel can displace
+    // two smaller panels, which are previewed inside its vacated footprint.
+    let displaced = [];
+    if (hit.length === 1 && hit[0].rect.width <= state.original.width + 3 && hit[0].rect.height <= state.original.height + 3) {
+      displaced = hit;
+    } else {
+      const small = hit.filter(item => item.rect.width <= state.original.width + 3 && item.rect.height <= state.original.height + 3);
+      if (small.length >= 2) {
+        const pair = small.slice(0,2);
+        const horizontal = pair[0].rect.width + pair[1].rect.width <= state.original.width + 4 && Math.max(pair[0].rect.height,pair[1].rect.height) <= state.original.height + 4;
+        const vertical = pair[0].rect.height + pair[1].rect.height <= state.original.height + 4 && Math.max(pair[0].rect.width,pair[1].rect.width) <= state.original.width + 4;
+        if (horizontal || vertical) displaced = pair;
+      }
+    }
+    if (!displaced.length) { if (state.preview) restorePreview(state); return null; }
+
+    const signature = displaced.map(x=>idOf(x.el)).sort().join('|');
+    if (state.preview?.signature === signature) return state.preview;
+    if (state.preview) restorePreview(state);
+
+    const placements = [];
+    if (displaced.length === 1) {
+      const item = displaced[0];
+      placements.push({el:item.el, pos:{x:state.startPos.x + state.original.left - item.rect.left, y:state.startPos.y + state.original.top - item.rect.top}});
+    } else {
+      const sorted = [...displaced].sort((a,b)=>a.rect.top-b.rect.top || a.rect.left-b.rect.left);
+      const horizontal = sorted[0].rect.width + sorted[1].rect.width <= state.original.width + 4;
+      let cursorX = state.original.left, cursorY = state.original.top;
+      sorted.forEach(item => {
+        placements.push({el:item.el, pos:{x:item.pos.x + cursorX - item.rect.left, y:item.pos.y + cursorY - item.rect.top}});
+        if (horizontal) cursorX += item.rect.width; else cursorY += item.rect.height;
+      });
+    }
+    placements.forEach(({el,pos})=>setPosition(el,pos));
+    state.preview = {signature,placements};
+    return state.preview;
   }
 
   menuTrigger?.addEventListener('click', () => {
@@ -401,13 +442,8 @@ function initCustomizationMode() {
     if (menu) menu.hidden = !open;
     menuTrigger.setAttribute('aria-expanded', String(Boolean(open)));
   });
-  document.addEventListener('pointerdown', event => {
-    if (!event.target.closest('.skin-menu-wrap')) closeSkinMenu();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeSkinMenu();
-  });
-  doneButton?.addEventListener('click', () => setActive(false));
+  document.addEventListener('pointerdown', event => { if (!event.target.closest('.skin-menu-wrap')) closeSkinMenu(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkinMenu(); });
   resetButton?.addEventListener('click', () => {
     try { localStorage.removeItem(key()); } catch {}
     targets().forEach(el => { el.style.translate = '0px 0px'; });
@@ -419,89 +455,57 @@ function initCustomizationMode() {
   setBackgroundPreference(bg);
   backgroundToggle?.addEventListener('change', () => setBackgroundPreference(backgroundToggle.checked));
 
-  let drag = null;
   targets().forEach(el => {
     if (!el.id && el.classList.contains('fear-greed')) el.id = 'custom-fear-greed';
     const pin = document.createElement('button');
-    pin.type = 'button';
-    pin.className = 'panel-pin';
-    pin.setAttribute('aria-label', 'Edit dashboard layout');
+    pin.type = 'button'; pin.className = 'panel-pin';
+    pin.setAttribute('aria-label', 'Toggle layout editing');
     pin.setAttribute('title', 'Edit layout');
-    pin.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2c2.5-2.1 6.5-2.1 9 0l-1.1 1.4 1.5 5.2-3.1 2.1-1.1 7.7-.9 1.1-.9-1.1-1.1-7.7-3.1-2.1 1.5-5.2L7 4.2Z"/><path d="M7.3 5.6h9.4M9.2 12.2h5.6"/></svg>';
-    pin.addEventListener('click', event => {
-      event.stopPropagation();
-      setActive(!active);
-    });
+    // Side-profile pushpin silhouette, angled diagonally like the supplied reference.
+    pin.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-42 16 16)" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h12l-1.8 5 2.8 3v3H9v-3l2.8-3L10 4Z"/><path d="M16 15v13"/><path d="M13.8 4h4.4"/></g></svg>';
+    pin.addEventListener('click', event => { event.stopPropagation(); setActive(!active); });
     el.appendChild(pin);
 
     el.addEventListener('pointerdown', event => {
-      if (!active || event.button > 0) return;
-      if (event.target.closest('button,input,select,label')) return;
-      const start = positionFor(el);
-      drag = {el, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY, x:start.x, y:start.y, original:el.getBoundingClientRect(), moved:false};
+      if (!active || event.button > 0 || event.target.closest('.panel-pin')) return;
+      const pos = positionFor(el);
+      const original = el.getBoundingClientRect();
+      const items = targets().filter(other=>other!==el).map(other=>({el:other,rect:other.getBoundingClientRect(),pos:positionFor(other)}));
+      drag = {el,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,startPos:pos,original,items,snapshots:[{el,pos},...items.map(item=>({el:item.el,pos:item.pos}))],preview:null,moved:false};
       el.classList.add('custom-dragging');
       try { el.setPointerCapture(event.pointerId); } catch {}
       event.preventDefault();
     });
     el.addEventListener('pointermove', event => {
-      if (!drag || drag.el !== el || drag.pointerId !== event.pointerId) return;
-      const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
-      if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
-      el.style.translate = `${drag.x + dx}px ${drag.y + dy}px`;
+      if (!drag || drag.el!==el || drag.pointerId!==event.pointerId) return;
+      const dx=event.clientX-drag.startX, dy=event.clientY-drag.startY;
+      if (Math.abs(dx)+Math.abs(dy)>4) drag.moved=true;
+      const left=drag.original.left+dx, top=drag.original.top+dy;
+      setPosition(el,{x:drag.startPos.x+dx,y:drag.startPos.y+dy});
+      previewPush(drag,{left,top});
     });
     const finish = event => {
-      if (!drag || drag.el !== el || (event && drag.pointerId !== event.pointerId)) return;
-      const state = drag;
-      const current = el.getBoundingClientRect();
-      const shellRect = shell.getBoundingClientRect();
-      const others = targets().filter(other => other !== el);
-      const centerX = current.left + current.width / 2;
-      const centerY = current.top + current.height / 2;
-      const target = state.moved ? others.find(other => {
-        const r = other.getBoundingClientRect();
-        return centerX >= r.left && centerX <= r.right && centerY >= r.top && centerY <= r.bottom;
-      }) : null;
-      const inside = current.left >= shellRect.left + 2 && current.right <= shellRect.right - 2 && current.top >= shellRect.top + 2 && current.bottom <= shellRect.bottom - 2;
-
-      if (target) {
-        // iOS-style reordering: the panel under the dragged panel moves into
-        // the dragged panel's former slot. Both panels keep their exact size.
-        const targetRect = target.getBoundingClientRect();
-        const targetPos = positionFor(target);
-        const draggedX = state.x + (targetRect.left - state.original.left);
-        const draggedY = state.y + (targetRect.top - state.original.top);
-        const pushedX = targetPos.x + (state.original.left - targetRect.left);
-        const pushedY = targetPos.y + (state.original.top - targetRect.top);
-        const draggedRect = {left:targetRect.left, top:targetRect.top, right:targetRect.left + state.original.width, bottom:targetRect.top + state.original.height};
-        const pushedRect = {left:state.original.left, top:state.original.top, right:state.original.left + targetRect.width, bottom:state.original.top + targetRect.height};
-        const within = r => r.left >= shellRect.left + 2 && r.top >= shellRect.top + 2 && r.right <= shellRect.right - 2 && r.bottom <= shellRect.bottom - 2;
-        const remaining = others.filter(other => other !== target);
-        const clear = r => remaining.every(other => !overlaps(r, other.getBoundingClientRect()));
-        if (within(draggedRect) && within(pushedRect) && clear(draggedRect) && clear(pushedRect)) {
-          el.style.translate = `${draggedX}px ${draggedY}px`;
-          target.style.translate = `${pushedX}px ${pushedY}px`;
-          savePosition(el, draggedX, draggedY);
-          savePosition(target, pushedX, pushedY);
-        } else {
-          el.style.translate = `${state.x}px ${state.y}px`;
-        }
-      } else if (inside && !others.some(other => overlaps(current, other.getBoundingClientRect()))) {
-        const x = state.x + (current.left - state.original.left);
-        const y = state.y + (current.top - state.original.top);
-        el.style.translate = `${x}px ${y}px`;
-        savePosition(el, x, y);
+      if (!drag || drag.el!==el || (event && drag.pointerId!==event.pointerId)) return;
+      const state=drag;
+      const shell=document.querySelector('.clock-shell').getBoundingClientRect();
+      const r=el.getBoundingClientRect();
+      const inside=r.left>=shell.left+2 && r.top>=shell.top+2 && r.right<=shell.right-2 && r.bottom<=shell.bottom-2;
+      if (!inside || (!state.preview && state.items.some(item=>intersects(r,item.rect)))) {
+        state.snapshots.forEach(({el,pos})=>setPosition(el,pos));
       } else {
-        el.style.translate = `${state.x}px ${state.y}px`;
+        const entries=[{el,pos:{x:state.startPos.x+(r.left-state.original.left),y:state.startPos.y+(r.top-state.original.top)}}];
+        if (state.preview) entries.push(...state.preview.placements);
+        savePositions(entries);
       }
       el.classList.remove('custom-dragging');
-      drag = null;
+      drag=null;
     };
-    el.addEventListener('pointerup', finish);
-    el.addEventListener('pointercancel', finish);
+    el.addEventListener('pointerup',finish);
+    el.addEventListener('pointercancel',finish);
   });
   applyLayout();
-  window.addEventListener('orientationchange', () => setTimeout(applyLayout, 180));
-  window.addEventListener('resize', () => { if (!drag) applyLayout(); });
+  window.addEventListener('orientationchange',()=>setTimeout(applyLayout,180));
+  window.addEventListener('resize',()=>{if(!drag)applyLayout();});
 }
 
 initSkinSelector();

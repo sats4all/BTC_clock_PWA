@@ -112,3 +112,11 @@ Mempool Fee spacing and numeral parity correction (2026-12-22, cache 19): replac
 - Dragging a panel onto another panel now swaps their positions, moving the target panel into the dragged panel’s previous slot, while preserving both panel dimensions.
 - All customization menu labels and accessibility descriptions are in English.
 - Service worker cache version: `btc-clock-pwa-2026-12-25-customization-14`.
+
+
+## Release 15 – live layout editing
+- Updated asset/cache version to `btc-clock-pwa-2026-12-25-customization-15`.
+- Layout editing is toggled by tapping the angled outline pushpin; tap again to exit.
+- Removed the in-menu Done control.
+- During dragging, an overlapping same-size panel previews a live position swap. A larger panel can preview two smaller panels moving into its vacated footprint when their measured dimensions fit.
+- The layout remains independently stored for portrait and landscape; desktop background preference remains shared.
