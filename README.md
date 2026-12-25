@@ -1,9 +1,9 @@
-BTC Clock PWA – Release 57
+BTC Clock PWA – Release 58
 
-Maintenance release based on the approved Release 56 reference.
+Maintenance release based on Release 57.
 
-Changes: defensive 10-second timeout for external HTTP data requests (mempool.space and Fear & Greed), with timeout cleanup after each request. Existing request error handling and periodic retry cadence are preserved.
+Change: the MENU dropdown now stays open after skin selection and after Background ON/OFF changes. Background Blur can be adjusted repeatedly while the menu remains open. The menu closes only when the user clicks outside it, presses Escape, or selects Restore Default. The brief switch-thumb feedback animation remains, but no longer closes the menu.
 
-The approved layout, skins, menu interactions, Background switch, blur control, screw-head treatment, and Customization Mode behavior are intentionally unchanged.
+All unrelated layout, skins, visual styling, data handling, and Customization Mode behavior are preserved.
 
-Service worker/cache version: btc-clock-pwa-2026-12-25-maintenance-audit-57
+Service worker/cache version: btc-clock-pwa-2026-12-25-menu-persistence-58

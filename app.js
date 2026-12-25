@@ -202,7 +202,6 @@ function initSkinSelector() {
   document.querySelectorAll("[data-skin-choice]").forEach(button => {
     button.addEventListener("click", () => {
       applySkin(button.dataset.skinChoice, true);
-      closeSkinMenu();
     });
   });
 }
@@ -620,20 +619,19 @@ function initCustomizationMode() {
   try { bg = localStorage.getItem('btc-clock-desktop-background') !== '0'; } catch {}
   if (backgroundToggle) backgroundToggle.checked = bg;
   setBackgroundPreference(bg);
-  let backgroundMenuCloseTimer = null;
+  let backgroundSwitchFeedbackTimer = null;
   backgroundToggle?.addEventListener('change', () => {
     const enabled = backgroundToggle.checked;
-    // Apply the visual and persisted state immediately on the native change
-    // event; the menu remains open briefly so the thumb movement is visible.
+    // Apply and persist immediately. Keep the menu open so users can continue
+    // adjusting related appearance settings without reopening it.
     setBackgroundPreference(enabled);
     setBackgroundBlurAvailability(enabled);
     const controlGroup = $('background-control-group');
     controlGroup?.classList.add('is-changing');
-    if (backgroundMenuCloseTimer !== null) clearTimeout(backgroundMenuCloseTimer);
-    backgroundMenuCloseTimer = setTimeout(() => {
+    if (backgroundSwitchFeedbackTimer !== null) clearTimeout(backgroundSwitchFeedbackTimer);
+    backgroundSwitchFeedbackTimer = setTimeout(() => {
       controlGroup?.classList.remove('is-changing');
-      closeSkinMenu();
-      backgroundMenuCloseTimer = null;
+      backgroundSwitchFeedbackTimer = null;
     }, 560);
   });
 
