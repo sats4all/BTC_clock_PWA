@@ -350,8 +350,6 @@ function initCustomizationMode() {
   const menuTrigger = $('skin-menu-trigger');
   const backgroundToggle = $('background-toggle');
   const resetButton = $('customize-reset');
-  const undoButton = $('customize-undo');
-  const undoStacks = {portrait:[],landscape:[]};
   const grid = document.querySelector('.data-grid');
   const orientation = () => matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait';
   // Bitcoin Price and Fear & Greed are fixed anchors. In landscape, Mempool
@@ -545,13 +543,6 @@ function initCustomizationMode() {
   });
   document.addEventListener('pointerdown', event => { if (!event.target.closest('.skin-menu-wrap')) closeSkinMenu(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkinMenu(); });
-  undoButton?.addEventListener('click', () => {
-    const stack=undoStacks[orientation()];
-    const previous=stack.pop();
-    if(!previous)return;
-    saveGridLayout(previous);
-    applyLayout();
-  });
   resetButton?.addEventListener('click', () => {
     try { localStorage.removeItem(key()); } catch {}
     applyLayout();
@@ -608,9 +599,6 @@ function initCustomizationMode() {
       const state=drag;
       if(event?.type==='pointercancel') restoreLayout(state.startLayout);
       else if(state.preview){
-        const stack=undoStacks[orientation()];
-        stack.push({...state.startLayout});
-        if(stack.length>20)stack.shift();
         restoreLayout(state.preview);saveGridLayout(state.preview);
       }
       else restoreLayout(state.startLayout);

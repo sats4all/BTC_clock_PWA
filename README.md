@@ -1,4 +1,4 @@
-# BTC Clock PWA — Release 19
+# BTC Clock PWA — Release 20
 
 ## Customization Mode: constrained fixed-grid layout
 - Bitcoin Price is permanently fixed in its original full-width position.
@@ -9,7 +9,7 @@
 - No extra rows or free-form canvas are created. All cards snap to exact grid anchors.
 - Live reflow is previewed while dragging; invalid previews revert on release. Pointer cancellation restores the starting layout.
 - Portrait and landscape positions remain independently stored. Restore Default Layout clears only the current orientation.
-- Undo Last Move remains available (up to 20 successful moves per orientation).
+- Undo Last Move is removed. Restore Default Layout remains and clears only the current orientation.
 - Desktop background preference remains global across portrait and landscape.
 
 ## Validation
@@ -17,3 +17,5 @@
 - Fixed-grid geometry and reserved regions checked for portrait and landscape.
 - ZIP integrity checked after packaging.
 - Real-device touch/browser interaction still requires user testing.
+
+- Diagonal pin controls are visible on movable cards in normal mode. Tapping any pin toggles Customization Mode for all movable cards. In landscape, Mempool Fee remains fixed and has no pin because no valid tall-card slot exists in the approved grid.
