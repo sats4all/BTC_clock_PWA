@@ -555,7 +555,13 @@ function initCustomizationMode() {
   document.addEventListener('pointerdown', event => { if (!event.target.closest('.skin-menu-wrap')) closeSkinMenu(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkinMenu(); });
   resetButton?.addEventListener('click', () => {
-    try { localStorage.removeItem(key()); } catch {}
+    // Restore the approved baseline in both independent orientations. This
+    // prevents a previously saved portrait or landscape arrangement from
+    // unexpectedly reappearing after the device is rotated.
+    try {
+      localStorage.removeItem('btc-clock-grid-layout-v2-portrait');
+      localStorage.removeItem('btc-clock-grid-layout-v2-landscape');
+    } catch {}
     // Restoring defaults also exits Customization Mode so every card stops
     // jiggling immediately. setActive(false) reapplies the authored layout.
     setActive(false);
