@@ -579,7 +579,7 @@ function initCustomizationMode() {
     const open = menu?.hidden;
     if (menu) menu.hidden = !open;
     menuTrigger.setAttribute('aria-expanded', String(Boolean(open)));
-    if (open) requestAnimationFrame(positionBackgroundBlurValue);
+    if (open) requestAnimationFrame(() => requestAnimationFrame(positionBackgroundBlurValue));
   });
   document.addEventListener('pointerdown', event => { if (!event.target.closest('.skin-menu-wrap')) closeSkinMenu(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkinMenu(); });
@@ -602,9 +602,17 @@ function initCustomizationMode() {
   try { bg = localStorage.getItem('btc-clock-desktop-background') !== '0'; } catch {}
   if (backgroundToggle) backgroundToggle.checked = bg;
   setBackgroundPreference(bg);
+  let backgroundMenuCloseTimer = null;
   backgroundToggle?.addEventListener('change', () => {
     setBackgroundPreference(backgroundToggle.checked);
-    closeSkinMenu();
+    const controlGroup = $('background-control-group');
+    controlGroup?.classList.add('is-changing');
+    if (backgroundMenuCloseTimer !== null) clearTimeout(backgroundMenuCloseTimer);
+    backgroundMenuCloseTimer = setTimeout(() => {
+      controlGroup?.classList.remove('is-changing');
+      closeSkinMenu();
+      backgroundMenuCloseTimer = null;
+    }, 560);
   });
 
   // Desktop background blur is independent from the dashboard and persists
@@ -618,7 +626,11 @@ function initCustomizationMode() {
     const range = max - min || 1;
     const ratio = Math.min(1, Math.max(0, (Number(blurControl.value) - min) / range));
     const thumbWidth = 3;
-    const x = thumbWidth / 2 + ratio * Math.max(0, blurControl.clientWidth - thumbWidth);
+    const controlRect = blurControl.getBoundingClientRect();
+    const valueContainer = blurControl.parentElement;
+    const containerRect = valueContainer?.getBoundingClientRect();
+    const inputOffset = containerRect ? controlRect.left - containerRect.left : 0;
+    const x = inputOffset + thumbWidth / 2 + ratio * Math.max(0, controlRect.width - thumbWidth);
     blurControl.style.setProperty('--blur-thumb-x', `${x}px`);
   }
   function setBackgroundBlur(value, persist = true) {
