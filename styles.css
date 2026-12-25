@@ -1343,22 +1343,22 @@ html.no-desktop-background body::before{background-image:none!important;opacity:
 .skin-menu-trigger{display:flex;align-items:center;gap:6px;max-width:160px;padding:5px 7px;border:1px solid var(--skin-menu-border,#66503a);border-radius:5px;background:#11100e;color:var(--skin-menu-text,#e3c18f);font:600 8px "IBM Plex Mono",monospace;white-space:nowrap;cursor:pointer}
 .skin-menu-label{font-size:7px;letter-spacing:.12em;color:inherit}
 .skin-menu-chevron{font-size:10px;margin-left:2px}
-.skin-menu{position:absolute;top:calc(100% + 7px);right:0;width:min(230px,calc(100vw - 28px));padding:9px;border:1px solid var(--skin-menu-border,#66503a);border-radius:7px;background:#100f0df5;box-shadow:0 12px 30px #000d;z-index:100;backdrop-filter:blur(12px)}
+.skin-menu{position:absolute;top:calc(100% + 7px);right:0;width:min(230px,calc(100vw - 28px));padding:9px;border:1px solid var(--skin-menu-border,#66503a);border-radius:7px;background:var(--skin-menu-surface,#17130ff5);box-shadow:0 12px 30px #000d;z-index:100;backdrop-filter:blur(12px)}
 .skin-menu[hidden]{display:none}
 .skin-menu-heading{padding:4px 7px 6px;color:var(--muted);font-size:7px;font-weight:600;letter-spacing:.13em}
 .skin-option{display:block;width:100%;padding:8px 7px;border:0;border-radius:4px;background:transparent;color:var(--skin-menu-text,#e3c18f);font:500 9px "IBM Plex Mono",monospace;text-align:left;cursor:pointer}
 .skin-option:hover,.skin-option:focus-visible,.skin-option.is-selected{background:#ffffff12;outline:none}
 .skin-option.is-selected:after{content:"✓";float:right;color:var(--skin-accent,var(--amber))}
-.skin-menu-divider{height:1px;margin:8px 2px;background:#80613d77}
+.skin-menu-divider{height:1px;margin:8px 2px;background:var(--skin-menu-border,#66503a);opacity:.9}
 .skin-menu-background{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 7px;color:var(--skin-menu-text,#e3c18f);font-size:8px;cursor:pointer}
-.skin-menu-background input{accent-color:var(--skin-accent,var(--amber));margin:0}.background-state{margin-left:auto;color:var(--skin-accent,var(--amber));font-size:7px;letter-spacing:.08em}
+.background-state{margin-left:auto;color:var(--skin-accent,var(--amber));font-size:7px;letter-spacing:.08em}.background-switch{position:relative;display:inline-flex;width:28px;height:16px;flex:0 0 28px}.background-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}.background-switch-track{position:absolute;inset:0;border:1px solid var(--skin-menu-border,#66503a);border-radius:99px;background:#292522;transition:background .18s,border-color .18s}.background-switch-track:after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#92877a;transition:transform .18s,background .18s}.background-switch input:checked + .background-switch-track{background:color-mix(in srgb,var(--skin-accent,var(--amber)) 28%,#171717);border-color:var(--skin-accent,var(--amber))}.background-switch input:checked + .background-switch-track:after{transform:translateX(12px);background:var(--skin-accent,var(--amber));box-shadow:0 0 7px color-mix(in srgb,var(--skin-accent,var(--amber)) 55%,transparent)}.background-switch input:focus-visible + .background-switch-track{outline:2px solid var(--skin-accent,var(--amber));outline-offset:3px}
 .skin-menu-reset{margin-top:5px;border-top:0;border-radius:0;padding-top:8px}
 .skin-menu-done{color:var(--skin-accent,var(--amber))}
-body[data-skin="miami"] .skin-menu-trigger,body[data-skin="miami"] .skin-menu{--skin-menu-border:#315c75;--skin-menu-text:#ff91d2}
-body[data-skin="matrix"] .skin-menu-trigger,body[data-skin="matrix"] .skin-menu{--skin-menu-border:#367a4b;--skin-menu-text:#83f5a0}
-body[data-skin="nixie"] .skin-menu-trigger,body[data-skin="nixie"] .skin-menu{--skin-menu-border:#75401f;--skin-menu-text:#ed7950}
+body[data-skin="miami"] .skin-menu-trigger,body[data-skin="miami"] .skin-menu{--skin-menu-border:#315c75;--skin-menu-text:#ff91d2;--skin-menu-surface:linear-gradient(145deg,#17243af5,#171126f5)}
+body[data-skin="matrix"] .skin-menu-trigger,body[data-skin="matrix"] .skin-menu{--skin-menu-border:#367a4b;--skin-menu-text:#83f5a0;--skin-menu-surface:linear-gradient(145deg,#0d2114f5,#08150df5)}
+body[data-skin="nixie"] .skin-menu-trigger,body[data-skin="nixie"] .skin-menu{--skin-menu-border:#75401f;--skin-menu-text:#ed7950;--skin-menu-surface:linear-gradient(145deg,#25170ff5,#17100cf5)}
 /* Original skin: dropdown menu choices use the same amber-yellow as the Miami choices use pink. Headings remain muted. */
-body[data-skin="original"] .skin-menu,body[data-skin="original"] .skin-menu-trigger{--skin-menu-text:#ffb34f}
+body[data-skin="original"] .skin-menu,body[data-skin="original"] .skin-menu-trigger{--skin-menu-text:#ffb34f;--skin-menu-surface:linear-gradient(145deg,#21190ff5,#15110cf5)}
 
 /* Original skin: the menu chevron uses the approved amber-yellow accent. */
 body[data-skin="original"] .skin-menu-trigger .skin-menu-chevron{

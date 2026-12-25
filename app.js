@@ -490,6 +490,8 @@ function initCustomizationMode() {
     document.documentElement.classList.toggle('no-desktop-background', !enabled);
     const stateLabel = $('background-state');
     if (stateLabel) stateLabel.textContent = enabled ? 'ON' : 'OFF';
+    const switchControl = $('background-toggle');
+    if (switchControl) switchControl.setAttribute('aria-checked', String(enabled));
     try { localStorage.setItem('btc-clock-desktop-background', enabled ? '1' : '0'); } catch {}
   }
   function setActive(value) {

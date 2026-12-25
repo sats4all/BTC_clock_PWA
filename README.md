@@ -6,3 +6,10 @@ BTC Clock PWA – Release 24
 
 
 Menu refinement: unified MENU dropdown with SKIN and LAYOUT sections; Customize Layout, desktop-only Background ON/OFF (default ON), and Restore Default Layout last. Menu selections close the dropdown automatically.
+
+
+Release 30 – menu visual polish
+- Dropdown divider now matches the active skin border color.
+- Dropdown surface receives a subtle active-skin tint on mobile and desktop.
+- Desktop Background control uses a compact accessible toggle switch instead of a checkbox.
+- Service worker cache version updated to release 30.
