@@ -361,20 +361,15 @@ function initCustomizationMode() {
   // In landscape the Mempool card occupies the only existing 1x2 slot.
   // It remains fixed there; all four 1x1 cards are movable.
   const boardTargets = () => allMetricTargets().filter(el => !(orientation() === 'landscape' && el.id === 'mempool-panel'));
-  // The approved default positions are authored constants, not measurements
-  // taken from Safari's first responsive paint. v3 intentionally discards v2
-  // coordinates because they may have been saved against a transient layout.
-  const key = () => `btc-clock-grid-layout-v3-${orientation()}`;
-  try {
-    localStorage.removeItem('btc-clock-grid-layout-v2-portrait');
-    localStorage.removeItem('btc-clock-grid-layout-v2-landscape');
-  } catch {}
+  // v2 deliberately starts from the approved baseline instead of reusing
+  // v1 pixel-translated layouts, which could persist off-grid positions.
+  const key = () => `btc-clock-grid-layout-v2-${orientation()}`;
   let active = false;
   let drag = null;
   let geometry = null;
 
   function readMap(storageKey) {
-    try { return JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { return null; }
+    try { return JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch { return {}; }
   }
   function writeMap(storageKey, value) {
     try { localStorage.setItem(storageKey, JSON.stringify(value)); } catch {}
@@ -384,7 +379,7 @@ function initCustomizationMode() {
     el.style.gridArea = '';
     el.style.gridColumn = '';
     el.style.gridRow = '';
-    el.style.translate = '';
+    el.style.translate = '0px 0px';
   }
   function dimensions() {
     const landscape = orientation() === 'landscape';
@@ -401,26 +396,18 @@ function initCustomizationMode() {
     return {cols, rows:landscape ? 2 : 4, gap, rowGap, cellW, cellH, scale, rect};
   }
   function measureBase() {
-    // Clear only our inline grid overrides, then use the fixed CSS-authored map.
+    // Restore the authored CSS grid areas before measuring the immutable baseline.
     allMetricTargets().forEach(clearInlinePlacement);
     void grid.offsetHeight;
     const d = dimensions();
-    const positions = orientation() === 'landscape' ? {
-      'block-height-panel':{col:0,row:1},
-      'last-block-panel':{col:1,row:1},
-      'halving-panel':{col:2,row:1},
-      'hashrate-panel':{col:3,row:1}
-    } : {
-      'block-height-panel':{col:0,row:1},
-      'hashrate-panel':{col:1,row:1},
-      'last-block-panel':{col:0,row:2},
-      'mempool-panel':{col:1,row:2},
-      'halving-panel':{col:0,row:3}
-    };
-    const items = boardTargets().map(el => ({
-      el, id:idOf(el), base:{...positions[idOf(el)]},
-      w:1, h:idOf(el)==='mempool-panel' && orientation()==='portrait' ? 2 : 1
-    })).filter(item => item.base.col !== undefined);
+    const items = boardTargets().map(el => {
+      const r = el.getBoundingClientRect();
+      const col = Math.round((r.left - d.rect.left) / (d.cellW + d.gap));
+      const row = Math.round((r.top - d.rect.top) / (d.cellH + d.rowGap));
+      const w = Math.max(1, Math.round((r.width + d.gap) / (d.cellW + d.gap)));
+      const h = Math.max(1, Math.round((r.height + d.rowGap) / (d.cellH + d.rowGap)));
+      return {el, id:idOf(el), base:{col,row}, w, h};
+    });
     geometry = {...d, items, byId:new Map(items.map(item => [item.id,item]))};
     return geometry;
   }
@@ -446,38 +433,15 @@ function initCustomizationMode() {
     }
     return true;
   }
-  function baseLayoutIsValid() {
-    if (!geometry || !geometry.items.length || geometry.cellW <= 0 || geometry.cellH <= 0) return false;
-    const occupied = fixedObstacles();
-    for (const item of geometry.items) {
-      if (!fits(item, item.base) || occupied.some(o => overlaps(item, item.base, o.item, o.pos))) return false;
-      occupied.push({item, pos:item.base});
-    }
-    return true;
-  }
-  function storedLayout() {
-    const saved = readMap(key());
-    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return null;
-    const expectedIds = geometry.items.map(item => item.id);
-    const complete = expectedIds.every(id => saved[id] &&
-      Number.isInteger(saved[id].col) && Number.isInteger(saved[id].row)) &&
-      Object.keys(saved).length === expectedIds.length;
-    if (!complete) {
-      try { localStorage.removeItem(key()); } catch {}
-      return null;
-    }
-    const result = {};
-    geometry.items.forEach(item => { result[item.id] = {col:saved[item.id].col,row:saved[item.id].row}; });
-    if (!baseLayoutIsValid() || !layoutIsValid(result)) {
-      try { localStorage.removeItem(key()); } catch {}
-      return null;
-    }
-    return result;
-  }
   function currentLayout() {
-    const saved = storedLayout();
+    const saved = readMap(key());
     const result = {};
-    geometry.items.forEach(item => { result[item.id] = saved ? {...saved[item.id]} : {...item.base}; });
+    geometry.items.forEach(item => {
+      const pos = saved[item.id];
+      result[item.id] = pos && Number.isInteger(pos.col) && Number.isInteger(pos.row)
+        ? {col:pos.col,row:pos.row} : {...item.base};
+    });
+    if (!layoutIsValid(result)) geometry.items.forEach(item => { result[item.id] = {...item.base}; });
     return result;
   }
   function setGridPosition(item, pos) {
@@ -514,9 +478,8 @@ function initCustomizationMode() {
     measureBase();
     $('mempool-panel')?.classList.toggle('customization-locked', orientation() === 'landscape');
     allMetricTargets().forEach(el => { el.tabIndex = active && boardTargets().includes(el) ? 0 : -1; });
-    const layout = storedLayout();
-    if (layout) geometry.items.forEach(item => setGridPosition(item, layout[item.id]));
-    else allMetricTargets().forEach(clearInlinePlacement);
+    const layout = currentLayout();
+    geometry.items.forEach(item => setGridPosition(item, layout[item.id]));
   }
   function saveGridLayout(layout) {
     const clean = {};
@@ -536,7 +499,7 @@ function initCustomizationMode() {
     document.body.classList.toggle('customize-mode', active);
     allMetricTargets().forEach(el => { el.tabIndex = active && boardTargets().includes(el) ? 0 : -1; });
     if (!active) closeSkinMenu();
-    if (geometry && layoutInitialized) applyLayout();
+    if (geometry) applyLayout();
   }
   function candidates(item, occupied, preferred) {
     const result = [];
@@ -598,8 +561,6 @@ function initCustomizationMode() {
     // prevents a previously saved portrait or landscape arrangement from
     // unexpectedly reappearing after the device is rotated.
     try {
-      localStorage.removeItem('btc-clock-grid-layout-v3-portrait');
-      localStorage.removeItem('btc-clock-grid-layout-v3-landscape');
       localStorage.removeItem('btc-clock-grid-layout-v2-portrait');
       localStorage.removeItem('btc-clock-grid-layout-v2-landscape');
     } catch {}
@@ -687,23 +648,10 @@ function initCustomizationMode() {
     el.addEventListener('pointercancel',finish);
   });
 
-  // Bitcoin Price and Fear & Greed remain fixed anchors. The authored CSS is
-  // already the default layout, so do not measure/rewrite it on normal startup.
-  // Validate saved custom coordinates once after the first paint only.
-  let layoutInitialized = false;
-  requestAnimationFrame(() => {
-    measureBase();
-    const saved = storedLayout();
-    if (saved) geometry.items.forEach(item => setGridPosition(item, saved[item.id]));
-    layoutInitialized = true;
-  });
-  window.addEventListener('orientationchange',() => setTimeout(() => {
-    if (!drag && layoutInitialized) applyLayout();
-  },180));
-  window.addEventListener('resize',() => {
-    if (!drag && layoutInitialized) requestAnimationFrame(applyLayout);
-  });
-
+  // Bitcoin Price and Fear & Greed remain fixed anchors.
+  applyLayout();
+  window.addEventListener('orientationchange',() => setTimeout(() => { if (!drag) applyLayout(); },220));
+  window.addEventListener('resize',() => { if (!drag) applyLayout(); });
 }
 
 initSkinSelector();
@@ -761,15 +709,11 @@ if ("serviceWorker" in navigator) {
       await registration.update();
 
       // Also check again when the user returns to the installed PWA.
-      const checkForAppUpdate = () => {
-        if (document.visibilityState === "visible") registration.update().catch(() => {});
-      };
-      document.addEventListener("visibilitychange", checkForAppUpdate);
-      window.addEventListener("focus", checkForAppUpdate);
-      window.addEventListener("pageshow", checkForAppUpdate);
-      // Check periodically while the page is open; this downloads a new worker
-      // only when its script has changed. It does not reload for unchanged builds.
-      window.setInterval(checkForAppUpdate, 5 * 60 * 1000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          registration.update().catch(() => {});
+        }
+      });
     } catch {
       // The app remains usable if service-worker updates are unavailable.
     }
