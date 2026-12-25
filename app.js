@@ -579,6 +579,7 @@ function initCustomizationMode() {
     const open = menu?.hidden;
     if (menu) menu.hidden = !open;
     menuTrigger.setAttribute('aria-expanded', String(Boolean(open)));
+    if (open) requestAnimationFrame(positionBackgroundBlurValue);
   });
   document.addEventListener('pointerdown', event => { if (!event.target.closest('.skin-menu-wrap')) closeSkinMenu(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkinMenu(); });
@@ -610,12 +611,23 @@ function initCustomizationMode() {
   // locally across browser/PWA restarts. Mobile never receives this setting.
   const blurControl = $('background-blur');
   const blurValue = $('background-blur-value');
+  function positionBackgroundBlurValue() {
+    if (!blurControl || !blurValue) return;
+    const min = Number(blurControl.min) || 0;
+    const max = Number(blurControl.max) || 100;
+    const range = max - min || 1;
+    const ratio = Math.min(1, Math.max(0, (Number(blurControl.value) - min) / range));
+    const thumbWidth = 3;
+    const x = thumbWidth / 2 + ratio * Math.max(0, blurControl.clientWidth - thumbWidth);
+    blurControl.style.setProperty('--blur-thumb-x', `${x}px`);
+  }
   function setBackgroundBlur(value, persist = true) {
     const parsed = Number(value);
     const safeValue = Number.isFinite(parsed) ? Math.min(6, Math.max(0, Math.round(parsed * 2) / 2)) : 0;
     document.documentElement.style.setProperty('--desktop-bg-blur', `${safeValue}px`);
     if (blurControl) blurControl.value = String(safeValue);
-    if (blurValue) blurValue.textContent = `${safeValue} px`;
+    if (blurValue) blurValue.textContent = String(safeValue);
+    positionBackgroundBlurValue();
     if (persist) {
       try { localStorage.setItem('btc-clock-desktop-background-blur', String(safeValue)); } catch {}
     }
@@ -627,6 +639,8 @@ function initCustomizationMode() {
   } catch {}
   setBackgroundBlur(savedBlur, false);
   blurControl?.addEventListener('input', () => setBackgroundBlur(blurControl.value));
+  window.addEventListener('resize', positionBackgroundBlurValue, { passive:true });
+  requestAnimationFrame(positionBackgroundBlurValue);
 
   function addPin(el) {
     if (!el || el.querySelector('.panel-pin')) return;
@@ -637,9 +651,22 @@ function initCustomizationMode() {
     pin.addEventListener('click', event => { event.stopPropagation(); setActive(!active); });
     el.appendChild(pin);
   }
-  allMetricTargets().forEach(addPin);
+  // Mempool is movable in portrait, but occupies a fixed two-row slot in
+  // landscape. Keep its pin absent whenever that landscape constraint applies,
+  // including the default layout where no saved map exists.
+  function syncMempoolPin() {
+    const mempool = $('mempool-panel');
+    if (!mempool) return;
+    const locked = orientation() === 'landscape';
+    mempool.classList.toggle('customization-locked', locked);
+    const pin = mempool.querySelector('.panel-pin');
+    if (locked) pin?.remove();
+    else if (!pin) addPin(mempool);
+  }
+  allMetricTargets().filter(el => el.id !== 'mempool-panel').forEach(addPin);
+  syncMempoolPin();
 
-  boardTargets().forEach(el => {
+  allMetricTargets().forEach(el => {
     // Capture on the card itself so nested fee/value elements cannot swallow
     // the initial pointerdown. This is especially important for the tall
     // Mempool Fee card, whose content fills most of its surface.
@@ -701,8 +728,14 @@ function initCustomizationMode() {
   // layout, the browser keeps the untouched authored CSS positions.
   const savedForCurrentOrientation = readMap(key());
   if (savedForCurrentOrientation && Object.keys(savedForCurrentOrientation).length) applyLayout();
-  window.addEventListener('orientationchange',() => setTimeout(() => { if (!drag) applyLayout(); },220));
-  window.addEventListener('resize',() => { if (!drag) applyLayout(); });
+  window.addEventListener('orientationchange',() => setTimeout(() => {
+    syncMempoolPin();
+    if (!drag) applyLayout();
+  },220));
+  window.addEventListener('resize',() => {
+    syncMempoolPin();
+    if (!drag) applyLayout();
+  });
 }
 
 initSkinSelector();
