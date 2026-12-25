@@ -1310,17 +1310,25 @@ body[data-skin="matrix"] .skin-control select {
 .customize-hint,.background-toggle{font-size:7px;letter-spacing:.07em;color:var(--muted);white-space:nowrap}
 .background-toggle{display:flex;align-items:center;gap:4px}
 .background-toggle input{accent-color:#d28d3d;margin:0}
-.customize-mode .price-panel,.customize-mode .data-cell,.customize-mode .fear-greed{
-  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:translate
-}
-.customize-mode .price-panel:active,.customize-mode .data-cell:active,.customize-mode .fear-greed:active{cursor:grabbing}
-.customize-mode .price-panel,.customize-mode .data-cell,.customize-mode .fear-greed{
-  animation:customize-jiggle .22s ease-in-out infinite alternate
-}
-@keyframes customize-jiggle{from{rotate:-.22deg}to{rotate:.22deg}}
-.customize-mode .price-panel.custom-dragging,.customize-mode .data-cell.custom-dragging,.customize-mode .fear-greed.custom-dragging{
-  animation:none;z-index:20;cursor:grabbing;filter:brightness(1.12);outline:1px dashed #e2a04b;outline-offset:3px
-}
+/* Only movable metric cards participate in Customization Mode. */
+.panel-pin{display:none;position:absolute;top:5px;right:5px;z-index:25;width:25px;height:25px;padding:2px;border:0;border-radius:0;background:transparent;color:var(--skin-accent,var(--amber));cursor:pointer;touch-action:manipulation}
+.panel-pin svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #000)}
+.customize-mode .panel-pin{display:grid;place-items:center}
+.customize-mode .data-cell{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:translate;animation:customize-jiggle .16s ease-in-out infinite alternate}
+.customize-mode .data-cell:active{cursor:grabbing}
+@keyframes customize-jiggle{from{rotate:-.48deg}to{rotate:.48deg}}
+.customize-mode .data-cell{transition:translate .24s cubic-bezier(.2,.8,.2,1),filter .16s ease,outline-color .16s ease}
+.customize-mode .data-cell.custom-dragging{animation:none!important;z-index:40;cursor:grabbing;filter:brightness(1.16);outline:1px dashed var(--skin-accent,var(--amber));outline-offset:4px;transition:none!important}
+.customize-mode .custom-drop-invalid{filter:saturate(.55) brightness(.85);outline:1px dashed #d66b55;outline-offset:4px}
+@media(max-width:520px){.skin-menu-trigger{gap:4px;padding:5px 5px;font-size:7px}.skin-menu{right:-2px}}
+.skin-menu-wrap{grid-area:skin;justify-self:end}
+.fear-greed{position:relative}
+.panel-pin{display:none;place-items:center;opacity:.72;transition:opacity .15s ease}
+.panel-pin:hover,.panel-pin:focus-visible,.customize-mode .panel-pin{opacity:1}
+html:not(.desktop-device) .skin-menu-background{display:none}
+/* Preserve the approved header arrangement: skin selector upper-right, LIVE NETWORK left below the brand. */
+.topline .header-actions{display:contents}
+
 html.no-desktop-background body::before{background-image:none!important;opacity:0!important}
 @media(max-width:520px){
  .topline{gap:6px}.header-actions{gap:6px}.customize-toggle{padding:6px 6px;font-size:7px}.skin-control{gap:3px}
@@ -1348,37 +1356,6 @@ body[data-skin="miami"] .skin-menu-trigger,body[data-skin="miami"] .skin-menu{--
 body[data-skin="matrix"] .skin-menu-trigger,body[data-skin="matrix"] .skin-menu{--skin-menu-border:#367a4b;--skin-menu-text:#83f5a0}
 body[data-skin="nixie"] .skin-menu-trigger,body[data-skin="nixie"] .skin-menu{--skin-menu-border:#75401f;--skin-menu-text:#ed7950}
 
-/* Pin controls stay inside each movable panel; the settings popover never occupies dashboard space. */
-.panel-pin{display:none;position:absolute;top:5px;right:5px;z-index:25;width:25px;height:25px;padding:2px;border:0;border-radius:0;background:transparent;color:var(--skin-accent,var(--amber));cursor:pointer;touch-action:manipulation}
-.panel-pin svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #000)}
-.customize-mode .panel-pin{display:grid;place-items:center}
-.customize-mode .price-panel,.customize-mode .data-cell,.customize-mode .fear-greed{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:translate;animation:customize-jiggle .16s ease-in-out infinite alternate}
-.customize-mode .price-panel:active,.customize-mode .data-cell:active,.customize-mode .fear-greed:active{cursor:grabbing}
-@keyframes customize-jiggle{from{rotate:-.48deg}to{rotate:.48deg}}
-.customize-mode .price-panel.custom-dragging,.customize-mode .data-cell.custom-dragging,.customize-mode .fear-greed.custom-dragging{animation:none;z-index:20;cursor:grabbing;filter:brightness(1.12);outline:1px dashed #e2a04b;outline-offset:3px;transition:none}
-.customize-mode .price-panel,.customize-mode .data-cell,.customize-mode .fear-greed{transition:translate .24s cubic-bezier(.2,.8,.2,1)}
-.customize-mode .price-panel.custom-dragging,.customize-mode .data-cell.custom-dragging,.customize-mode .fear-greed.custom-dragging{transition:none}
-@media(max-width:520px){.skin-menu-trigger{gap:4px;padding:5px 5px;font-size:7px}.skin-menu{right:-2px}}
-.skin-menu-wrap{grid-area:skin;justify-self:end}
-.fear-greed{position:relative}
-.panel-pin{display:none;place-items:center;opacity:.72;transition:opacity .15s ease}
-.panel-pin:hover,.panel-pin:focus-visible,.customize-mode .panel-pin{opacity:1}
-html:not(.desktop-device) .skin-menu-background{display:none}
-/* Preserve the approved header arrangement: skin selector upper-right, LIVE NETWORK left below the brand. */
-.topline .header-actions{display:contents}
-
-
-/* Release 16: keep the angled pushpin visible on every movable panel.
-   It is the entry point to Customization Mode, not an edit-mode-only control. */
-.panel-pin{
-  display:grid;place-items:center;opacity:.72;
-  width:24px;height:24px;padding:1px;
-  border:0;border-radius:0;background:transparent;
-  color:var(--amber,#ffb34f);pointer-events:auto;
-  transition:opacity .15s ease,filter .15s ease;
-}
-.panel-pin svg{width:100%;height:100%;display:block;overflow:visible}
-.panel-pin:hover,.panel-pin:focus-visible,.customize-mode .panel-pin{opacity:1;filter:drop-shadow(0 0 3px #ffb34f66)}
 /* Original skin: only the selected skin name and dropdown chevron use
    the amber-yellow numeral colour. The SKIN label and control stay unchanged. */
 body[data-skin="original"] .skin-menu-trigger #current-skin,
@@ -1389,10 +1366,11 @@ body[data-skin="original"] .skin-menu-trigger .skin-menu-chevron{
   text-shadow:0 0 7px #ffb34f55;
 }
 
-/* Grid editor: keep slot measurement stable and make live reflow feel native. */
-.custom-measuring .price-panel,.custom-measuring .data-cell{animation:none!important;rotate:0deg!important}
-.customize-mode .price-panel,.customize-mode .data-cell{transition:translate .22s cubic-bezier(.2,.72,.24,1),filter .16s ease,outline-color .16s ease}
-.customize-mode .price-panel.custom-dragging,.customize-mode .data-cell.custom-dragging{transition:none!important;z-index:40;filter:brightness(1.16);outline:1px dashed var(--skin-accent,var(--amber));outline-offset:4px}
-.customize-mode .custom-drop-invalid{filter:saturate(.55) brightness(.85);outline:1px dashed #d66b55;outline-offset:4px}
+/* Keep grid measurement stable while reading the original CSS slots. */
+.custom-measuring .data-cell{animation:none!important;rotate:0deg!important}
 
 #customize-undo:disabled{opacity:.4;cursor:default}
+
+/* Mempool occupies the only legal tall-card slot in the existing landscape grid. */
+.customize-mode #mempool-panel.customization-locked{cursor:default;animation:none!important}
+.customize-mode #mempool-panel.customization-locked .panel-pin{display:none!important}

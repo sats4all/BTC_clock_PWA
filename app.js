@@ -353,14 +353,16 @@ function initCustomizationMode() {
   const undoButton = $('customize-undo');
   const undoStacks = {portrait:[],landscape:[]};
   const grid = document.querySelector('.data-grid');
-  const boardTargets = () => [
-    $('price-panel'), $('block-height-panel'), $('last-block-panel'),
+  const orientation = () => matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait';
+  // Bitcoin Price and Fear & Greed are fixed anchors. In landscape, Mempool
+  // is also fixed because its 1x2 footprint has only one legal slot in the
+  // existing 5-column / 2-row composition; the four small cards remain movable.
+  const allMetricTargets = () => [
+    $('block-height-panel'), $('last-block-panel'),
     $('halving-panel'), $('mempool-panel'), $('hashrate-panel')
   ].filter(Boolean);
-  const fearGreed = document.querySelector('.fear-greed');
-  const orientation = () => matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait';
+  const boardTargets = () => allMetricTargets().filter(el => !(orientation()==='landscape' && el.id==='mempool-panel'));
   const key = () => `btc-clock-grid-layout-v1-${orientation()}`;
-  const fearKey = () => `btc-clock-fear-layout-v1-${orientation()}`;
   let active = false;
   let drag = null;
   let geometry = null;
@@ -373,22 +375,11 @@ function initCustomizationMode() {
   }
   function idOf(el) { return el.id || el.classList[0]; }
   function ensureBoardSpace() {
-    const landscape = orientation() === 'landscape';
-    const baseRows = landscape ? 2 : 4;
-    const style = getComputedStyle(grid);
-    const rect = grid.getBoundingClientRect();
-    const scale = grid.clientWidth ? rect.width / grid.clientWidth : 1;
-    const rowGap = (parseFloat(style.rowGap) || 8) * scale;
-    const trackHeight = (parseFloat(style.gridTemplateRows.split(' ')[0]) || (landscape ? 112 : 112)) * scale;
-    let requiredRows = baseRows + (active ? 1 : 0);
-    const saved = readMap(key());
-    Object.entries(saved).forEach(([id,pos]) => {
-      const span = id === 'mempool-panel' ? 2 : 1;
-      if (Number.isInteger(pos.row)) requiredRows = Math.max(requiredRows, pos.row + span);
-    });
-    const extraRows = Math.max(0, requiredRows - baseRows);
-    grid.style.paddingBottom = `${extraRows * (trackHeight + rowGap) / scale}px`;
-    return {baseRows,rows:baseRows+extraRows};
+    // Fixed-capacity grid: no dynamically-created rows and no free-form canvas.
+    // Portrait is 2x4; landscape is 5x2. Every movable card must fit inside it.
+    const baseRows = orientation() === 'landscape' ? 2 : 4;
+    grid.style.paddingBottom = '0px';
+    return {baseRows,rows:baseRows};
   }
   function dimensions() {
     const landscape = orientation() === 'landscape';
@@ -407,7 +398,9 @@ function initCustomizationMode() {
     if (!grid) return null;
     const els = boardTargets();
     document.body.classList.add('custom-measuring');
-    els.forEach(el => { el.style.translate = '0px 0px'; });
+    // Clear every metric-card translation before measuring, including the
+    // landscape-fixed Mempool card when switching from a customized portrait.
+    grid.querySelectorAll('.data-cell').forEach(el => { el.style.translate = '0px 0px'; });
     void grid.offsetHeight;
     const d = dimensions();
     const items = els.map(el => {
@@ -429,6 +422,9 @@ function initCustomizationMode() {
       const p = saved[item.id];
       result[item.id] = p && Number.isInteger(p.col) && Number.isInteger(p.row) ? {col:p.col,row:p.row} : {...item.base};
     });
+    if (!layoutIsValid(result)) {
+      geometry.items.forEach(item => { result[item.id] = {...item.base}; });
+    }
     return result;
   }
   function deltaFor(item, pos) {
@@ -443,15 +439,10 @@ function initCustomizationMode() {
   }
   function applyLayout() {
     measureBase();
+    $('mempool-panel')?.classList.toggle('customization-locked', orientation()==='landscape');
+    allMetricTargets().forEach(el => { el.tabIndex = active && boardTargets().includes(el) ? 0 : -1; });
     const layout = currentLayout();
     geometry.items.forEach(item => setGridPosition(item,layout[item.id]));
-    applyFearLayout();
-  }
-  function applyFearLayout() {
-    if (!fearGreed) return;
-    const saved = readMap(fearKey());
-    const p = saved.position || {x:0,y:0};
-    fearGreed.style.translate = `${p.x || 0}px ${p.y || 0}px`;
   }
   function saveGridLayout(layout) {
     const clean = {};
@@ -465,7 +456,7 @@ function initCustomizationMode() {
   function setActive(value) {
     active = value;
     document.body.classList.toggle('customize-mode', active);
-    [...boardTargets(), ...(fearGreed ? [fearGreed] : [])].forEach(el => { el.tabIndex = active ? 0 : -1; });
+    allMetricTargets().forEach(el => { el.tabIndex = active && boardTargets().includes(el) ? 0 : -1; });
     if (!active) closeSkinMenu();
     if (geometry) applyLayout();
   }
@@ -474,6 +465,23 @@ function initCustomizationMode() {
   }
   function overlaps(a,pa,b,pb) {
     return pa.col < pb.col+b.w && pa.col+a.w > pb.col && pa.row < pb.row+b.h && pa.row+a.h > pb.row;
+  }
+  function fixedObstacles() {
+    // Price occupies row 0. In landscape, Mempool occupies the only 1x2
+    // column in the current 5x2 design, so it remains fixed rather than being
+    // offered impossible destinations or forcing an extra, visually empty row.
+    const obstacles=[{item:{id:'price-panel-fixed',w:orientation()==='landscape'?4:geometry.cols,h:1},pos:{col:0,row:0}}];
+    if (orientation()==='landscape') obstacles.push({item:{id:'mempool-panel-fixed',w:1,h:2},pos:{col:4,row:0}});
+    return obstacles;
+  }
+  function layoutIsValid(layout) {
+    const occupied=fixedObstacles();
+    for (const item of geometry.items) {
+      const pos=layout[item.id];
+      if (!pos || !fits(item,pos) || occupied.some(o=>overlaps(item,pos,o.item,o.pos))) return false;
+      occupied.push({item,pos});
+    }
+    return true;
   }
   function candidates(item, occupied, preferred=item.base) {
     const all=[];
@@ -491,6 +499,8 @@ function initCustomizationMode() {
   function solve(targetId,targetPos,currentLayout) {
     const dragged=geometry.byId.get(targetId);
     if(!dragged || !fits(dragged,targetPos)) return null;
+    const fixed=fixedObstacles();
+    if (fixed.some(o=>overlaps(dragged,targetPos,o.item,o.pos))) return null;
     const layout={[targetId]:{...targetPos}};
     const remaining=geometry.items.filter(item=>item.id!==targetId);
     const order=remaining.sort((a,b)=>{
@@ -514,7 +524,7 @@ function initCustomizationMode() {
       delete layout[item.id];
       return false;
     }
-    const ok=place(0,[{item:dragged,pos:targetPos}]);
+    const ok=place(0,[...fixed,{item:dragged,pos:targetPos}]);
     return ok ? layout : null;
   }
   function restoreLayout(layout,skipId=null) {
@@ -544,7 +554,6 @@ function initCustomizationMode() {
   });
   resetButton?.addEventListener('click', () => {
     try { localStorage.removeItem(key()); } catch {}
-    try { localStorage.removeItem(fearKey()); } catch {}
     applyLayout();
   });
 
@@ -563,14 +572,14 @@ function initCustomizationMode() {
     pin.addEventListener('click',event=>{event.stopPropagation();setActive(!active);});
     el.appendChild(pin);
   }
-  boardTargets().forEach(addPin);
-  if(fearGreed){if(!fearGreed.id)fearGreed.id='custom-fear-greed';addPin(fearGreed);}
+  allMetricTargets().forEach(addPin);
 
-  boardTargets().forEach(el=>{
+  allMetricTargets().forEach(el=>{
     el.addEventListener('pointerdown',event=>{
       if(!active||event.button>0||event.target.closest('.panel-pin'))return;
       measureBase();
       const item=geometry.byId.get(idOf(el));
+      if(!item)return; // Mempool is fixed in the existing landscape geometry.
       const layout=currentLayout();
       restoreLayout(layout);
       const baseRect=el.getBoundingClientRect();
@@ -611,28 +620,7 @@ function initCustomizationMode() {
     el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
   });
 
-  // Fear & Greed is a full-width strip outside the card grid. It remains movable
-  // on its own snap lane and never participates in card packing or resizing.
-  if(fearGreed){
-    fearGreed.addEventListener('pointerdown',event=>{
-      if(!active||event.button>0||event.target.closest('.panel-pin'))return;
-      const saved=readMap(fearKey()).position||{x:0,y:0};
-      drag={el:fearGreed,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,startPos:saved,kind:'fear'};
-      fearGreed.classList.add('custom-dragging');try{fearGreed.setPointerCapture(event.pointerId);}catch{}event.preventDefault();
-    });
-    fearGreed.addEventListener('pointermove',event=>{
-      if(!drag||drag.el!==fearGreed||drag.kind!=='fear'||drag.pointerId!==event.pointerId)return;
-      const x=Math.round((drag.startPos.x+event.clientX-drag.startX)/8)*8;
-      const y=Math.round((drag.startPos.y+event.clientY-drag.startY)/8)*8;
-      fearGreed.style.translate=`${x}px ${y}px`;drag.next={x,y};
-    });
-    const finishFear=event=>{
-      if(!drag||drag.el!==fearGreed||drag.kind!=='fear'||(event&&drag.pointerId!==event.pointerId))return;
-      if(drag.next)writeMap(fearKey(),{position:drag.next});
-      fearGreed.classList.remove('custom-dragging');drag=null;
-    };
-    fearGreed.addEventListener('pointerup',finishFear);fearGreed.addEventListener('pointercancel',finishFear);
-  }
+  // Bitcoin Price and Fear & Greed remain fixed anchors.
 
   applyLayout();
   window.addEventListener('orientationchange',()=>setTimeout(()=>{if(!drag)applyLayout();},220));
