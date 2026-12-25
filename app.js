@@ -171,8 +171,13 @@ const SKINS = {
 function applySkin(name, persist = false) {
   const skin = Object.prototype.hasOwnProperty.call(SKINS, name) ? name : "original";
   document.body.dataset.skin = skin;
-  const selector = $("skin-select");
-  if (selector && selector.value !== skin) selector.value = skin;
+  const currentSkin = $("current-skin");
+  if (currentSkin) currentSkin.textContent = ({original:"Original",nixie:"Nixie Tube",miami:"Miami 80s",matrix:"Matrix"})[skin];
+  document.querySelectorAll("[data-skin-choice]").forEach(button => {
+    const selected = button.dataset.skinChoice === skin;
+    button.setAttribute("aria-checked", String(selected));
+    button.classList.toggle("is-selected", selected);
+  });
   const themeColor = $("theme-color");
   if (themeColor) themeColor.content = SKINS[skin].theme;
   if (persist) {
@@ -184,7 +189,12 @@ function initSkinSelector() {
   let saved = "original";
   try { saved = localStorage.getItem("btc-clock-skin") || "original"; } catch { /* Use Original when storage is unavailable. */ }
   applySkin(saved);
-  $("skin-select")?.addEventListener("change", event => applySkin(event.target.value, true));
+  document.querySelectorAll("[data-skin-choice]").forEach(button => {
+    button.addEventListener("click", () => {
+      applySkin(button.dataset.skinChoice, true);
+      closeSkinMenu();
+    });
+  });
 }
 
 let blockTimestamp = null;
@@ -328,13 +338,21 @@ function markOnline(online, message = "") {
 
 
 // Customization Mode stores independent position maps for portrait and landscape.
-// Panels retain their intrinsic dimensions; a drop is accepted only inside the
-// clock shell and when it does not overlap another movable panel.
+// Desktop background preference is global and shared by both orientations.
+function closeSkinMenu() {
+  const menu = $('skin-menu');
+  const trigger = $('skin-menu-trigger');
+  if (menu) menu.hidden = true;
+  trigger?.setAttribute('aria-expanded', 'false');
+}
+
 function initCustomizationMode() {
   const shell = document.querySelector('.clock-shell');
-  const toggle = $('customize-toggle');
-  const toolbar = $('customize-toolbar');
+  const menu = $('skin-menu');
+  const menuTrigger = $('skin-menu-trigger');
   const backgroundToggle = $('background-toggle');
+  const resetButton = $('customize-reset');
+  const doneButton = $('customize-done');
   const targets = () => [
     $('price-panel'),
     ...document.querySelectorAll('.data-grid .data-cell'),
@@ -373,18 +391,28 @@ function initCustomizationMode() {
   function setActive(value) {
     active = value;
     document.body.classList.toggle('customize-mode', active);
-    toggle?.setAttribute('aria-pressed', String(active));
-    if (toggle) toggle.textContent = active ? 'CUSTOMIZING' : 'CUSTOMIZE';
-    if (toolbar) toolbar.hidden = !active;
+    if (doneButton) doneButton.hidden = !active;
     targets().forEach(el => { el.tabIndex = active ? 0 : -1; });
+    if (!active) closeSkinMenu();
   }
 
-  toggle?.addEventListener('click', () => setActive(!active));
-  $('customize-done')?.addEventListener('click', () => setActive(false));
-  $('customize-reset')?.addEventListener('click', () => {
+  menuTrigger?.addEventListener('click', () => {
+    const open = menu?.hidden;
+    if (menu) menu.hidden = !open;
+    menuTrigger.setAttribute('aria-expanded', String(Boolean(open)));
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!event.target.closest('.skin-menu-wrap')) closeSkinMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeSkinMenu();
+  });
+  doneButton?.addEventListener('click', () => setActive(false));
+  resetButton?.addEventListener('click', () => {
     try { localStorage.removeItem(key()); } catch {}
     targets().forEach(el => { el.style.translate = '0px 0px'; });
   });
+
   let bg = true;
   try { bg = localStorage.getItem('btc-clock-desktop-background') !== '0'; } catch {}
   if (backgroundToggle) backgroundToggle.checked = bg;
@@ -394,6 +422,18 @@ function initCustomizationMode() {
   let drag = null;
   targets().forEach(el => {
     if (!el.id && el.classList.contains('fear-greed')) el.id = 'custom-fear-greed';
+    const pin = document.createElement('button');
+    pin.type = 'button';
+    pin.className = 'panel-pin';
+    pin.setAttribute('aria-label', 'Aktivér eller afslut tilpasning');
+    pin.setAttribute('title', 'Tilpas layout');
+    pin.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-3 1-4 4-1 5-2 2-2-2 2-5 4-4zM5 19l6-6"/></svg>';
+    pin.addEventListener('click', event => {
+      event.stopPropagation();
+      setActive(!active);
+    });
+    el.appendChild(pin);
+
     el.addEventListener('pointerdown', event => {
       if (!active || event.button > 0) return;
       if (event.target.closest('button,input,select,label')) return;
@@ -406,8 +446,7 @@ function initCustomizationMode() {
     el.addEventListener('pointermove', event => {
       if (!drag || drag.el !== el || drag.pointerId !== event.pointerId) return;
       const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
-      const proposedX = drag.x + dx, proposedY = drag.y + dy;
-      el.style.translate = `${proposedX}px ${proposedY}px`;
+      el.style.translate = `${drag.x + dx}px ${drag.y + dy}px`;
     });
     const finish = event => {
       if (!drag || drag.el !== el || (event && drag.pointerId !== event.pointerId)) return;

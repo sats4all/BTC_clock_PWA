@@ -92,3 +92,14 @@ Mempool Fee spacing and numeral parity correction (2026-12-22, cache 19): replac
 - Portrait and landscape positions are stored independently on the device in local storage.
 - **DEFAULT LAYOUT** clears the saved positions for the current orientation only. **DONE** exits editing.
 - **DESKTOP BACKGROUND** toggles the ambient desktop skin backgrounds. The backgrounds remain desktop-only.
+
+
+## Customization Mode update (release 13)
+- Removed the in-flow customization toolbar so editing controls do not change the dashboard layout.
+- A small pin control appears on movable panels in edit mode; activating a pin toggles editing for all panels.
+- The skin selector is now a compact overlay menu. It contains the skin choices, a desktop-background toggle, a current-orientation-only standard-layout reset, and an exit-editing action.
+- Desktop background preference is shared by portrait and landscape and remains desktop-only.
+- Jiggle motion is slightly more pronounced.
+- Portrait and landscape layout maps remain independent.
+- Drops are still accepted only when fully inside the clock shell and not overlapping another panel; rejected drops return to their previous position.
+- Cache version: btc-clock-pwa-2026-12-25-customization-13.
