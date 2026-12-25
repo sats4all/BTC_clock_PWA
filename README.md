@@ -1,9 +1,6 @@
-# BTC Clock PWA — Release 21
+BTC Clock PWA – Release 23
 
-- Strict CSS Grid placement for movable metric cards; stored positions are grid coordinates, not pixel translations.
-- Every candidate placement is checked against grid bounds, fixed Bitcoin Price anchor, fixed landscape Mempool anchor, and all other card footprints.
-- Invalid or out-of-bounds drops are rejected and return to the last valid layout.
-- Portrait and landscape layouts remain independently stored.
-- Legacy v1 pixel-translated saved layouts are not reused; release 21 starts from the approved baseline to prevent off-grid carry-over.
-- Bitcoin Price and Fear & Greed remain fixed. Mempool remains fixed in landscape; all five metric cards are movable in portrait.
-- Service worker and asset query cache version: btc-clock-pwa-2026-12-25-grid-guard-21.
+- Restores the original metric heading positions; no heading space is reserved for the pin.
+- Pin is reduced to a 15px visual mark and positioned 2px from the top-right corner.
+- No other card dimensions, spacing, typography, or layout rules changed.
+- Service worker and asset cache version updated to pin-layout-preserve-23.

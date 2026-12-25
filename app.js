@@ -555,6 +555,9 @@ function initCustomizationMode() {
   resetButton?.addEventListener('click', () => {
     try { localStorage.removeItem(key()); } catch {}
     applyLayout();
+    // Restore Default Layout is a completed menu action: close the menu
+    // immediately in both portrait and landscape.
+    closeSkinMenu();
   });
 
   let bg = true;
