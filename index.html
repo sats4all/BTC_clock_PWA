@@ -21,7 +21,7 @@
 <meta name="description" content="A retro split-flap Bitcoin network clock.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-25-original-menu-amber-25">
+<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-25-menu-refinement-26">
 <title>Bitcoin Clock</title>
 </head>
 <body>
@@ -31,16 +31,18 @@
     <div class="brand"><span class="bitcoin-mark">₿</span><span>BITCOIN CLOCK</span></div>
     <div class="header-actions">
       <div class="skin-menu-wrap">
-        <button class="skin-menu-trigger" id="skin-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skin-menu"><span class="skin-menu-label">SKIN</span><span id="current-skin">Original</span><span class="skin-menu-chevron" aria-hidden="true">▾</span></button>
+        <button class="skin-menu-trigger" id="skin-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skin-menu"><span class="skin-menu-label">MENU</span><span class="skin-menu-chevron" aria-hidden="true">▾</span></button>
         <div class="skin-menu" id="skin-menu" role="menu" hidden>
-          <div class="skin-menu-heading">CHOOSE SKIN</div>
+          <div class="skin-menu-heading">SKIN</div>
           <button type="button" class="skin-option" data-skin-choice="original" role="menuitemradio" aria-checked="true">Original</button>
           <button type="button" class="skin-option" data-skin-choice="nixie" role="menuitemradio" aria-checked="false">Nixie Tube</button>
           <button type="button" class="skin-option" data-skin-choice="miami" role="menuitemradio" aria-checked="false">Miami 80s</button>
           <button type="button" class="skin-option" data-skin-choice="matrix" role="menuitemradio" aria-checked="false">Matrix</button>
           <div class="skin-menu-divider"></div>
-          <div class="skin-menu-heading">LAYOUT &amp; BACKGROUND</div>
-          <label class="skin-menu-background"><span>Desktop background</span><input id="background-toggle" type="checkbox" checked></label>
+          <div class="skin-menu-divider"></div>
+          <div class="skin-menu-heading">LAYOUT</div>
+          <button type="button" class="skin-option" id="customize-layout">Customize Layout</button>
+          <label class="skin-menu-background"><span>Background</span><span class="background-state" id="background-state">ON</span><input id="background-toggle" type="checkbox" checked aria-label="Desktop background on or off"></label>
           <button type="button" class="skin-option skin-menu-reset" id="customize-reset">Restore Default Layout</button>
           
         </div>
@@ -86,6 +88,6 @@
     <div class="error" id="error" role="status" aria-live="polite"></div>
   </footer>
 </main>
-<script src="./app.js?v=btc-clock-pwa-2026-12-25-original-menu-amber-25" defer></script>
+<script src="./app.js?v=btc-clock-pwa-2026-12-25-menu-refinement-26" defer></script>
 </body>
 </html>

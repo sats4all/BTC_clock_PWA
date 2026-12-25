@@ -350,6 +350,7 @@ function initCustomizationMode() {
   const menuTrigger = $('skin-menu-trigger');
   const backgroundToggle = $('background-toggle');
   const resetButton = $('customize-reset');
+  const customizeButton = $('customize-layout');
   const grid = document.querySelector('.data-grid');
   if (!grid) return;
 
@@ -488,6 +489,8 @@ function initCustomizationMode() {
   }
   function setBackgroundPreference(enabled) {
     document.documentElement.classList.toggle('no-desktop-background', !enabled);
+    const stateLabel = $('background-state');
+    if (stateLabel) stateLabel.textContent = enabled ? 'ON' : 'OFF';
     try { localStorage.setItem('btc-clock-desktop-background', enabled ? '1' : '0'); } catch {}
   }
   function setActive(value) {
@@ -565,7 +568,14 @@ function initCustomizationMode() {
   try { bg = localStorage.getItem('btc-clock-desktop-background') !== '0'; } catch {}
   if (backgroundToggle) backgroundToggle.checked = bg;
   setBackgroundPreference(bg);
-  backgroundToggle?.addEventListener('change', () => setBackgroundPreference(backgroundToggle.checked));
+  backgroundToggle?.addEventListener('change', () => {
+    setBackgroundPreference(backgroundToggle.checked);
+    closeSkinMenu();
+  });
+  customizeButton?.addEventListener('click', () => {
+    setActive(true);
+    closeSkinMenu();
+  });
 
   function addPin(el) {
     if (!el || el.querySelector('.panel-pin')) return;

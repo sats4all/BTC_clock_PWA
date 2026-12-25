@@ -1351,7 +1351,7 @@ html.no-desktop-background body::before{background-image:none!important;opacity:
 .skin-option.is-selected:after{content:"✓";float:right;color:var(--skin-accent,var(--amber))}
 .skin-menu-divider{height:1px;margin:8px 2px;background:#80613d77}
 .skin-menu-background{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 7px;color:var(--skin-menu-text,#e3c18f);font-size:8px;cursor:pointer}
-.skin-menu-background input{accent-color:var(--skin-accent,var(--amber));margin:0}
+.skin-menu-background input{accent-color:var(--skin-accent,var(--amber));margin:0}.background-state{margin-left:auto;color:var(--skin-accent,var(--amber));font-size:7px;letter-spacing:.08em}
 .skin-menu-reset{margin-top:5px;border-top:1px solid #80613d55;border-radius:0;padding-top:11px}
 .skin-menu-done{color:var(--skin-accent,var(--amber))}
 body[data-skin="miami"] .skin-menu-trigger,body[data-skin="miami"] .skin-menu{--skin-menu-border:#315c75;--skin-menu-text:#ff91d2}
@@ -1360,9 +1360,7 @@ body[data-skin="nixie"] .skin-menu-trigger,body[data-skin="nixie"] .skin-menu{--
 /* Original skin: dropdown menu choices use the same amber-yellow as the Miami choices use pink. Headings remain muted. */
 body[data-skin="original"] .skin-menu{--skin-menu-text:#ffb34f}
 
-/* Original skin: only the selected skin name and dropdown chevron use
-   the amber-yellow numeral colour. The SKIN label and control stay unchanged. */
-body[data-skin="original"] .skin-menu-trigger #current-skin,
+/* Original skin: the menu chevron uses the approved amber-yellow accent. */
 body[data-skin="original"] .skin-menu-trigger .skin-menu-chevron{
   color:#ffb34f;
 }
