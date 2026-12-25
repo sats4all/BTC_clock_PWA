@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap");
 :root{color-scheme:dark;--bg:#090a0b;--line:#66503a;--amber:#ffb34f;--amber-soft:#d78a32;--muted:#a18d72;--dim:#8a765d;--rust:#75452d}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
@@ -1421,22 +1420,26 @@ html:not(.desktop-device) .skin-menu-blur {
 }
 
 
-/* Background controls: keep the switch and value cool blue; use a soft pink
-   slider thumb, matching the Fear & Greed marker language. */
+/* Background controls inherit the active skin's own palette.
+   The track/value use the primary skin hue; the thumb uses its secondary hue. */
+body[data-skin="original"] .skin-menu { --bg-control-track:#d28d3d; --bg-control-marker:#e6b36f; }
+body[data-skin="nixie"] .skin-menu { --bg-control-track:#ff9b35; --bg-control-marker:#ed7950; }
+body[data-skin="miami"] .skin-menu { --bg-control-track:#71e8ef; --bg-control-marker:#ff79c9; }
+body[data-skin="matrix"] .skin-menu { --bg-control-track:#65dc89; --bg-control-marker:#a8ffba; }
 .skin-menu .background-state,
 .skin-menu .background-blur-value {
-  color:#78dce8 !important;
+  color:var(--bg-control-track,var(--skin-accent,var(--amber))) !important;
 }
 .skin-menu .background-switch input:checked + .background-switch-track {
-  background:color-mix(in srgb,#78dce8 30%,#101722) !important;
-  border-color:#78dce8 !important;
+  background:color-mix(in srgb,var(--bg-control-track,var(--skin-accent,var(--amber))) 30%,#101722) !important;
+  border-color:var(--bg-control-track,var(--skin-accent,var(--amber))) !important;
 }
 .skin-menu .background-switch input:checked + .background-switch-track:after {
-  background:#78dce8 !important;
-  box-shadow:0 0 7px color-mix(in srgb,#78dce8 55%,transparent) !important;
+  background:var(--bg-control-track,var(--skin-accent,var(--amber))) !important;
+  box-shadow:0 0 7px color-mix(in srgb,var(--bg-control-track,var(--skin-accent,var(--amber))) 55%,transparent) !important;
 }
 .skin-menu .background-switch input:focus-visible + .background-switch-track {
-  outline-color:#78dce8 !important;
+  outline-color:var(--bg-control-track,var(--skin-accent,var(--amber))) !important;
 }
 .skin-menu .skin-menu-blur input[type="range"] {
   appearance:none;
@@ -1445,33 +1448,26 @@ html:not(.desktop-device) .skin-menu-blur {
   border:0;
   border-radius:999px;
   outline:none;
-  background:#78dce8;
-  box-shadow:inset 0 1px 2px #0008,0 0 5px #78dce833;
-  accent-color:#ff79c9;
+  background:var(--bg-control-track,var(--skin-accent,var(--amber)));
+  box-shadow:inset 0 1px 2px #0008,0 0 5px color-mix(in srgb,var(--bg-control-track,var(--skin-accent,var(--amber))) 22%,transparent);
+  accent-color:var(--bg-control-marker,var(--skin-secondary,var(--skin-accent,var(--amber))));
 }
 .skin-menu .skin-menu-blur input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance:none;
-  appearance:none;
-  width:5px;
-  height:19px;
-  border:0;
-  border-radius:4px;
-  background:#ff79c9;
-  box-shadow:0 0 6px #ff79c9aa,0 0 11px #ff79c966;
+  -webkit-appearance:none; appearance:none; width:5px; height:19px;
+  border:0; border-radius:4px;
+  background:var(--bg-control-marker,var(--skin-secondary,var(--skin-accent,var(--amber))));
+  box-shadow:0 0 6px color-mix(in srgb,var(--bg-control-marker,var(--skin-accent,var(--amber))) 68%,transparent),
+             0 0 11px color-mix(in srgb,var(--bg-control-marker,var(--skin-accent,var(--amber))) 38%,transparent);
   cursor:grab;
 }
 .skin-menu .skin-menu-blur input[type="range"]::-moz-range-thumb {
-  width:5px;
-  height:19px;
-  border:0;
-  border-radius:4px;
-  background:#ff79c9;
-  box-shadow:0 0 6px #ff79c9aa,0 0 11px #ff79c966;
+  width:5px; height:19px; border:0; border-radius:4px;
+  background:var(--bg-control-marker,var(--skin-secondary,var(--skin-accent,var(--amber))));
+  box-shadow:0 0 6px color-mix(in srgb,var(--bg-control-marker,var(--skin-accent,var(--amber))) 68%,transparent),
+             0 0 11px color-mix(in srgb,var(--bg-control-marker,var(--skin-accent,var(--amber))) 38%,transparent);
   cursor:grab;
 }
 .skin-menu .skin-menu-blur input[type="range"]::-moz-range-track {
-  height:8px;
-  border:0;
-  border-radius:999px;
-  background:#78dce8;
+  height:8px; border:0; border-radius:999px;
+  background:var(--bg-control-track,var(--skin-accent,var(--amber)));
 }
