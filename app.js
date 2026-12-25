@@ -554,9 +554,10 @@ function initCustomizationMode() {
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkinMenu(); });
   resetButton?.addEventListener('click', () => {
     try { localStorage.removeItem(key()); } catch {}
+    // Restoring defaults also exits Customization Mode so every card stops
+    // jiggling immediately. setActive(false) reapplies the authored layout.
+    setActive(false);
     applyLayout();
-    // Restore Default Layout is a completed menu action: close the menu
-    // immediately in both portrait and landscape.
     closeSkinMenu();
   });
 
@@ -578,6 +579,9 @@ function initCustomizationMode() {
   allMetricTargets().forEach(addPin);
 
   boardTargets().forEach(el => {
+    // Capture on the card itself so nested fee/value elements cannot swallow
+    // the initial pointerdown. This is especially important for the tall
+    // Mempool Fee card, whose content fills most of its surface.
     el.addEventListener('pointerdown', event => {
       if (!active || event.button > 0 || event.target.closest('.panel-pin')) return;
       measureBase();
@@ -590,7 +594,7 @@ function initCustomizationMode() {
       el.classList.add('custom-dragging');
       try { el.setPointerCapture(event.pointerId); } catch {}
       event.preventDefault();
-    });
+    }, true);
     el.addEventListener('pointermove', event => {
       if (!drag || drag.el !== el || drag.pointerId !== event.pointerId) return;
       const dx = event.clientX - drag.startX;

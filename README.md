@@ -1,6 +1,5 @@
-BTC Clock PWA – Release 23
+BTC Clock PWA – Release 24
 
-- Restores the original metric heading positions; no heading space is reserved for the pin.
-- Pin is reduced to a 15px visual mark and positioned 2px from the top-right corner.
-- No other card dimensions, spacing, typography, or layout rules changed.
-- Service worker and asset cache version updated to pin-layout-preserve-23.
+- Mempool Fee can be picked up directly in portrait; pointerdown is captured at the card level so nested fee content cannot block dragging.
+- Restore Default Layout clears the current orientation layout, exits Customization Mode, stops the jiggle animation, reapplies the authored default layout, and closes the menu.
+- Service worker and asset cache version updated to release 24.
