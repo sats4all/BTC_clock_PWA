@@ -120,3 +120,6 @@ Mempool Fee spacing and numeral parity correction (2026-12-22, cache 19): replac
 - Removed the in-menu Done control.
 - During dragging, an overlapping same-size panel previews a live position swap. A larger panel can preview two smaller panels moving into its vacated footprint when their measured dimensions fit.
 - The layout remains independently stored for portrait and landscape; desktop background preference remains shared.
+
+
+Release 16 (2026-12-25): Pushpin controls are visible on all movable panels in normal mode and activate/deactivate Customization Mode. In the Original skin, the full skin selector text and dropdown chevron use the same amber-yellow as the numerals. Service-worker and asset cache version: btc-clock-pwa-2026-12-25-pin-16.

@@ -1366,3 +1366,25 @@ body[data-skin="nixie"] .skin-menu-trigger,body[data-skin="nixie"] .skin-menu{--
 html:not(.desktop-device) .skin-menu-background{display:none}
 /* Preserve the approved header arrangement: skin selector upper-right, LIVE NETWORK left below the brand. */
 .topline .header-actions{display:contents}
+
+
+/* Release 16: keep the angled pushpin visible on every movable panel.
+   It is the entry point to Customization Mode, not an edit-mode-only control. */
+.panel-pin{
+  display:grid;place-items:center;opacity:.72;
+  width:24px;height:24px;padding:1px;
+  border:0;border-radius:0;background:transparent;
+  color:var(--amber,#ffb34f);pointer-events:auto;
+  transition:opacity .15s ease,filter .15s ease;
+}
+.panel-pin svg{width:100%;height:100%;display:block;overflow:visible}
+.panel-pin:hover,.panel-pin:focus-visible,.customize-mode .panel-pin{opacity:1;filter:drop-shadow(0 0 3px #ffb34f66)}
+/* Original skin: only the selected skin name and dropdown chevron use
+   the amber-yellow numeral colour. The SKIN label and control stay unchanged. */
+body[data-skin="original"] .skin-menu-trigger #current-skin,
+body[data-skin="original"] .skin-menu-trigger .skin-menu-chevron{
+  color:#ffb34f;
+}
+body[data-skin="original"] .skin-menu-trigger .skin-menu-chevron{
+  text-shadow:0 0 7px #ffb34f55;
+}
