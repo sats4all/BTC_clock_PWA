@@ -21,7 +21,7 @@
 <meta name="description" content="A retro split-flap Bitcoin network clock.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-25-default-layout-36">
+<link rel="stylesheet" href="./styles.css?v=btc-clock-pwa-2026-12-25-menu-blur-37">
 <title>Bitcoin Clock</title>
 </head>
 <body>
@@ -41,6 +41,11 @@
           <div class="skin-menu-divider"></div>
           <div class="skin-menu-heading">LAYOUT</div>
           <label class="skin-menu-background"><span>Background</span><span class="background-state" id="background-state">ON</span><span class="background-switch"><input id="background-toggle" type="checkbox" checked aria-label="Desktop background on or off"><span class="background-switch-track" aria-hidden="true"></span></span></label>
+          <label class="skin-menu-blur" for="background-blur">
+            <span>Background Blur</span>
+            <span class="background-blur-value" id="background-blur-value">0 px</span>
+            <input id="background-blur" type="range" min="0" max="6" step="0.5" value="0">
+          </label>
           <button type="button" class="skin-option skin-menu-reset" id="customize-reset">Restore Default</button>
           
         </div>
@@ -86,6 +91,6 @@
     <div class="error" id="error" role="status" aria-live="polite"></div>
   </footer>
 </main>
-<script src="./app.js?v=btc-clock-pwa-2026-12-25-default-layout-36" defer></script>
+<script src="./app.js?v=btc-clock-pwa-2026-12-25-menu-blur-37" defer></script>
 </body>
 </html>

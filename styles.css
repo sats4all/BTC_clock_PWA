@@ -1267,7 +1267,7 @@ body[data-skin="matrix"] .skin-control select {
     background-position:center center;
     background-size:cover;
     background-repeat:no-repeat;
-    filter:brightness(.88) saturate(.96);
+    filter:blur(var(--desktop-bg-blur,0px)) brightness(.88) saturate(.96);
     transform:scale(1.025);
     opacity:1;
   }
@@ -1375,3 +1375,47 @@ body[data-skin="original"] .skin-menu-trigger .skin-menu-chevron{
 /* Mempool occupies the only legal tall-card slot in the existing landscape grid. */
 .customize-mode #mempool-panel.customization-locked{cursor:default;animation:none!important}
 #mempool-panel.customization-locked .panel-pin{display:none!important}
+
+
+/* Unified dropdown typography: one face, size and regular weight throughout. */
+.skin-menu,
+.skin-menu *:not(input) {
+  font-family:"IBM Plex Mono",monospace !important;
+  font-size:9px !important;
+  font-weight:400 !important;
+  line-height:1.35;
+}
+.skin-menu-heading {
+  letter-spacing:.10em;
+}
+.skin-menu-background {
+  display:flex;
+  align-items:center;
+}
+.skin-menu-background .background-state {
+  letter-spacing:.04em;
+}
+.skin-menu-blur {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:7px 10px;
+  padding:7px 7px 9px;
+  color:var(--skin-menu-text,#e3c18f);
+  cursor:default;
+}
+.skin-menu-blur input[type="range"] {
+  grid-column:1 / -1;
+  width:100%;
+  margin:2px 0 0;
+  accent-color:var(--skin-accent,var(--amber));
+  cursor:pointer;
+}
+.background-blur-value {
+  color:var(--skin-menu-text,#e3c18f);
+  opacity:.72;
+  white-space:nowrap;
+}
+html:not(.desktop-device) .skin-menu-blur {
+  display:none;
+}

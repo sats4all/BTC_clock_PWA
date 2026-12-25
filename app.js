@@ -590,6 +590,28 @@ function initCustomizationMode() {
     closeSkinMenu();
   });
 
+  // Desktop background blur is independent from the dashboard and persists
+  // locally across browser/PWA restarts. Mobile never receives this setting.
+  const blurControl = $('background-blur');
+  const blurValue = $('background-blur-value');
+  function setBackgroundBlur(value, persist = true) {
+    const parsed = Number(value);
+    const safeValue = Number.isFinite(parsed) ? Math.min(6, Math.max(0, Math.round(parsed * 2) / 2)) : 0;
+    document.documentElement.style.setProperty('--desktop-bg-blur', `${safeValue}px`);
+    if (blurControl) blurControl.value = String(safeValue);
+    if (blurValue) blurValue.textContent = `${safeValue} px`;
+    if (persist) {
+      try { localStorage.setItem('btc-clock-desktop-background-blur', String(safeValue)); } catch {}
+    }
+  }
+  let savedBlur = 0;
+  try {
+    const storedBlur = localStorage.getItem('btc-clock-desktop-background-blur');
+    if (storedBlur !== null) savedBlur = Number(storedBlur);
+  } catch {}
+  setBackgroundBlur(savedBlur, false);
+  blurControl?.addEventListener('input', () => setBackgroundBlur(blurControl.value));
+
   function addPin(el) {
     if (!el || el.querySelector('.panel-pin')) return;
     const pin = document.createElement('button');
