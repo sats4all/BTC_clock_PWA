@@ -1,5 +1,5 @@
-const CACHE = "btc-clock-pwa-2026-12-25-skin-blur-per-skin-39";
-const SHELL = ["./", "./index.html", "./styles.css?v=btc-clock-pwa-2026-12-25-skin-blur-per-skin-39", "./app.js?v=btc-clock-pwa-2026-12-25-skin-blur-per-skin-39", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./background-miami.webp", "./background-matrix.webp", "./background-original.webp", "./background-nixie.webp"];
+const CACHE = "btc-clock-pwa-2026-12-25-layout-baseline-stable-41";
+const SHELL = ["./", "./index.html", "./styles.css?v=btc-clock-pwa-2026-12-25-layout-baseline-stable-41", "./app.js?v=btc-clock-pwa-2026-12-25-layout-baseline-stable-41", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./background-miami.webp", "./background-matrix.webp", "./background-original.webp", "./background-nixie.webp"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -21,9 +21,29 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  const url = new URL(event.request.url);
+  const request = event.request;
+  const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Navigation must be network-first. With cache-first HTML, an installed
+  // PWA can display the previous app shell before its post-load update check
+  // installs the new worker and reloads the page. That creates the visible
+  // "wrong layout, then reset" flash reported in mobile browsers.
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        return await fetch(request);
+      } catch {
+        return (await caches.match(request)) ||
+               (await caches.match("./index.html")) ||
+               Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Versioned CSS/JS and static assets remain cache-first for fast startup.
   event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request))
+    caches.match(request).then(cached => cached || fetch(request))
   );
 });

@@ -396,18 +396,34 @@ function initCustomizationMode() {
     return {cols, rows:landscape ? 2 : 4, gap, rowGap, cellW, cellH, scale, rect};
   }
   function measureBase() {
-    // Restore the authored CSS grid areas before measuring the immutable baseline.
+    // Restore the authored CSS grid areas before reading track dimensions.
+    // Do not infer the baseline coordinates from getBoundingClientRect(): on
+    // mobile the first layout pass can run while the viewport/orientation is
+    // still settling, producing transient rectangles that are not the authored
+    // grid. The CSS grid-area map below is the authoritative baseline.
     allMetricTargets().forEach(clearInlinePlacement);
     void grid.offsetHeight;
     const d = dimensions();
-    const items = boardTargets().map(el => {
-      const r = el.getBoundingClientRect();
-      const col = Math.round((r.left - d.rect.left) / (d.cellW + d.gap));
-      const row = Math.round((r.top - d.rect.top) / (d.cellH + d.rowGap));
-      const w = Math.max(1, Math.round((r.width + d.gap) / (d.cellW + d.gap)));
-      const h = Math.max(1, Math.round((r.height + d.rowGap) / (d.cellH + d.rowGap)));
-      return {el, id:idOf(el), base:{col,row}, w, h};
-    });
+    const landscape = orientation() === 'landscape';
+    const basePositions = landscape ? {
+      'block-height-panel': {col:0,row:1},
+      'last-block-panel': {col:1,row:1},
+      'halving-panel': {col:2,row:1},
+      'hashrate-panel': {col:3,row:1}
+    } : {
+      'block-height-panel': {col:0,row:1},
+      'hashrate-panel': {col:1,row:1},
+      'last-block-panel': {col:0,row:2},
+      'mempool-panel': {col:1,row:2},
+      'halving-panel': {col:0,row:3}
+    };
+    const items = boardTargets().map(el => ({
+      el,
+      id:idOf(el),
+      base:{...basePositions[idOf(el)]},
+      w:1,
+      h:!landscape && idOf(el) === 'mempool-panel' ? 2 : 1
+    }));
     geometry = {...d, items, byId:new Map(items.map(item => [item.id,item]))};
     return geometry;
   }
