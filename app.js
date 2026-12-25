@@ -478,7 +478,17 @@ function initCustomizationMode() {
     measureBase();
     $('mempool-panel')?.classList.toggle('customization-locked', orientation() === 'landscape');
     allMetricTargets().forEach(el => { el.tabIndex = active && boardTargets().includes(el) ? 0 : -1; });
+
+    // Default Mode must remain the authored CSS layout. Do not write grid
+    // coordinates at startup unless this orientation has a real saved layout.
+    const saved = readMap(key());
+    if (!saved || Object.keys(saved).length === 0) return;
+
     const layout = currentLayout();
+    if (!layoutIsValid(layout)) {
+      try { localStorage.removeItem(key()); } catch {}
+      return;
+    }
     geometry.items.forEach(item => setGridPosition(item, layout[item.id]));
   }
   function saveGridLayout(layout) {
@@ -648,8 +658,11 @@ function initCustomizationMode() {
     el.addEventListener('pointercancel',finish);
   });
 
-  // Bitcoin Price and Fear & Greed remain fixed anchors.
-  applyLayout();
+  // Bitcoin Price and Fear & Greed remain fixed anchors. Restore only a
+  // validated, user-saved layout for the current orientation. With no saved
+  // layout, the browser keeps the untouched authored CSS positions.
+  const savedForCurrentOrientation = readMap(key());
+  if (savedForCurrentOrientation && Object.keys(savedForCurrentOrientation).length) applyLayout();
   window.addEventListener('orientationchange',() => setTimeout(() => { if (!drag) applyLayout(); },220));
   window.addEventListener('resize',() => { if (!drag) applyLayout(); });
 }
