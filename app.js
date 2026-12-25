@@ -350,7 +350,6 @@ function initCustomizationMode() {
   const menuTrigger = $('skin-menu-trigger');
   const backgroundToggle = $('background-toggle');
   const resetButton = $('customize-reset');
-  const customizeButton = $('customize-layout');
   const grid = document.querySelector('.data-grid');
   if (!grid) return;
 
@@ -570,10 +569,6 @@ function initCustomizationMode() {
   setBackgroundPreference(bg);
   backgroundToggle?.addEventListener('change', () => {
     setBackgroundPreference(backgroundToggle.checked);
-    closeSkinMenu();
-  });
-  customizeButton?.addEventListener('click', () => {
-    setActive(true);
     closeSkinMenu();
   });
 
