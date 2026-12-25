@@ -1388,3 +1388,11 @@ body[data-skin="original"] .skin-menu-trigger .skin-menu-chevron{
 body[data-skin="original"] .skin-menu-trigger .skin-menu-chevron{
   text-shadow:0 0 7px #ffb34f55;
 }
+
+/* Grid editor: keep slot measurement stable and make live reflow feel native. */
+.custom-measuring .price-panel,.custom-measuring .data-cell{animation:none!important;rotate:0deg!important}
+.customize-mode .price-panel,.customize-mode .data-cell{transition:translate .22s cubic-bezier(.2,.72,.24,1),filter .16s ease,outline-color .16s ease}
+.customize-mode .price-panel.custom-dragging,.customize-mode .data-cell.custom-dragging{transition:none!important;z-index:40;filter:brightness(1.16);outline:1px dashed var(--skin-accent,var(--amber));outline-offset:4px}
+.customize-mode .custom-drop-invalid{filter:saturate(.55) brightness(.85);outline:1px dashed #d66b55;outline-offset:4px}
+
+#customize-undo:disabled{opacity:.4;cursor:default}
