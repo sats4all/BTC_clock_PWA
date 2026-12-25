@@ -425,9 +425,9 @@ function initCustomizationMode() {
     const pin = document.createElement('button');
     pin.type = 'button';
     pin.className = 'panel-pin';
-    pin.setAttribute('aria-label', 'Aktivér eller afslut tilpasning');
-    pin.setAttribute('title', 'Tilpas layout');
-    pin.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-3 1-4 4-1 5-2 2-2-2 2-5 4-4zM5 19l6-6"/></svg>';
+    pin.setAttribute('aria-label', 'Edit dashboard layout');
+    pin.setAttribute('title', 'Edit layout');
+    pin.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2c2.5-2.1 6.5-2.1 9 0l-1.1 1.4 1.5 5.2-3.1 2.1-1.1 7.7-.9 1.1-.9-1.1-1.1-7.7-3.1-2.1 1.5-5.2L7 4.2Z"/><path d="M7.3 5.6h9.4M9.2 12.2h5.6"/></svg>';
     pin.addEventListener('click', event => {
       event.stopPropagation();
       setActive(!active);
@@ -438,7 +438,7 @@ function initCustomizationMode() {
       if (!active || event.button > 0) return;
       if (event.target.closest('button,input,select,label')) return;
       const start = positionFor(el);
-      drag = {el, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY, x:start.x, y:start.y, original:el.getBoundingClientRect()};
+      drag = {el, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY, x:start.x, y:start.y, original:el.getBoundingClientRect(), moved:false};
       el.classList.add('custom-dragging');
       try { el.setPointerCapture(event.pointerId); } catch {}
       event.preventDefault();
@@ -446,22 +446,52 @@ function initCustomizationMode() {
     el.addEventListener('pointermove', event => {
       if (!drag || drag.el !== el || drag.pointerId !== event.pointerId) return;
       const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
+      if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
       el.style.translate = `${drag.x + dx}px ${drag.y + dy}px`;
     });
     const finish = event => {
       if (!drag || drag.el !== el || (event && drag.pointerId !== event.pointerId)) return;
+      const state = drag;
       const current = el.getBoundingClientRect();
       const shellRect = shell.getBoundingClientRect();
       const others = targets().filter(other => other !== el);
+      const centerX = current.left + current.width / 2;
+      const centerY = current.top + current.height / 2;
+      const target = state.moved ? others.find(other => {
+        const r = other.getBoundingClientRect();
+        return centerX >= r.left && centerX <= r.right && centerY >= r.top && centerY <= r.bottom;
+      }) : null;
       const inside = current.left >= shellRect.left + 2 && current.right <= shellRect.right - 2 && current.top >= shellRect.top + 2 && current.bottom <= shellRect.bottom - 2;
-      const collision = others.some(other => overlaps(current, other.getBoundingClientRect()));
-      if (inside && !collision) {
-        const x = drag.x + (current.left - drag.original.left);
-        const y = drag.y + (current.top - drag.original.top);
+
+      if (target) {
+        // iOS-style reordering: the panel under the dragged panel moves into
+        // the dragged panel's former slot. Both panels keep their exact size.
+        const targetRect = target.getBoundingClientRect();
+        const targetPos = positionFor(target);
+        const draggedX = state.x + (targetRect.left - state.original.left);
+        const draggedY = state.y + (targetRect.top - state.original.top);
+        const pushedX = targetPos.x + (state.original.left - targetRect.left);
+        const pushedY = targetPos.y + (state.original.top - targetRect.top);
+        const draggedRect = {left:targetRect.left, top:targetRect.top, right:targetRect.left + state.original.width, bottom:targetRect.top + state.original.height};
+        const pushedRect = {left:state.original.left, top:state.original.top, right:state.original.left + targetRect.width, bottom:state.original.top + targetRect.height};
+        const within = r => r.left >= shellRect.left + 2 && r.top >= shellRect.top + 2 && r.right <= shellRect.right - 2 && r.bottom <= shellRect.bottom - 2;
+        const remaining = others.filter(other => other !== target);
+        const clear = r => remaining.every(other => !overlaps(r, other.getBoundingClientRect()));
+        if (within(draggedRect) && within(pushedRect) && clear(draggedRect) && clear(pushedRect)) {
+          el.style.translate = `${draggedX}px ${draggedY}px`;
+          target.style.translate = `${pushedX}px ${pushedY}px`;
+          savePosition(el, draggedX, draggedY);
+          savePosition(target, pushedX, pushedY);
+        } else {
+          el.style.translate = `${state.x}px ${state.y}px`;
+        }
+      } else if (inside && !others.some(other => overlaps(current, other.getBoundingClientRect()))) {
+        const x = state.x + (current.left - state.original.left);
+        const y = state.y + (current.top - state.original.top);
         el.style.translate = `${x}px ${y}px`;
         savePosition(el, x, y);
       } else {
-        el.style.translate = `${drag.x}px ${drag.y}px`;
+        el.style.translate = `${state.x}px ${state.y}px`;
       }
       el.classList.remove('custom-dragging');
       drag = null;

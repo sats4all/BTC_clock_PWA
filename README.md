@@ -103,3 +103,12 @@ Mempool Fee spacing and numeral parity correction (2026-12-22, cache 19): replac
 - Portrait and landscape layout maps remain independent.
 - Drops are still accepted only when fully inside the clock shell and not overlapping another panel; rejected drops return to their previous position.
 - Cache version: btc-clock-pwa-2026-12-25-customization-13.
+
+
+## Release 14 — customization refinement
+
+- Restored the original two-row header hierarchy: Bitcoin Clock branding at upper left, skin selector at upper right, and Live Network status aligned left below the branding.
+- Replaced the previous pin glyph with a side-profile pushpin control.
+- Dragging a panel onto another panel now swaps their positions, moving the target panel into the dragged panel’s previous slot, while preserving both panel dimensions.
+- All customization menu labels and accessibility descriptions are in English.
+- Service worker cache version: `btc-clock-pwa-2026-12-25-customization-14`.

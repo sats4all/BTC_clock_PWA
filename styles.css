@@ -626,7 +626,7 @@ body[data-skin="matrix"] .skin-control:after{border-color:#a8ffba!important}
 }
 .brand{grid-area:brand;min-width:0}
 .header-actions{display:contents}
-.skin-control{grid-area:skin;justify-self:end}
+.skin-menu-wrap{grid-area:skin;justify-self:end}
 .live{grid-area:live;justify-self:start;align-self:center;margin-left:1px}
 @media(max-width:390px){
   .topline{column-gap:6px;row-gap:7px}
@@ -1349,13 +1349,14 @@ body[data-skin="matrix"] .skin-menu-trigger,body[data-skin="matrix"] .skin-menu{
 body[data-skin="nixie"] .skin-menu-trigger,body[data-skin="nixie"] .skin-menu{--skin-menu-border:#75401f;--skin-menu-text:#ed7950}
 
 /* Pin controls stay inside each movable panel; the settings popover never occupies dashboard space. */
-.panel-pin{display:none;position:absolute;top:5px;right:5px;z-index:25;width:22px;height:22px;padding:4px;border:1px solid #9a754a;border-radius:50%;background:#100e0bdc;color:var(--skin-accent,var(--amber));cursor:pointer;touch-action:manipulation}
-.panel-pin svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.panel-pin{display:none;position:absolute;top:5px;right:5px;z-index:25;width:22px;height:22px;padding:3px;border:1px solid #9a754a;border-radius:4px;background:#100e0bdc;color:var(--skin-accent,var(--amber));cursor:pointer;touch-action:manipulation}
+.panel-pin svg{display:block;width:100%;height:100%;fill:currentColor;stroke:currentColor;stroke-width:.7;stroke-linecap:round;stroke-linejoin:round}
 .customize-mode .panel-pin{display:grid;place-items:center}
 .customize-mode .price-panel,.customize-mode .data-cell,.customize-mode .fear-greed{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:translate;animation:customize-jiggle .16s ease-in-out infinite alternate}
 .customize-mode .price-panel:active,.customize-mode .data-cell:active,.customize-mode .fear-greed:active{cursor:grabbing}
 @keyframes customize-jiggle{from{rotate:-.48deg}to{rotate:.48deg}}
-.customize-mode .price-panel.custom-dragging,.customize-mode .data-cell.custom-dragging,.customize-mode .fear-greed.custom-dragging{animation:none;z-index:20;cursor:grabbing;filter:brightness(1.12);outline:1px dashed #e2a04b;outline-offset:3px}
+.customize-mode .price-panel.custom-dragging,.customize-mode .data-cell.custom-dragging,.customize-mode .fear-greed.custom-dragging{animation:none;z-index:20;cursor:grabbing;filter:brightness(1.12);outline:1px dashed #e2a04b;outline-offset:3px;transition:none}
+.customize-mode .price-panel,.customize-mode .data-cell,.customize-mode .fear-greed{transition:translate .22s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:520px){.skin-menu-trigger{gap:4px;padding:5px 5px;font-size:7px}.skin-menu{right:-2px}}
 .skin-menu-wrap{grid-area:skin;justify-self:end}
 .fear-greed{position:relative}
