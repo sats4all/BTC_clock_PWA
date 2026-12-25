@@ -1357,6 +1357,8 @@ html.no-desktop-background body::before{background-image:none!important;opacity:
 body[data-skin="miami"] .skin-menu-trigger,body[data-skin="miami"] .skin-menu{--skin-menu-border:#315c75;--skin-menu-text:#ff91d2}
 body[data-skin="matrix"] .skin-menu-trigger,body[data-skin="matrix"] .skin-menu{--skin-menu-border:#367a4b;--skin-menu-text:#83f5a0}
 body[data-skin="nixie"] .skin-menu-trigger,body[data-skin="nixie"] .skin-menu{--skin-menu-border:#75401f;--skin-menu-text:#ed7950}
+/* Original skin: dropdown menu choices use the same amber-yellow as the Miami choices use pink. Headings remain muted. */
+body[data-skin="original"] .skin-menu{--skin-menu-text:#ffb34f}
 
 /* Original skin: only the selected skin name and dropdown chevron use
    the amber-yellow numeral colour. The SKIN label and control stay unchanged. */
