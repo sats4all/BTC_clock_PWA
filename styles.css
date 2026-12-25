@@ -1417,7 +1417,7 @@ body[data-skin="original"] .skin-menu-trigger .skin-menu-chevron{
 .background-blur-control {
   position:relative;
   width:100%;
-  padding-bottom:14px;
+  padding-bottom:0;
 }
 .skin-menu-blur input[type="range"] {
   display:block;
@@ -1427,20 +1427,7 @@ body[data-skin="original"] .skin-menu-trigger .skin-menu-chevron{
   accent-color:var(--skin-accent,var(--amber));
   cursor:pointer;
 }
-.background-blur-value {
-  position:absolute;
-  top:20px;
-  left:50%;
-  transform:translateX(-50%);
-  color:var(--bg-control-marker,var(--skin-marker-color,var(--skin-menu-text,#e3c18f)));
-  font-size:12px;
-  line-height:15px;
-  font-weight:700;
-  font-variant-numeric:tabular-nums;
-  letter-spacing:.04em;
-  text-shadow:0 0 5px color-mix(in srgb,var(--bg-control-marker,var(--skin-menu-text)) 55%,transparent),0 0 10px color-mix(in srgb,var(--bg-control-marker,var(--skin-menu-text)) 22%,transparent);
-  white-space:nowrap;
-}
+
 html:not(.desktop-device) .skin-menu-blur {
   display:none;
 }
@@ -1463,9 +1450,6 @@ html:not(.desktop-device) .skin-menu-blur {
 .skin-menu .background-control-group .background-state-off{
   color:var(--skin-menu-border,#66503a) !important;
   opacity:1;
-}
-.skin-menu .background-blur-value{
-  color:var(--bg-control-marker) !important;
 }
 .skin-menu .background-switch-track{
   background:var(--bg-switch-fill) !important;
@@ -1537,4 +1521,30 @@ html:not(.desktop-device) .skin-menu-blur {
 }
 .skin-menu .background-control-group.is-changing .background-switch-track{
   transition-duration:.32s;
+}
+
+
+/* Background Blur is available only while the desktop background is ON.
+   In OFF state both the rail and thumb become subdued in the current skin palette. */
+.skin-menu-blur.is-disabled input[type="range"] {
+  cursor:not-allowed;
+  opacity:.72;
+}
+.skin-menu-blur.is-disabled input[type="range"]::-webkit-slider-runnable-track {
+  background:color-mix(in srgb,var(--bg-control-track) 34%,var(--skin-menu-border,#66503a)) !important;
+  box-shadow:none !important;
+}
+.skin-menu-blur.is-disabled input[type="range"]::-webkit-slider-thumb {
+  background:color-mix(in srgb,var(--bg-control-marker) 36%,var(--skin-menu-border,#66503a)) !important;
+  box-shadow:none !important;
+  cursor:not-allowed;
+}
+.skin-menu-blur.is-disabled input[type="range"]::-moz-range-track {
+  background:color-mix(in srgb,var(--bg-control-track) 34%,var(--skin-menu-border,#66503a)) !important;
+  box-shadow:none !important;
+}
+.skin-menu-blur.is-disabled input[type="range"]::-moz-range-thumb {
+  background:color-mix(in srgb,var(--bg-control-marker) 36%,var(--skin-menu-border,#66503a)) !important;
+  box-shadow:none !important;
+  cursor:not-allowed;
 }

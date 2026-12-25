@@ -1,5 +1,5 @@
-const CACHE = "btc-clock-pwa-2026-12-25-menu-switch-and-blur-thumb-52";
-const SHELL = ["./", "./index.html", "./styles.css?v=btc-clock-pwa-2026-12-25-menu-switch-and-blur-thumb-52", "./app.js?v=btc-clock-pwa-2026-12-25-menu-switch-and-blur-thumb-52", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./background-miami.webp", "./background-matrix.webp", "./background-original.webp", "./background-nixie.webp"];
+const CACHE = "btc-clock-pwa-2026-12-25-disable-blur-when-background-off-53";
+const SHELL = ["./", "./index.html", "./styles.css?v=btc-clock-pwa-2026-12-25-disable-blur-when-background-off-53", "./app.js?v=btc-clock-pwa-2026-12-25-disable-blur-when-background-off-53", "./manifest.webmanifest", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./background-miami.webp", "./background-matrix.webp", "./background-original.webp", "./background-nixie.webp"];
 
 self.addEventListener("install", event => {
   // Finish caching the complete app shell before activating the new worker.

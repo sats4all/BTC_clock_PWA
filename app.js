@@ -579,7 +579,6 @@ function initCustomizationMode() {
     const open = menu?.hidden;
     if (menu) menu.hidden = !open;
     menuTrigger.setAttribute('aria-expanded', String(Boolean(open)));
-    if (open) requestAnimationFrame(() => requestAnimationFrame(positionBackgroundBlurValue));
   });
   document.addEventListener('pointerdown', event => { if (!event.target.closest('.skin-menu-wrap')) closeSkinMenu(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkinMenu(); });
@@ -605,6 +604,7 @@ function initCustomizationMode() {
   let backgroundMenuCloseTimer = null;
   backgroundToggle?.addEventListener('change', () => {
     setBackgroundPreference(backgroundToggle.checked);
+    setBackgroundBlurAvailability(backgroundToggle.checked);
     const controlGroup = $('background-control-group');
     controlGroup?.classList.add('is-changing');
     if (backgroundMenuCloseTimer !== null) clearTimeout(backgroundMenuCloseTimer);
@@ -618,30 +618,19 @@ function initCustomizationMode() {
   // Desktop background blur is independent from the dashboard and persists
   // locally across browser/PWA restarts. Mobile never receives this setting.
   const blurControl = $('background-blur');
-  const blurValue = $('background-blur-value');
-  function positionBackgroundBlurValue() {
-    if (!blurControl || !blurValue) return;
-    const min = Number(blurControl.min) || 0;
-    const max = Number(blurControl.max) || 100;
-    const range = max - min || 1;
-    const ratio = Math.min(1, Math.max(0, (Number(blurControl.value) - min) / range));
-    const thumbWidth = 3;
-    const controlRect = blurControl.getBoundingClientRect();
-    const valueContainer = blurControl.parentElement;
-    const containerRect = valueContainer?.getBoundingClientRect();
-    const inputOffset = containerRect ? controlRect.left - containerRect.left : 0;
-    const x = inputOffset + thumbWidth / 2 + ratio * Math.max(0, controlRect.width - thumbWidth);
-    // Set the value label's own left coordinate directly. This avoids
-    // relying on custom-property inheritance between range and sibling label.
-    blurValue.style.left = `${x}px`;
+  const blurContainer = blurControl?.closest('.skin-menu-blur');
+  function setBackgroundBlurAvailability(enabled) {
+    if (!blurControl) return;
+    blurControl.disabled = !enabled;
+    blurContainer?.classList.toggle('is-disabled', !enabled);
+    blurContainer?.setAttribute('aria-disabled', String(!enabled));
   }
+  setBackgroundBlurAvailability(bg);
   function setBackgroundBlur(value, persist = true) {
     const parsed = Number(value);
     const safeValue = Number.isFinite(parsed) ? Math.min(6, Math.max(0, Math.round(parsed * 2) / 2)) : 0;
     document.documentElement.style.setProperty('--desktop-bg-blur', `${safeValue}px`);
     if (blurControl) blurControl.value = String(safeValue);
-    if (blurValue) blurValue.textContent = String(safeValue);
-    positionBackgroundBlurValue();
     if (persist) {
       try { localStorage.setItem('btc-clock-desktop-background-blur', String(safeValue)); } catch {}
     }
@@ -653,8 +642,6 @@ function initCustomizationMode() {
   } catch {}
   setBackgroundBlur(savedBlur, false);
   blurControl?.addEventListener('input', () => setBackgroundBlur(blurControl.value));
-  window.addEventListener('resize', positionBackgroundBlurValue, { passive:true });
-  requestAnimationFrame(positionBackgroundBlurValue);
 
   function addPin(el) {
     if (!el || el.querySelector('.panel-pin')) return;
