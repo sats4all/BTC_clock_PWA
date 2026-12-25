@@ -813,12 +813,18 @@ if ("serviceWorker" in navigator) {
       });
       await registration.update();
 
-      // Also check again when the user returns to the installed PWA.
-      document.addEventListener("visibilitychange", () => {
+      // Check for deployments while the app remains open, not only on reload.
+      // A one-minute interval gives updates a predictable, reasonably quick pickup
+      // without repeatedly polling while the page is in the background.
+      const checkForAppUpdate = () => {
         if (document.visibilityState === "visible") {
           registration.update().catch(() => {});
         }
-      });
+      };
+      document.addEventListener("visibilitychange", checkForAppUpdate);
+      window.addEventListener("focus", checkForAppUpdate);
+      window.addEventListener("online", checkForAppUpdate);
+      window.setInterval(checkForAppUpdate, 60 * 1000);
     } catch {
       // The app remains usable if service-worker updates are unavailable.
     }
