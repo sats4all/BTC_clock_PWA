@@ -631,7 +631,9 @@ function initCustomizationMode() {
     const containerRect = valueContainer?.getBoundingClientRect();
     const inputOffset = containerRect ? controlRect.left - containerRect.left : 0;
     const x = inputOffset + thumbWidth / 2 + ratio * Math.max(0, controlRect.width - thumbWidth);
-    blurControl.style.setProperty('--blur-thumb-x', `${x}px`);
+    // Set the value label's own left coordinate directly. This avoids
+    // relying on custom-property inheritance between range and sibling label.
+    blurValue.style.left = `${x}px`;
   }
   function setBackgroundBlur(value, persist = true) {
     const parsed = Number(value);
