@@ -26,15 +26,25 @@ function fmtAgeClock(seconds) {
   const s = Math.floor(seconds), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
   return `${String(Math.min(h, 99)).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
 }
+async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 async function getJSON(path) {
-  const response = await fetch(`${API}${path}`, { cache: "no-store" });
+  const response = await fetchWithTimeout(`${API}${path}`, { cache: "no-store" });
   if (!response.ok) throw new Error(`API ${response.status}`);
   return response.json();
 }
 
 async function getBlocksWithServerTime() {
   const requestStartedAt = Date.now();
-  const response = await fetch(`${API}/blocks`, { cache: "no-store" });
+  const response = await fetchWithTimeout(`${API}/blocks`, { cache: "no-store" });
   const responseReceivedAt = Date.now();
   if (!response.ok) throw new Error(`API ${response.status}`);
 
@@ -308,7 +318,7 @@ async function updateFearGreed() {
   if (fearGreedBusy) return;
   fearGreedBusy = true;
   try {
-    const response = await fetch(FEAR_GREED_API, { cache: "no-store" });
+    const response = await fetchWithTimeout(FEAR_GREED_API, { cache: "no-store" });
     if (!response.ok) throw new Error(`Fear & Greed API ${response.status}`);
     const payload = await response.json();
     const value = Number(payload?.data?.[0]?.value);
@@ -583,7 +593,13 @@ function initCustomizationMode() {
     if (menu) menu.hidden = !shouldOpen;
     menuTrigger.setAttribute('aria-expanded', String(shouldOpen));
   });
-  document.addEventListener('pointerdown', event => { if (!event.target.closest('.skin-menu-wrap')) closeSkinMenu(); });
+  // Close only after a completed click outside the menu. Closing on pointerdown
+  // can pre-empt the target's click on some mouse/touch sequences and make menu
+  // controls feel intermittently unresponsive.
+  document.addEventListener('click', event => {
+    const wrap = document.querySelector('.skin-menu-wrap');
+    if (wrap && event.target instanceof Node && !wrap.contains(event.target)) closeSkinMenu();
+  });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkinMenu(); });
   resetButton?.addEventListener('click', () => {
     // Restore the approved baseline in both independent orientations. This
