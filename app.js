@@ -337,7 +337,7 @@ function markOnline(online, message = "") {
 }
 
 
-// Customization Mode: independent portrait/landscape grid layouts with live, size-preserving reflow.
+// Customization Mode: strict CSS-grid placement with independent portrait/landscape layouts.
 function closeSkinMenu() {
   const menu = $('skin-menu');
   const trigger = $('skin-menu-trigger');
@@ -351,16 +351,19 @@ function initCustomizationMode() {
   const backgroundToggle = $('background-toggle');
   const resetButton = $('customize-reset');
   const grid = document.querySelector('.data-grid');
+  if (!grid) return;
+
   const orientation = () => matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait';
-  // Bitcoin Price and Fear & Greed are fixed anchors. In landscape, Mempool
-  // is also fixed because its 1x2 footprint has only one legal slot in the
-  // existing 5-column / 2-row composition; the four small cards remain movable.
   const allMetricTargets = () => [
-    $('block-height-panel'), $('last-block-panel'),
-    $('halving-panel'), $('mempool-panel'), $('hashrate-panel')
+    $('block-height-panel'), $('last-block-panel'), $('halving-panel'),
+    $('mempool-panel'), $('hashrate-panel')
   ].filter(Boolean);
-  const boardTargets = () => allMetricTargets().filter(el => !(orientation()==='landscape' && el.id==='mempool-panel'));
-  const key = () => `btc-clock-grid-layout-v1-${orientation()}`;
+  // In landscape the Mempool card occupies the only existing 1x2 slot.
+  // It remains fixed there; all four 1x1 cards are movable.
+  const boardTargets = () => allMetricTargets().filter(el => !(orientation() === 'landscape' && el.id === 'mempool-panel'));
+  // v2 deliberately starts from the approved baseline instead of reusing
+  // v1 pixel-translated layouts, which could persist off-grid positions.
+  const key = () => `btc-clock-grid-layout-v2-${orientation()}`;
   let active = false;
   let drag = null;
   let geometry = null;
@@ -372,80 +375,116 @@ function initCustomizationMode() {
     try { localStorage.setItem(storageKey, JSON.stringify(value)); } catch {}
   }
   function idOf(el) { return el.id || el.classList[0]; }
-  function ensureBoardSpace() {
-    // Fixed-capacity grid: no dynamically-created rows and no free-form canvas.
-    // Portrait is 2x4; landscape is 5x2. Every movable card must fit inside it.
-    const baseRows = orientation() === 'landscape' ? 2 : 4;
-    grid.style.paddingBottom = '0px';
-    return {baseRows,rows:baseRows};
+  function clearInlinePlacement(el) {
+    el.style.gridArea = '';
+    el.style.gridColumn = '';
+    el.style.gridRow = '';
+    el.style.translate = '0px 0px';
   }
   function dimensions() {
     const landscape = orientation() === 'landscape';
     const cols = landscape ? 5 : 2;
-    const board = ensureBoardSpace();
-    const style = getComputedStyle(grid);
     const rect = grid.getBoundingClientRect();
+    const style = getComputedStyle(grid);
     const scale = grid.clientWidth ? rect.width / grid.clientWidth : 1;
     const gap = (parseFloat(style.columnGap) || 8) * scale;
     const rowGap = (parseFloat(style.rowGap) || 8) * scale;
-    const cellW = (rect.width - gap * (cols - 1)) / cols;
-    const trackHeight = (parseFloat(style.gridTemplateRows.split(' ')[0]) || 112) * scale;
-    return {cols, rows:board.rows, gap, rowGap, cellW, cellH:trackHeight, scale, rect};
+    const columnTracks = style.gridTemplateColumns.split(' ').map(v => parseFloat(v)).filter(Number.isFinite);
+    const rowTracks = style.gridTemplateRows.split(' ').map(v => parseFloat(v)).filter(Number.isFinite);
+    const cellW = columnTracks.length ? columnTracks[0] * scale : (rect.width - gap * (cols - 1)) / cols;
+    const cellH = rowTracks.length ? rowTracks[0] * scale : 112 * scale;
+    return {cols, rows:landscape ? 2 : 4, gap, rowGap, cellW, cellH, scale, rect};
   }
   function measureBase() {
-    if (!grid) return null;
-    const els = boardTargets();
-    document.body.classList.add('custom-measuring');
-    // Clear every metric-card translation before measuring, including the
-    // landscape-fixed Mempool card when switching from a customized portrait.
-    grid.querySelectorAll('.data-cell').forEach(el => { el.style.translate = '0px 0px'; });
+    // Restore the authored CSS grid areas before measuring the immutable baseline.
+    allMetricTargets().forEach(clearInlinePlacement);
     void grid.offsetHeight;
     const d = dimensions();
-    const items = els.map(el => {
+    const items = boardTargets().map(el => {
       const r = el.getBoundingClientRect();
       const col = Math.round((r.left - d.rect.left) / (d.cellW + d.gap));
       const row = Math.round((r.top - d.rect.top) / (d.cellH + d.rowGap));
       const w = Math.max(1, Math.round((r.width + d.gap) / (d.cellW + d.gap)));
       const h = Math.max(1, Math.round((r.height + d.rowGap) / (d.cellH + d.rowGap)));
-      return {el,id:idOf(el),base:{col,row},w,h,rect:r};
+      return {el, id:idOf(el), base:{col,row}, w, h};
     });
-    geometry = {...d,items,byId:new Map(items.map(item=>[item.id,item]))};
-    document.body.classList.remove('custom-measuring');
+    geometry = {...d, items, byId:new Map(items.map(item => [item.id,item]))};
     return geometry;
+  }
+  function fits(item, pos) {
+    return Number.isInteger(pos.col) && Number.isInteger(pos.row) &&
+      pos.col >= 0 && pos.row >= 0 && pos.col + item.w <= geometry.cols && pos.row + item.h <= geometry.rows;
+  }
+  function overlaps(a, pa, b, pb) {
+    return pa.col < pb.col + b.w && pa.col + a.w > pb.col &&
+      pa.row < pb.row + b.h && pa.row + a.h > pb.row;
+  }
+  function fixedObstacles() {
+    const obstacles = [{item:{id:'price-panel-fixed',w:orientation()==='landscape'?4:2,h:1},pos:{col:0,row:0}}];
+    if (orientation() === 'landscape') obstacles.push({item:{id:'mempool-panel-fixed',w:1,h:2},pos:{col:4,row:0}});
+    return obstacles;
+  }
+  function layoutIsValid(layout) {
+    const occupied = fixedObstacles();
+    for (const item of geometry.items) {
+      const pos = layout[item.id];
+      if (!pos || !fits(item,pos) || occupied.some(o => overlaps(item,pos,o.item,o.pos))) return false;
+      occupied.push({item,pos});
+    }
+    return true;
   }
   function currentLayout() {
     const saved = readMap(key());
     const result = {};
     geometry.items.forEach(item => {
-      const p = saved[item.id];
-      result[item.id] = p && Number.isInteger(p.col) && Number.isInteger(p.row) ? {col:p.col,row:p.row} : {...item.base};
+      const pos = saved[item.id];
+      result[item.id] = pos && Number.isInteger(pos.col) && Number.isInteger(pos.row)
+        ? {col:pos.col,row:pos.row} : {...item.base};
     });
-    if (!layoutIsValid(result)) {
-      geometry.items.forEach(item => { result[item.id] = {...item.base}; });
-    }
+    if (!layoutIsValid(result)) geometry.items.forEach(item => { result[item.id] = {...item.base}; });
     return result;
   }
-  function deltaFor(item, pos) {
-    return {
-      x: (pos.col - item.base.col) * (geometry.cellW + geometry.gap),
-      y: (pos.row - item.base.row) * (geometry.cellH + geometry.rowGap)
-    };
-  }
   function setGridPosition(item, pos) {
-    const delta = deltaFor(item,pos);
-    item.el.style.translate = `${Math.round(delta.x)}px ${Math.round(delta.y)}px`;
+    // Real CSS grid lines constrain the element to the dashboard. No pixel offsets
+    // are used for persisted placement, so off-canvas positions are impossible.
+    item.el.style.gridArea = 'auto';
+    item.el.style.gridColumn = `${pos.col + 1} / span ${item.w}`;
+    item.el.style.gridRow = `${pos.row + 1} / span ${item.h}`;
+    item.el.style.translate = '0px 0px';
+  }
+  function animatePositions(layout, skipId = null) {
+    const moving = geometry.items.filter(item => item.id !== skipId);
+    const before = new Map(moving.map(item => [item.id, item.el.getBoundingClientRect()]));
+    moving.forEach(item => setGridPosition(item, layout[item.id]));
+    void grid.offsetHeight;
+    moving.forEach(item => {
+      const oldRect = before.get(item.id);
+      const newRect = item.el.getBoundingClientRect();
+      const dx = oldRect.left - newRect.left;
+      const dy = oldRect.top - newRect.top;
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+        item.el.style.transition = 'none';
+        item.el.style.translate = `${dx / geometry.scale}px ${dy / geometry.scale}px`;
+      }
+    });
+    requestAnimationFrame(() => {
+      moving.forEach(item => {
+        item.el.style.transition = '';
+        item.el.style.translate = '0px 0px';
+      });
+    });
   }
   function applyLayout() {
     measureBase();
-    $('mempool-panel')?.classList.toggle('customization-locked', orientation()==='landscape');
+    $('mempool-panel')?.classList.toggle('customization-locked', orientation() === 'landscape');
     allMetricTargets().forEach(el => { el.tabIndex = active && boardTargets().includes(el) ? 0 : -1; });
     const layout = currentLayout();
-    geometry.items.forEach(item => setGridPosition(item,layout[item.id]));
+    geometry.items.forEach(item => setGridPosition(item, layout[item.id]));
   }
   function saveGridLayout(layout) {
     const clean = {};
     geometry.items.forEach(item => { clean[item.id] = {col:layout[item.id].col,row:layout[item.id].row}; });
-    writeMap(key(),clean);
+    writeMap(key(), clean);
   }
   function setBackgroundPreference(enabled) {
     document.documentElement.classList.toggle('no-desktop-background', !enabled);
@@ -458,81 +497,51 @@ function initCustomizationMode() {
     if (!active) closeSkinMenu();
     if (geometry) applyLayout();
   }
-  function fits(item,pos) {
-    return pos.col >= 0 && pos.row >= 0 && pos.col + item.w <= geometry.cols && pos.row + item.h <= geometry.rows;
-  }
-  function overlaps(a,pa,b,pb) {
-    return pa.col < pb.col+b.w && pa.col+a.w > pb.col && pa.row < pb.row+b.h && pa.row+a.h > pb.row;
-  }
-  function fixedObstacles() {
-    // Price occupies row 0. In landscape, Mempool occupies the only 1x2
-    // column in the current 5x2 design, so it remains fixed rather than being
-    // offered impossible destinations or forcing an extra, visually empty row.
-    const obstacles=[{item:{id:'price-panel-fixed',w:orientation()==='landscape'?4:geometry.cols,h:1},pos:{col:0,row:0}}];
-    if (orientation()==='landscape') obstacles.push({item:{id:'mempool-panel-fixed',w:1,h:2},pos:{col:4,row:0}});
-    return obstacles;
-  }
-  function layoutIsValid(layout) {
-    const occupied=fixedObstacles();
-    for (const item of geometry.items) {
-      const pos=layout[item.id];
-      if (!pos || !fits(item,pos) || occupied.some(o=>overlaps(item,pos,o.item,o.pos))) return false;
-      occupied.push({item,pos});
+  function candidates(item, occupied, preferred) {
+    const result = [];
+    for (let row=0; row<geometry.rows; row++) for (let col=0; col<geometry.cols; col++) {
+      const pos = {col,row};
+      if (!fits(item,pos) || occupied.some(o => overlaps(item,pos,o.item,o.pos))) continue;
+      result.push({pos,distance:Math.abs(col-preferred.col)+Math.abs(row-preferred.row)});
     }
-    return true;
+    result.sort((a,b) => a.distance-b.distance || a.pos.row-b.pos.row || a.pos.col-b.pos.col);
+    return result.map(entry => entry.pos);
   }
-  function candidates(item, occupied, preferred=item.base) {
-    const all=[];
-    for(let row=0;row<geometry.rows;row++) for(let col=0;col<geometry.cols;col++) {
-      const p={col,row}; if(!fits(item,p)) continue;
-      const distance=Math.abs(col-preferred.col)+Math.abs(row-preferred.row);
-      const occupiedBy=occupied.some(o=>overlaps(item,p,o.item,o.pos));
-      if(!occupiedBy) all.push({p,distance});
-    }
-    all.sort((a,b)=>a.distance-b.distance || a.p.row-b.p.row || a.p.col-b.p.col);
-    return all.map(x=>x.p);
-  }
-  // Deterministic backtracking packer. The dragged card is fixed at the target;
-  // all other cards retain their original slots unless a collision forces a cascade.
-  function solve(targetId,targetPos,currentLayout) {
-    const dragged=geometry.byId.get(targetId);
-    if(!dragged || !fits(dragged,targetPos)) return null;
-    const fixed=fixedObstacles();
-    if (fixed.some(o=>overlaps(dragged,targetPos,o.item,o.pos))) return null;
-    const layout={[targetId]:{...targetPos}};
-    const remaining=geometry.items.filter(item=>item.id!==targetId);
-    const order=remaining.sort((a,b)=>{
-      const ac=overlaps(dragged,targetPos,a,currentLayout[a.id])?0:1;
-      const bc=overlaps(dragged,targetPos,b,currentLayout[b.id])?0:1;
-      return ac-bc || (a.w*a.h)-(b.w*b.h) || a.id.localeCompare(b.id);
-    });
-    let nodes=0;
-    function place(index,occupied) {
-      if(index===order.length) return true;
-      if(++nodes>10000) return false;
-      const item=order[index];
-      const preferred=currentLayout[item.id] || item.base;
-      const options=[];
-      if(fits(item,preferred) && !occupied.some(o=>overlaps(item,preferred,o.item,o.pos))) options.push(preferred);
-      candidates(item,occupied,preferred).forEach(p=>{if(!options.some(q=>q.col===p.col&&q.row===p.row)) options.push(p);});
-      for(const pos of options) {
-        layout[item.id]={...pos};
-        if(place(index+1,[...occupied,{item,pos}])) return true;
+  // Exhaustive bounded packer: all non-dragged cards are assigned legal grid
+  // slots. It prefers their current cells, then the nearest free cells.
+  function solve(targetId, targetPos, current) {
+    const dragged = geometry.byId.get(targetId);
+    if (!dragged || !fits(dragged,targetPos)) return null;
+    const fixed = fixedObstacles();
+    if (fixed.some(o => overlaps(dragged,targetPos,o.item,o.pos))) return null;
+    const layout = {[targetId]:{...targetPos}};
+    const remaining = geometry.items.filter(item => item.id !== targetId).sort((a,b) =>
+      (b.w*b.h)-(a.w*a.h) || a.id.localeCompare(b.id));
+    let nodes = 0;
+    function place(index, occupied) {
+      if (index === remaining.length) return true;
+      if (++nodes > 50000) return false;
+      const item = remaining[index];
+      const preferred = current[item.id] || item.base;
+      const options = [];
+      if (fits(item,preferred) && !occupied.some(o => overlaps(item,preferred,o.item,o.pos))) options.push(preferred);
+      candidates(item,occupied,preferred).forEach(pos => {
+        if (!options.some(p => p.col===pos.col && p.row===pos.row)) options.push(pos);
+      });
+      for (const pos of options) {
+        layout[item.id] = {...pos};
+        if (place(index+1,[...occupied,{item,pos}])) return true;
       }
       delete layout[item.id];
       return false;
     }
-    const ok=place(0,[...fixed,{item:dragged,pos:targetPos}]);
-    return ok ? layout : null;
+    return place(0,[...fixed,{item:dragged,pos:targetPos}]) ? layout : null;
   }
-  function restoreLayout(layout,skipId=null) {
-    geometry.items.forEach(item=>{if(item.id!==skipId)setGridPosition(item,layout[item.id]);});
-  }
-  function gridTargetFromPoint(state,dx,dy) {
-    const left=state.baseRect.left+dx;
-    const top=state.baseRect.top+dy;
-    const col=Math.round((left-geometry.rect.left)/(geometry.cellW+geometry.gap));
-    const row=Math.round((top-geometry.rect.top)/(geometry.cellH+geometry.rowGap));
+  function gridTargetFromPoint(state, dx, dy) {
+    const left = state.baseRect.left + dx;
+    const top = state.baseRect.top + dy;
+    const col = Math.round((left - geometry.rect.left) / (geometry.cellW + geometry.gap));
+    const row = Math.round((top - geometry.rect.top) / (geometry.cellH + geometry.rowGap));
     return {col,row};
   }
 
@@ -556,63 +565,73 @@ function initCustomizationMode() {
 
   function addPin(el) {
     if (!el || el.querySelector('.panel-pin')) return;
-    const pin=document.createElement('button');
-    pin.type='button';pin.className='panel-pin';
-    pin.setAttribute('aria-label','Toggle layout editing');pin.title='Edit layout';
-    pin.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-42 16 16)" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h12l-1.8 5 2.8 3v3H9v-3l2.8-3L10 4Z"/><path d="M16 15v13"/><path d="M13.8 4h4.4"/></g></svg>';
-    pin.addEventListener('click',event=>{event.stopPropagation();setActive(!active);});
+    const pin = document.createElement('button');
+    pin.type = 'button'; pin.className = 'panel-pin';
+    pin.setAttribute('aria-label','Toggle layout editing'); pin.title = 'Edit layout';
+    pin.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-42 16 16)" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h12l-1.8 5 2.8 3v3H9v-3l2.8-3L10 4Z"/><path d="M16 15v13"/><path d="M13.8 4h4.4"/></g></svg>';
+    pin.addEventListener('click', event => { event.stopPropagation(); setActive(!active); });
     el.appendChild(pin);
   }
   allMetricTargets().forEach(addPin);
 
-  allMetricTargets().forEach(el=>{
-    el.addEventListener('pointerdown',event=>{
-      if(!active||event.button>0||event.target.closest('.panel-pin'))return;
+  boardTargets().forEach(el => {
+    el.addEventListener('pointerdown', event => {
+      if (!active || event.button > 0 || event.target.closest('.panel-pin')) return;
       measureBase();
-      const item=geometry.byId.get(idOf(el));
-      if(!item)return; // Mempool is fixed in the existing landscape geometry.
-      const layout=currentLayout();
-      restoreLayout(layout);
-      const baseRect=el.getBoundingClientRect();
-      drag={el,item,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,baseRect,startLayout:layout,lastTarget:null,preview:null,moved:false};
+      const item = geometry.byId.get(idOf(el));
+      if (!item) return;
+      const layout = currentLayout();
+      geometry.items.forEach(card => setGridPosition(card,layout[card.id]));
+      const baseRect = el.getBoundingClientRect();
+      drag = {el,item,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,baseRect,startLayout:layout,lastTarget:null,preview:null,moved:false};
       el.classList.add('custom-dragging');
-      try{el.setPointerCapture(event.pointerId);}catch{}
+      try { el.setPointerCapture(event.pointerId); } catch {}
       event.preventDefault();
     });
-    el.addEventListener('pointermove',event=>{
-      if(!drag||drag.el!==el||drag.pointerId!==event.pointerId)return;
-      const dx=event.clientX-drag.startX,dy=event.clientY-drag.startY;
-      if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;
-      const target=gridTargetFromPoint(drag,dx,dy);
-      const originDelta=deltaFor(drag.item,drag.startLayout[drag.item.id]);
-      el.style.translate=`${Math.round(originDelta.x+dx/geometry.scale)}px ${Math.round(originDelta.y+dy/geometry.scale)}px`;
-      const signature=`${target.col}:${target.row}`;
-      if(signature===drag.lastTarget)return;
-      drag.lastTarget=signature;
-      const plan=solve(drag.item.id,target,drag.startLayout);
-      if(!plan){drag.preview=null;restoreLayout(drag.startLayout,drag.item.id);el.classList.add('custom-drop-invalid');return;}
-      drag.preview=plan;el.classList.remove('custom-drop-invalid');
-      geometry.items.filter(item=>item.id!==drag.item.id).forEach(item=>setGridPosition(item,plan[item.id]));
-    });
-    const finish=event=>{
-      if(!drag||drag.el!==el||(event&&drag.pointerId!==event.pointerId))return;
-      const state=drag;
-      if(event?.type==='pointercancel') restoreLayout(state.startLayout);
-      else if(state.preview){
-        restoreLayout(state.preview);saveGridLayout(state.preview);
+    el.addEventListener('pointermove', event => {
+      if (!drag || drag.el !== el || drag.pointerId !== event.pointerId) return;
+      const dx = event.clientX - drag.startX;
+      const dy = event.clientY - drag.startY;
+      if (Math.abs(dx)+Math.abs(dy)>4) drag.moved = true;
+      el.style.translate = `${dx / geometry.scale}px ${dy / geometry.scale}px`;
+      const target = gridTargetFromPoint(drag,dx,dy);
+      const signature = `${target.col}:${target.row}`;
+      if (signature === drag.lastTarget) return;
+      drag.lastTarget = signature;
+      const plan = solve(drag.item.id,target,drag.startLayout);
+      if (!plan) {
+        drag.preview = null;
+        animatePositions(drag.startLayout,drag.item.id);
+        el.classList.add('custom-drop-invalid');
+        return;
       }
-      else restoreLayout(state.startLayout);
+      drag.preview = plan;
+      el.classList.remove('custom-drop-invalid');
+      animatePositions(plan,drag.item.id);
+    });
+    const finish = event => {
+      if (!drag || drag.el !== el || (event && drag.pointerId !== event.pointerId)) return;
+      const state = drag;
+      if (event?.type === 'pointercancel' || !state.preview) {
+        animatePositions(state.startLayout);
+      } else {
+        // Commit the exact grid positions currently previewed, then persist them.
+        geometry.items.forEach(item => setGridPosition(item,state.preview[item.id]));
+        saveGridLayout(state.preview);
+      }
       el.classList.remove('custom-dragging','custom-drop-invalid');
-      drag=null;
+      el.style.transition = '';
+      el.style.translate = '0px 0px';
+      drag = null;
     };
-    el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
+    el.addEventListener('pointerup',finish);
+    el.addEventListener('pointercancel',finish);
   });
 
   // Bitcoin Price and Fear & Greed remain fixed anchors.
-
   applyLayout();
-  window.addEventListener('orientationchange',()=>setTimeout(()=>{if(!drag)applyLayout();},220));
-  window.addEventListener('resize',()=>{if(!drag)applyLayout();});
+  window.addEventListener('orientationchange',() => setTimeout(() => { if (!drag) applyLayout(); },220));
+  window.addEventListener('resize',() => { if (!drag) applyLayout(); });
 }
 
 initSkinSelector();
