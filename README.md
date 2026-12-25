@@ -1,10 +1,7 @@
-BTC Clock PWA – Release 51
+BTC Clock PWA – Release 54
 
-Fix: Background Blur value label now receives the calculated thumb position from the shared `.background-blur-control` parent. Previously JavaScript wrote `--blur-thumb-x` to the range input itself, while the value label is its sibling, so the label could not inherit the value and stayed at the 50% fallback. The label now tracks the vertical thumb precisely, including one- and two-digit values.
+Improves interaction reliability for the MENU trigger and desktop Background ON/OFF switch. The menu continues to use one native click action for mouse, touch, pen and keyboard. The Background switch remains a native checkbox inside its full-row label, so it can be toggled by dragging the switch or tapping the switch/label area; the change is applied immediately and the existing short visual confirmation delay is preserved before the menu closes.
 
-All existing skin colours, Background ON/OFF styling and behavior, slider dimensions, layout rules, and the Mempool landscape pin restriction are preserved.
+CSS adds manipulation touch-action and tap-target behavior without changing approved visual sizing, skin colors, slider behavior, layouts, or card dimensions.
 
-Service worker/cache version: btc-clock-pwa-2026-12-25-blur-thumb-label-alignment-51
-
-
-Release 52: dropdown Background switch labels/track use the per-skin menu border color in both states; OFF thumb uses border color without glow, ON thumb retains per-skin menu text color and glow. Background Blur value is positioned directly on its own element at the computed slider-thumb center. Cache version: btc-clock-pwa-2026-12-25-menu-switch-and-blur-thumb-52.
+Service worker/cache version: btc-clock-pwa-2026-12-25-screw-head-reflection-55

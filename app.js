@@ -575,10 +575,13 @@ function initCustomizationMode() {
     return {col,row};
   }
 
-  menuTrigger?.addEventListener('click', () => {
-    const open = menu?.hidden;
-    if (menu) menu.hidden = !open;
-    menuTrigger.setAttribute('aria-expanded', String(Boolean(open)));
+  menuTrigger?.addEventListener('click', event => {
+    event.preventDefault();
+    // Use the actual hidden state as the source of truth. Keeping this as a
+    // single native click action supports mouse, touch, pen and keyboard.
+    const shouldOpen = menu ? menu.hidden : false;
+    if (menu) menu.hidden = !shouldOpen;
+    menuTrigger.setAttribute('aria-expanded', String(shouldOpen));
   });
   document.addEventListener('pointerdown', event => { if (!event.target.closest('.skin-menu-wrap')) closeSkinMenu(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkinMenu(); });
@@ -603,8 +606,11 @@ function initCustomizationMode() {
   setBackgroundPreference(bg);
   let backgroundMenuCloseTimer = null;
   backgroundToggle?.addEventListener('change', () => {
-    setBackgroundPreference(backgroundToggle.checked);
-    setBackgroundBlurAvailability(backgroundToggle.checked);
+    const enabled = backgroundToggle.checked;
+    // Apply the visual and persisted state immediately on the native change
+    // event; the menu remains open briefly so the thumb movement is visible.
+    setBackgroundPreference(enabled);
+    setBackgroundBlurAvailability(enabled);
     const controlGroup = $('background-control-group');
     controlGroup?.classList.add('is-changing');
     if (backgroundMenuCloseTimer !== null) clearTimeout(backgroundMenuCloseTimer);
